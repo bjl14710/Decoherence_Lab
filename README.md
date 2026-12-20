@@ -15,10 +15,30 @@ the same circuit has been checked in simulation.
 
 ## Project status
 
-**The simulator runs Grover's search.** A from-scratch, NumPy-only
-state-vector simulator runs circuits gate by gate and agrees with Qiskit's
-exact simulator on random circuits. On top of it, Grover's search finds a
-marked item among 4, 8 or 16 with the probability the theory predicts.
+**You can step through Grover's search in a browser.** A from-scratch,
+NumPy-only state-vector simulator runs circuits gate by gate and agrees with
+Qiskit's exact simulator on random circuits. An interactive app shows the
+amplitudes and probabilities after every step, then the measured counts.
+
+![The app stepping through Grover's search on 3 qubits, stopped just after the oracle](docs/images/app-grover-oracle.png)
+
+*Screenshot of the app running locally on 2026-12-20. All values are
+**simulated**: 3-qubit Grover's search for `101`, shown just after the first
+oracle. The marked item's amplitude is negative, yet every probability is
+still 0.125. 1000 simulated shots (seed 1) return `101` 940 times.*
+
+Noise models, and the comparison of ideal against noisy results, are next.
+
+## Run the app
+
+```bash
+uv run streamlit run app/main.py
+```
+
+Pick a circuit in the sidebar (Bell state, GHZ state or Grover's search),
+then drag the **Step** slider to watch the state change.
+
+The same thing from Python:
 
 ```python
 from decoherence_lab.grover import grover_circuit
@@ -30,8 +50,6 @@ sample(circuit.final_state(), shots=1000, seed=1)
 # (simulated; theory says 94.5% for '101')
 ```
 
-Plots and an interactive app are next.
-
 ## Roadmap
 
 Each step is one small, reviewable pull request with tests and a plain-language
@@ -42,7 +60,7 @@ Each step is one small, reviewable pull request with tests and a plain-language
 | 1 | Scaffold: packaging, lint, type-check, tests, CI | ✅ done |
 | 2 | From-scratch state-vector simulator (NumPy only) | ✅ done |
 | 3 | Grover's search, 2–4 qubits, with a step-by-step amplitude trace | ✅ done |
-| 4 | Plots and an interactive Streamlit app | ⬜ planned |
+| 4 | Plots and an interactive Streamlit app | ✅ done |
 | 5 | Ideal vs. noisy comparison with Qiskit Aer noise models | ⬜ planned |
 | 6 | Real IBM hardware runner: dry run by default, results saved as evidence | ⬜ planned |
 
@@ -65,8 +83,8 @@ uv sync --all-extras
 ```
 
 This creates `.venv/` and installs the exact versions recorded in `uv.lock`.
-The simulator itself needs only NumPy; `--all-extras` adds Qiskit, which the
-tests use to cross-check it.
+The simulator itself needs only NumPy. `--all-extras` adds Qiskit (used to
+cross-check it and draw circuits) and the app's dependencies.
 
 ## Development
 
