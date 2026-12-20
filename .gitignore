@@ -23,3 +23,7 @@ htmlcov/
 .vscode/
 .idea/
 .DS_Store
+
+# Claude Code: per-machine settings and coach-mode state (holds reference solutions)
+.claude/settings.local.json
+.claude/coach/
