@@ -17,6 +17,14 @@ dependencies = [
 qiskit = [
     "qiskit>=2.6,<3",
 ]
+# Plots and the interactive app. pylatexenc is needed by Qiskit's
+# matplotlib circuit drawer.
+gui = [
+    "decoherence-lab[qiskit]",
+    "matplotlib>=3.10,<4",
+    "pylatexenc>=2.10,<3",
+    "streamlit>=1.50,<2",
+]
 
 [dependency-groups]
 dev = [
@@ -39,7 +47,7 @@ xfail_strict = true
 
 [tool.ruff]
 line-length = 100
-src = ["src", "tests"]
+src = ["src", "tests", "app"]
 
 [tool.ruff.lint]
 select = [
@@ -51,10 +59,12 @@ select = [
     "SIM",     # simplifications
     "RUF",     # ruff's own checks
 ]
+# Maths symbols such as × and − in user-facing text are deliberate.
+ignore = ["RUF001", "RUF002", "RUF003"]
 
 [tool.mypy]
 strict = true
-files = ["src"]
+files = ["src", "app"]
 python_version = "3.11"
 
 [[tool.mypy.overrides]]

@@ -1,0 +1,9 @@
+# The charts are drawn on white, so keep the app light to match.
+[theme]
+base = "light"
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"
