@@ -5,13 +5,16 @@ Run with:  uv run streamlit run app/main.py
 
 from __future__ import annotations
 
+import os
 from dataclasses import dataclass
+from pathlib import Path
 
 import matplotlib.pyplot as plt
 import streamlit as st
 
-from decoherence_lab import circuits, grover, metrics, plots
+from decoherence_lab import grover, metrics, plots
 from decoherence_lab.circuit import Circuit
+from decoherence_lab.circuits import CircuitSpec
 from decoherence_lab.gates import Matrix
 from decoherence_lab.qiskit_import import import_qiskit_safely
 from decoherence_lab.statevector import State, bitstring, probabilities, sample
@@ -19,10 +22,12 @@ from decoherence_lab.statevector import State, bitstring, probabilities, sample
 # Streamlit runs each rerun on a new thread, which crashes Qiskit on Python 3.13
 # unless it is first imported this way. Must come before any Qiskit import.
 import_qiskit_safely()
-from decoherence_lab import noise  # noqa: E402
+from decoherence_lab import noise, results  # noqa: E402
 from decoherence_lab.qiskit_bridge import to_qiskit  # noqa: E402
 
 BELL, GHZ, GROVER = "Bell state", "GHZ state", "Grover's search"
+# Saved real-hardware runs. The environment variable lets tests point elsewhere.
+RESULTS_DIR = Path(os.environ.get("DECOHERENCE_LAB_RESULTS", Path(__file__).parents[1] / "results"))
 
 STAGE_NOTES = {
     "start": "Every qubit starts at 0, so all the amplitude is on the all-zeros bitstring.",
@@ -55,12 +60,19 @@ def main() -> None:
     st.set_page_config(page_title="Decoherence Lab", layout="wide")
     st.title("Decoherence Lab")
     st.caption(
-        "Everything on this page is **simulated** on this computer. Sections 1 to 4 use the "
-        "project's own exact NumPy simulator. Section 5 adds noise models. Nothing here "
-        "comes from real hardware."
+        "Sections 1 to 5 are **simulated** on this computer: 1 to 4 with the project's own "
+        "exact NumPy simulator, 5 with noise models. Only section 6 shows results from "
+        "**real hardware**, loaded from saved files."
     )
 
-    circuit, marked, rounds = sidebar_circuit()
+    spec = sidebar_circuit()
+    circuit = spec.build()
+    marked = None if spec.marked is None else int(spec.marked, 2)
+    hardware_runs = [
+        run
+        for run in results.load_all(RESULTS_DIR)
+        if run.is_real and run.status == results.DONE and run.circuit == spec
+    ]
     shots = st.sidebar.select_slider("Shots", [100, 500, 1000, 2000, 5000, 10000], value=1000)
     seed = st.sidebar.number_input("Random seed", min_value=0, value=1, step=1)
 
@@ -79,23 +91,25 @@ def main() -> None:
     st.header("3. Measure")
     show_measurement(circuit, marked, shots, int(seed))
 
-    if rounds is not None:
+    if spec.rounds is not None:
         st.header("4. Why this many rounds?")
-        show_rounds(circuit.num_qubits, rounds)
+        show_rounds(circuit.num_qubits, spec.rounds)
 
     st.header("5. Ideal vs. noisy")
-    show_noise(circuit, marked, shots, int(seed))
+    show_noise(circuit, marked, shots, int(seed), hardware_runs[-1:])
+
+    st.header("6. Real hardware")
+    show_hardware(spec, circuit, marked, hardware_runs)
 
 
-def sidebar_circuit() -> tuple[Circuit, int | None, int | None]:
-    """Draw the circuit controls. Return the circuit, and for Grover's search the
-    marked item and number of rounds (both None otherwise)."""
+def sidebar_circuit() -> CircuitSpec:
+    """Draw the circuit controls and return the chosen circuit's description."""
     st.sidebar.header("Circuit")
     choice = st.sidebar.selectbox("Circuit", [BELL, GHZ, GROVER])
     if choice == BELL:
-        return circuits.bell(), None, None
+        return CircuitSpec.bell()
     if choice == GHZ:
-        return circuits.ghz(st.sidebar.slider("Qubits", 3, 5, 3)), None, None
+        return CircuitSpec.ghz(st.sidebar.slider("Qubits", 3, 5, 3))
 
     n = st.sidebar.slider("Qubits", 2, 4, 3)
     items = [bitstring(i, n) for i in range(2**n)]
@@ -104,7 +118,7 @@ def sidebar_circuit() -> tuple[Circuit, int | None, int | None]:
     rounds = st.sidebar.slider(
         "Rounds", 0, 2 * best + 2, best, help=f"The best number for {n} qubits is {best}."
     )
-    return grover.grover_circuit(n, marked, rounds), marked, rounds
+    return CircuitSpec.grover(n, marked, rounds)
 
 
 def build_steps(circuit: Circuit, by_stage: bool) -> list[Step]:
@@ -227,7 +241,13 @@ def noisy_runs(
     ]
 
 
-def show_noise(circuit: Circuit, marked: int | None, shots: int, seed: int) -> None:
+def show_noise(
+    circuit: Circuit,
+    marked: int | None,
+    shots: int,
+    seed: int,
+    latest_hardware_run: list[results.RunRecord],
+) -> None:
     st.markdown(
         "The same circuit, sampled three ways with Qiskit Aer: with no noise, with the "
         "recorded error rates of a real IBM device, and with a simple noise model you "
@@ -257,12 +277,13 @@ def show_noise(circuit: Circuit, marked: int | None, shots: int, seed: int) -> N
     n = circuit.num_qubits
     exact = probabilities(circuit.final_state())
     exact_by_bits = {bitstring(i, n): float(p) for i, p in enumerate(exact)}
+    series = {run.label: run.counts for run in runs}
+    for record in latest_hardware_run:
+        series[hardware_label(record)] = record.counts
     with chart:
         st.pyplot(
             plots.plot_distributions(
-                {run.label: run.counts for run in runs},
-                expected=list(exact),
-                title=f"Fraction of {shots} shots (all simulated)",
+                series, expected=list(exact), title=f"Fraction of shots ({shots} simulated)"
             )
         )
     st.dataframe(comparison_table(runs, exact_by_bits, marked, n), width="content")
@@ -273,6 +294,71 @@ def show_noise(circuit: Circuit, marked: int | None, shots: int, seed: int) -> N
         "worse than that row. **Depth** and **two-qubit gates** describe the circuit as "
         "actually executed, after transpiling."
     )
+
+
+def show_hardware(
+    spec: CircuitSpec, circuit: Circuit, marked: int | None, runs: list[results.RunRecord]
+) -> None:
+    if not runs:
+        st.info(
+            f"No real-hardware run of this exact circuit ({spec.describe()}) has been saved "
+            f"in `{RESULTS_DIR.name}/` yet. Nothing below is shown until one exists: this "
+            "section never displays simulated data."
+        )
+        st.markdown("To plan one (a dry run, which costs nothing), then add `--confirm`:")
+        st.code(run_command(spec), language="bash")
+        return
+
+    n = circuit.num_qubits
+    exact = probabilities(circuit.final_state())
+    exact_by_bits = {bitstring(i, n): float(p) for i, p in enumerate(exact)}
+    shown = runs[-3:]
+    st.markdown(
+        f"**{len(runs)} saved run(s)** of this circuit on real IBM hardware. "
+        f"Showing the latest {len(shown)}. The black lines are the exact probabilities."
+    )
+    chart, _ = st.columns(2)
+    chart.pyplot(
+        plots.plot_distributions(
+            {hardware_label(run): run.counts for run in shown},
+            expected=list(exact),
+            title="Fraction of shots (real hardware)",
+        )
+    )
+    table = {
+        "backend": [run.backend for run in shown],
+        "date (UTC)": [run.date[:16].replace("T", " ") for run in shown],
+        "shots": [str(run.shots) for run in shown],
+        "job ID": [run.job_id for run in shown],
+        "distance from exact": [
+            f"{metrics.total_variation_distance(run.counts, exact_by_bits):.3f}" for run in shown
+        ],
+        "fidelity to exact": [
+            f"{metrics.hellinger_fidelity(run.counts, exact_by_bits):.3f}" for run in shown
+        ],
+        "depth": [str(run.depth) for run in shown],
+        "two-qubit gates": [str(run.two_qubit_gates) for run in shown],
+    }
+    if marked is not None:
+        target = bitstring(marked, n)
+        table["marked item measured"] = [
+            f"{metrics.success_probability(run.counts, target):.1%}" for run in shown
+        ]
+    st.dataframe(table, width="content")
+
+
+def hardware_label(run: results.RunRecord) -> str:
+    return f"real: {run.backend}, {run.date[:16].replace('T', ' ')}"
+
+
+def run_command(spec: CircuitSpec) -> str:
+    """The command line that would run this circuit on the least busy real device."""
+    parts = ["uv run decoherence-lab run", f"--circuit {spec.name}"]
+    if spec.name != "bell":
+        parts.append(f"--qubits {spec.num_qubits}")
+    if spec.marked is not None:
+        parts.append(f"--marked {spec.marked} --rounds {spec.rounds}")
+    return " ".join([*parts, "--backend least_busy --shots 1000"])
 
 
 def comparison_table(
