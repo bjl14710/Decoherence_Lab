@@ -1,0 +1,54 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(uv run pytest)",
+      "Bash(uv run pytest *)",
+      "Bash(uv run ruff *)",
+      "Bash(uv run mypy)",
+      "Bash(uv run mypy *)",
+      "Bash(git status)",
+      "Bash(git status *)",
+      "Bash(git diff)",
+      "Bash(git diff *)",
+      "Bash(git log)",
+      "Bash(git log *)",
+      "Bash(python3 .claude/tools/coach.py *)"
+    ],
+    "ask": [
+      "Bash(uv run decoherence-lab run *--confirm*)",
+      "Bash(decoherence-lab run *--confirm*)"
+    ],
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.local)",
+      "Bash(rm -rf *)",
+      "Bash(git push --force*)",
+      "Bash(git reset --hard*)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -f \"$HOME/.claude/coach/coach.py\" ] || python3 \"${CLAUDE_PROJECT_DIR}/.claude/tools/coach.py\" hook-guard",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -f \"$HOME/.claude/coach/coach.py\" ] || python3 \"${CLAUDE_PROJECT_DIR}/.claude/tools/coach.py\" hook-prompt",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

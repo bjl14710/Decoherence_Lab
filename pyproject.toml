@@ -54,6 +54,9 @@ xfail_strict = true
 [tool.ruff]
 line-length = 100
 src = ["src", "tests", "app"]
+# .claude/ holds Claude Code configuration copied from another repository, including a
+# stdlib-only helper script and Markdown with code samples. It keeps its own style.
+extend-exclude = [".claude"]
 
 [tool.ruff.lint]
 select = [
