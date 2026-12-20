@@ -25,9 +25,30 @@ def to_qiskit(circuit: Circuit, *, measure: bool = False) -> QuantumCircuit:
     """
     qc = QuantumCircuit(circuit.num_qubits)
     for op in circuit.operations:
-        if op.name not in _SAME_NAME:
+        if op.name == "mcz":
+            _add_mcz(qc, op.qubits)
+        elif op.name in _SAME_NAME:
+            getattr(qc, op.name)(*op.params, *op.qubits)
+        else:
             raise ValueError(f"no Qiskit equivalent known for gate {op.name!r}")
-        getattr(qc, op.name)(*op.params, *op.qubits)
     if measure:
         qc.measure_all()
     return qc
+
+
+def _add_mcz(qc: QuantumCircuit, qubits: tuple[int, ...]) -> None:
+    """Add a multi-controlled Z built from gates Qiskit can transpile.
+
+    Z on the target equals H, X, H, so a Z controlled on the other qubits is
+    H, multi-controlled X, H. Which qubit is called the target does not
+    matter: the gate only touches the all-ones amplitude.
+    """
+    *controls, target = qubits
+    if not controls:
+        qc.z(target)
+    elif len(controls) == 1:
+        qc.cz(controls[0], target)
+    else:
+        qc.h(target)
+        qc.mcx(controls, target)
+        qc.h(target)

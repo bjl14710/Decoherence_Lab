@@ -15,6 +15,7 @@ background, and they follow three rules:
 | # | Note | Added in |
 |---|------|----------|
 | 1 | [Qubits, gates and the state vector](01-qubits-gates-and-the-state-vector.md) | MR 2 |
+| 2 | [Grover's search](02-grovers-search.md) | MR 3 |
 
 ## Reading order
 
