@@ -10,7 +10,7 @@ from dataclasses import dataclass
 import matplotlib.pyplot as plt
 import streamlit as st
 
-from decoherence_lab import circuits, grover, plots
+from decoherence_lab import circuits, grover, metrics, plots
 from decoherence_lab.circuit import Circuit
 from decoherence_lab.gates import Matrix
 from decoherence_lab.qiskit_import import import_qiskit_safely
@@ -19,6 +19,7 @@ from decoherence_lab.statevector import State, bitstring, probabilities, sample
 # Streamlit runs each rerun on a new thread, which crashes Qiskit on Python 3.13
 # unless it is first imported this way. Must come before any Qiskit import.
 import_qiskit_safely()
+from decoherence_lab import noise  # noqa: E402
 from decoherence_lab.qiskit_bridge import to_qiskit  # noqa: E402
 
 BELL, GHZ, GROVER = "Bell state", "GHZ state", "Grover's search"
@@ -54,8 +55,9 @@ def main() -> None:
     st.set_page_config(page_title="Decoherence Lab", layout="wide")
     st.title("Decoherence Lab")
     st.caption(
-        "Everything on this page is **simulated** exactly by the project's own NumPy "
-        "state-vector simulator. No noise model and no real hardware is involved."
+        "Everything on this page is **simulated** on this computer. Sections 1 to 4 use the "
+        "project's own exact NumPy simulator. Section 5 adds noise models. Nothing here "
+        "comes from real hardware."
     )
 
     circuit, marked, rounds = sidebar_circuit()
@@ -80,6 +82,9 @@ def main() -> None:
     if rounds is not None:
         st.header("4. Why this many rounds?")
         show_rounds(circuit.num_qubits, rounds)
+
+    st.header("5. Ideal vs. noisy")
+    show_noise(circuit, marked, shots, int(seed))
 
 
 def sidebar_circuit() -> tuple[Circuit, int | None, int | None]:
@@ -186,6 +191,110 @@ def show_rounds(n: int, current: int) -> None:
             chances, current=current, title="sin²((2k + 1)·θ), with θ = arcsin(1/√N)"
         )
     )
+
+
+FAKE_BACKENDS = {
+    "FakeTorino": "fake_torino (133 qubits, Heron, native 2-qubit gate: cz)",
+    "FakeFez": "fake_fez (156 qubits, Heron, native 2-qubit gate: cz)",
+    "FakeBrisbane": "fake_brisbane (127 qubits, Eagle, native 2-qubit gate: ecr)",
+    "FakeManilaV2": "fake_manila (5 qubits, retired, native 2-qubit gate: cx)",
+}
+
+
+@st.cache_data(show_spinner="Simulating with noise…")
+def noisy_runs(
+    _circuit: Circuit,
+    circuit_key: tuple[str, ...],
+    backend_name: str,
+    errors: tuple[float, float, float],
+    shots: int,
+    seed: int,
+) -> list[noise.Run]:
+    """Run the circuit three ways. Cached on everything except the circuit object itself,
+    which ``circuit_key`` (the list of its gates) stands in for."""
+    one_qubit, two_qubit, readout = errors
+    return [
+        noise.run_ideal(_circuit, shots, seed),
+        noise.run_fake_backend(_circuit, backend_name, shots, seed),
+        noise.run_custom_noise(
+            _circuit,
+            shots,
+            seed,
+            one_qubit_error=one_qubit,
+            two_qubit_error=two_qubit,
+            readout_error=readout,
+        ),
+    ]
+
+
+def show_noise(circuit: Circuit, marked: int | None, shots: int, seed: int) -> None:
+    st.markdown(
+        "The same circuit, sampled three ways with Qiskit Aer: with no noise, with the "
+        "recorded error rates of a real IBM device, and with a simple noise model you "
+        "control. The device run is first **transpiled**: rewritten using only the gates "
+        "and qubit connections that device has, which usually makes it much longer."
+    )
+    if not st.toggle("Run the noise comparison (takes a few seconds)"):
+        return
+    controls, chart = st.columns([1, 2])
+    with controls:
+        backend_name = st.selectbox(
+            "Device noise model", list(FAKE_BACKENDS), format_func=FAKE_BACKENDS.__getitem__
+        )
+        st.caption("Custom noise model (chance of error per operation)")
+        one_qubit = st.slider("One-qubit gate error (%)", 0.0, 1.0, 0.1, 0.05) / 100
+        two_qubit = st.slider("Two-qubit gate error (%)", 0.0, 5.0, 1.0, 0.25) / 100
+        readout = st.slider("Readout error (%)", 0.0, 10.0, 2.0, 0.5) / 100
+
+    runs = noisy_runs(
+        circuit,
+        tuple(str(op) for op in circuit.operations),
+        backend_name,
+        (one_qubit, two_qubit, readout),
+        shots,
+        seed,
+    )
+    n = circuit.num_qubits
+    exact = probabilities(circuit.final_state())
+    exact_by_bits = {bitstring(i, n): float(p) for i, p in enumerate(exact)}
+    with chart:
+        st.pyplot(
+            plots.plot_distributions(
+                {run.label: run.counts for run in runs},
+                expected=list(exact),
+                title=f"Fraction of {shots} shots (all simulated)",
+            )
+        )
+    st.dataframe(comparison_table(runs, exact_by_bits, marked, n), width="content")
+    st.caption(
+        "**Distance** is total variation distance from the exact distribution (0 = identical). "
+        "**Fidelity** is Hellinger fidelity (1 = identical). The *ideal* row is not exactly "
+        "0 and 1 because of shot noise: a noisy row only means something where it is clearly "
+        "worse than that row. **Depth** and **two-qubit gates** describe the circuit as "
+        "actually executed, after transpiling."
+    )
+
+
+def comparison_table(
+    runs: list[noise.Run], exact: dict[str, float], marked: int | None, num_qubits: int
+) -> dict[str, list[str]]:
+    table = {
+        "run": [run.label for run in runs],
+        "distance from exact": [
+            f"{metrics.total_variation_distance(run.counts, exact):.3f}" for run in runs
+        ],
+        "fidelity to exact": [
+            f"{metrics.hellinger_fidelity(run.counts, exact):.3f}" for run in runs
+        ],
+        "depth": [str(run.depth) for run in runs],
+        "two-qubit gates": [str(run.two_qubit_gates) for run in runs],
+    }
+    if marked is not None:
+        target = bitstring(marked, num_qubits)
+        table["marked item measured"] = [
+            f"{metrics.success_probability(run.counts, target):.1%}" for run in runs
+        ]
+    return table
 
 
 def amplitude_table(state: State, num_qubits: int) -> dict[str, list[str]]:
