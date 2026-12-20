@@ -7,7 +7,16 @@ license = "MIT"
 license-files = ["LICENSE"]
 requires-python = ">=3.11"
 authors = [{ name = "bjl14710" }]
-dependencies = []
+dependencies = [
+    "numpy>=2.0,<3",
+]
+
+[project.optional-dependencies]
+# The simulator needs only NumPy. Qiskit is for cross-checking it, drawing
+# circuits, and (later) noise models and real hardware.
+qiskit = [
+    "qiskit>=2.6,<3",
+]
 
 [dependency-groups]
 dev = [
@@ -47,3 +56,8 @@ select = [
 strict = true
 files = ["src"]
 python_version = "3.11"
+
+[[tool.mypy.overrides]]
+# Qiskit ships no type information, so mypy treats what it returns as Any.
+module = ["qiskit", "qiskit.*"]
+ignore_missing_imports = true
