@@ -1,0 +1,21 @@
+# Learning notes
+
+Each change to this project adds one short note here explaining the quantum
+idea it implements. They are written for an engineer with no physics
+background, and they follow three rules:
+
+1. **Plain language first.** A term is defined the first time it is used.
+2. **Real numbers.** Every idea comes with a small worked example you can
+   check by hand.
+3. **Nothing invented.** Any number or plot in a note comes from running the
+   code in this repository, and the note says how to reproduce it.
+
+## Notes
+
+| # | Note | Added in |
+|---|------|----------|
+| – | *(the first note arrives with the simulator in MR 2)* | – |
+
+## Reading order
+
+Read them in number order. Each one assumes only the notes before it.
