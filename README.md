@@ -15,8 +15,19 @@ the same circuit has been checked in simulation.
 
 ## Project status
 
-**Scaffold only.** The package installs, and lint, type-check and tests run in
-CI. No quantum code yet; that starts with the simulator (step 2 below).
+**The simulator works.** A from-scratch, NumPy-only state-vector simulator
+runs circuits of single- and two-qubit gates, records the state after every
+gate, and samples measurements. It agrees with Qiskit's exact simulator on
+random circuits. Grover's search is next.
+
+```python
+from decoherence_lab.circuit import Circuit
+from decoherence_lab.statevector import sample
+
+bell = Circuit(2).h(0).cx(0, 1)
+sample(bell.final_state(), shots=1000, seed=1)
+# {'00': 493, '11': 507}   (simulated)
+```
 
 ## Roadmap
 
@@ -26,7 +37,7 @@ Each step is one small, reviewable pull request with tests and a plain-language
 | # | Step | Status |
 |---|------|--------|
 | 1 | Scaffold: packaging, lint, type-check, tests, CI | ✅ done |
-| 2 | From-scratch state-vector simulator (NumPy only) | ⬜ planned |
+| 2 | From-scratch state-vector simulator (NumPy only) | ✅ done |
 | 3 | Grover's search, 2–4 qubits, with a step-by-step amplitude trace | ⬜ planned |
 | 4 | Plots and an interactive Streamlit app | ⬜ planned |
 | 5 | Ideal vs. noisy comparison with Qiskit Aer noise models | ⬜ planned |
@@ -47,11 +58,12 @@ Requires Python 3.11 or newer and [uv](https://docs.astral.sh/uv/).
 ```bash
 git clone https://github.com/bjl14710/Decoherence_Lab.git
 cd Decoherence_Lab
-uv sync
+uv sync --all-extras
 ```
 
-`uv sync` creates `.venv/` and installs the exact versions recorded in
-`uv.lock`.
+This creates `.venv/` and installs the exact versions recorded in `uv.lock`.
+The simulator itself needs only NumPy; `--all-extras` adds Qiskit, which the
+tests use to cross-check it.
 
 ## Development
 

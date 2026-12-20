@@ -14,7 +14,7 @@ background, and they follow three rules:
 
 | # | Note | Added in |
 |---|------|----------|
-| – | *(the first note arrives with the simulator in MR 2)* | – |
+| 1 | [Qubits, gates and the state vector](01-qubits-gates-and-the-state-vector.md) | MR 2 |
 
 ## Reading order
 
