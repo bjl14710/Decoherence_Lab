@@ -91,3 +91,17 @@ def u(theta: float, phi: float, lam: float) -> Matrix:
         ],
         dtype=np.complex128,
     )
+
+
+def mcz(num_qubits: int) -> Matrix:
+    """Multi-controlled Z: flip the sign of the amplitude where **every** qubit is 1.
+
+    It is the identity matrix with the last diagonal entry set to -1, so
+    ``mcz(1)`` is Z and ``mcz(2)`` is CZ. It treats all its qubits alike:
+    there is no separate control and target.
+    """
+    if num_qubits < 1:
+        raise ValueError(f"num_qubits must be at least 1, got {num_qubits}")
+    matrix = np.eye(2**num_qubits, dtype=np.complex128)
+    matrix[-1, -1] = -1
+    return matrix

@@ -15,19 +15,22 @@ the same circuit has been checked in simulation.
 
 ## Project status
 
-**The simulator works.** A from-scratch, NumPy-only state-vector simulator
-runs circuits of single- and two-qubit gates, records the state after every
-gate, and samples measurements. It agrees with Qiskit's exact simulator on
-random circuits. Grover's search is next.
+**The simulator runs Grover's search.** A from-scratch, NumPy-only
+state-vector simulator runs circuits gate by gate and agrees with Qiskit's
+exact simulator on random circuits. On top of it, Grover's search finds a
+marked item among 4, 8 or 16 with the probability the theory predicts.
 
 ```python
-from decoherence_lab.circuit import Circuit
+from decoherence_lab.grover import grover_circuit
 from decoherence_lab.statevector import sample
 
-bell = Circuit(2).h(0).cx(0, 1)
-sample(bell.final_state(), shots=1000, seed=1)
-# {'00': 493, '11': 507}   (simulated)
+circuit = grover_circuit(num_qubits=3, marked=0b101)
+sample(circuit.final_state(), shots=1000, seed=1)
+# {'000': 8, '001': 13, '010': 5, '011': 13, '100': 6, '101': 940, '110': 6, '111': 9}
+# (simulated; theory says 94.5% for '101')
 ```
+
+Plots and an interactive app are next.
 
 ## Roadmap
 
@@ -38,7 +41,7 @@ Each step is one small, reviewable pull request with tests and a plain-language
 |---|------|--------|
 | 1 | Scaffold: packaging, lint, type-check, tests, CI | ✅ done |
 | 2 | From-scratch state-vector simulator (NumPy only) | ✅ done |
-| 3 | Grover's search, 2–4 qubits, with a step-by-step amplitude trace | ⬜ planned |
+| 3 | Grover's search, 2–4 qubits, with a step-by-step amplitude trace | ✅ done |
 | 4 | Plots and an interactive Streamlit app | ⬜ planned |
 | 5 | Ideal vs. noisy comparison with Qiskit Aer noise models | ⬜ planned |
 | 6 | Real IBM hardware runner: dry run by default, results saved as evidence | ⬜ planned |
