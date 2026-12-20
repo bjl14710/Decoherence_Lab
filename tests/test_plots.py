@@ -112,3 +112,21 @@ def test_figures_render_to_png() -> None:
     plots.plot_amplitudes(state, marked=5, show_mean=True, title="Amplitudes").savefig(buffer)
     assert buffer.getvalue().startswith(b"\x89PNG")
     assert probabilities(state)[5] > 0.9
+
+
+def test_comparison_chart_draws_one_bar_group_per_run() -> None:
+    fig = plots.plot_distributions(
+        {"ideal": {"00": 500, "11": 500}, "noisy": {"00": 45, "01": 5, "10": 5, "11": 45}},
+        expected=[0.5, 0, 0, 0.5],
+    )
+    np.testing.assert_allclose(bar_heights(fig), [0.5, 0, 0, 0.5, 0.45, 0.05, 0.05, 0.45])
+    assert bar_colours(fig) == [plots.BLUE] * 4 + [plots.ORANGE] * 4
+    assert legend_labels(fig) == ["exact", "ideal", "noisy"]
+
+
+def test_comparison_chart_rejects_too_many_runs_or_bad_expectations() -> None:
+    runs = {f"run {i}": {"0": 1} for i in range(5)}
+    with pytest.raises(ValueError, match="1 to 4 runs"):
+        plots.plot_distributions(runs)
+    with pytest.raises(ValueError, match="needs 2 probabilities"):
+        plots.plot_distributions({"a": {"0": 1}}, expected=[1.0])

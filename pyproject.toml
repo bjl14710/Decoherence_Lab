@@ -12,10 +12,13 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-# The simulator needs only NumPy. Qiskit is for cross-checking it, drawing
-# circuits, and (later) noise models and real hardware.
+# The simulator needs only NumPy. Qiskit is for cross-checking it and drawing
+# circuits, Aer for noise models, and the IBM runtime for device data and
+# (later) real hardware.
 qiskit = [
     "qiskit>=2.6,<3",
+    "qiskit-aer>=0.18,<0.19",
+    "qiskit-ibm-runtime>=0.53,<0.54",
 ]
 # Plots and the interactive app. pylatexenc is needed by Qiskit's
 # matplotlib circuit drawer.
@@ -69,5 +72,5 @@ python_version = "3.11"
 
 [[tool.mypy.overrides]]
 # Qiskit ships no type information, so mypy treats what it returns as Any.
-module = ["qiskit", "qiskit.*"]
+module = ["qiskit", "qiskit.*", "qiskit_aer", "qiskit_aer.*", "qiskit_ibm_runtime", "qiskit_ibm_runtime.*"]
 ignore_missing_imports = true

@@ -27,7 +27,29 @@ amplitudes and probabilities after every step, then the measured counts.
 oracle. The marked item's amplitude is negative, yet every probability is
 still 0.125. 1000 simulated shots (seed 1) return `101` 940 times.*
 
-Noise models, and the comparison of ideal against noisy results, are next.
+### Ideal against noisy
+
+The same circuits are also run through noise models built from real IBM
+devices' recorded error rates. Chance of measuring the marked item in
+Grover's search (**simulated**, Qiskit Aer, 4000 shots, seed 1):
+
+| Qubits | Exact | Ideal, sampled | `fake_torino` noise model | `fake_brisbane` noise model | Two-qubit gates on `fake_torino` |
+|---|---|---|---|---|---|
+| 2 | 1.000 | 1.000 | 0.974 | 0.957 | 2 |
+| 3 | 0.945 | 0.944 | 0.804 | 0.742 | 37 |
+| 4 | 0.961 | 0.958 | 0.518 | 0.415 | 161 |
+
+The circuit a device actually runs is far longer than the one you wrote, and
+every extra two-qubit gate adds error.
+[Note 4](docs/learning/04-noise-and-decoherence.md) explains why.
+
+![Section 5 of the app: the same circuit with no noise, a device noise model, and a custom noise model](docs/images/app-noise-comparison.png)
+
+*Screenshot of the app running locally on 2026-12-20. All values are
+**simulated** (1000 shots, seed 1).*
+
+Running on real IBM hardware is next. Until then, nothing in this repository
+comes from a real device.
 
 ## Run the app
 
@@ -36,7 +58,8 @@ uv run streamlit run app/main.py
 ```
 
 Pick a circuit in the sidebar (Bell state, GHZ state or Grover's search),
-then drag the **Step** slider to watch the state change.
+then drag the **Step** slider to watch the state change. Section 5 compares
+the ideal result against noise models.
 
 The same thing from Python:
 
@@ -61,7 +84,7 @@ Each step is one small, reviewable pull request with tests and a plain-language
 | 2 | From-scratch state-vector simulator (NumPy only) | ✅ done |
 | 3 | Grover's search, 2–4 qubits, with a step-by-step amplitude trace | ✅ done |
 | 4 | Plots and an interactive Streamlit app | ✅ done |
-| 5 | Ideal vs. noisy comparison with Qiskit Aer noise models | ⬜ planned |
+| 5 | Ideal vs. noisy comparison with Qiskit Aer noise models | ✅ done |
 | 6 | Real IBM hardware runner: dry run by default, results saved as evidence | ⬜ planned |
 
 ### Later
@@ -83,8 +106,8 @@ uv sync --all-extras
 ```
 
 This creates `.venv/` and installs the exact versions recorded in `uv.lock`.
-The simulator itself needs only NumPy. `--all-extras` adds Qiskit (used to
-cross-check it and draw circuits) and the app's dependencies.
+The simulator itself needs only NumPy. `--all-extras` adds Qiskit (to
+cross-check it, draw circuits and model noise) and the app's dependencies.
 
 ## Development
 

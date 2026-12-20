@@ -17,12 +17,17 @@ from matplotlib.axes import Axes
 from matplotlib.figure import Figure
 from matplotlib.patches import Patch
 
+from decoherence_lab.metrics import normalize
 from decoherence_lab.statevector import State, bitstring, num_qubits, probabilities
 
 # Two colours that stay distinguishable under colour-blindness, on white.
 BLUE = "#257de0"
 ORANGE = "#f47230"
 AQUA = "#00b894"
+YELLOW = "#f2a600"
+# Fixed order for charts that compare several runs: the same position always
+# gets the same colour.
+SERIES_COLOURS = (BLUE, ORANGE, AQUA, YELLOW)
 TEXT = "#191919"
 MUTED = "#666666"
 GRID = "#e6e6e6"
@@ -106,6 +111,55 @@ def plot_counts(
             label="exact probability × shots",
         )
     _legend(ax)
+    return fig
+
+
+def plot_distributions(
+    series: Mapping[str, Mapping[str, float]],
+    *,
+    expected: Sequence[float] | None = None,
+    title: str = "",
+) -> Figure:
+    """Grouped bar chart comparing up to four runs of the same circuit.
+
+    ``series`` maps a run's name to its counts (or probabilities); each is
+    normalized, so runs with different shot counts can be compared. ``expected``
+    is the exact probability of each basis state, drawn as a black line across
+    each group.
+    """
+    if not 1 <= len(series) <= len(SERIES_COLOURS):
+        raise ValueError(f"can compare 1 to {len(SERIES_COLOURS)} runs, got {len(series)}")
+    n = len(next(iter(next(iter(series.values())))))
+    labels = [bitstring(i, n) for i in range(2**n)]
+    fig, ax = _new_axes(title, "fraction of shots", (0, 1.08), labels)
+    positions = np.arange(len(labels))
+    group_width = 0.8
+    bar_width = group_width / len(series)
+    for index, (name, distribution) in enumerate(series.items()):
+        fractions = normalize(distribution)
+        offset = (index - (len(series) - 1) / 2) * bar_width
+        ax.bar(
+            positions + offset,
+            [fractions.get(label, 0.0) for label in labels],
+            width=bar_width * 0.9,
+            color=SERIES_COLOURS[index],
+            label=name,
+        )
+    if expected is not None:
+        if len(expected) != len(labels):
+            raise ValueError(f"expected needs {len(labels)} probabilities, got {len(expected)}")
+        ax.hlines(
+            list(expected),
+            positions - group_width / 2,
+            positions + group_width / 2,
+            color=TEXT,
+            linewidth=1.2,
+            label="exact",
+        )
+    # Run names are long, so this legend goes below the plot, two per row,
+    # and the title no longer needs room for a legend above.
+    ax.set_title(title, fontsize=10, color=TEXT, loc="left", pad=8)
+    ax.legend(frameon=False, fontsize=8, ncols=2, loc="upper left", bbox_to_anchor=(0, -0.16))
     return fig
 
 

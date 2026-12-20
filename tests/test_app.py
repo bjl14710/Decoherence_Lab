@@ -66,3 +66,24 @@ def test_ghz_runs_at_every_size(app: AppTest) -> None:
     for n in (3, 4, 5):
         app.sidebar.slider[0].set_value(n).run()
         assert not app.exception
+
+
+def test_noise_comparison_is_off_until_asked_for(app: AppTest) -> None:
+    assert "5. Ideal vs. noisy" in headers(app)
+    assert not any(slider.label.startswith("Readout") for slider in app.slider)
+
+
+def test_noise_comparison_tabulates_three_runs(app: AppTest) -> None:
+    app.sidebar.selectbox[0].set_value("Grover's search").run()
+    app.toggle[0].set_value(True).run()
+    assert not app.exception
+    next(s for s in app.selectbox if s.label == "Device noise model").set_value(
+        "FakeManilaV2"
+    ).run()
+    assert not app.exception
+    table = app.dataframe[-1].value
+    assert list(table["run"]) == ["ideal (Aer)", "noise model: fake_manila", "custom noise"]
+    ideal, device, custom = (float(v.rstrip("%")) for v in table["marked item measured"])
+    assert ideal > 90
+    assert device < ideal
+    assert custom < ideal
