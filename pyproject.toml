@@ -11,6 +11,9 @@ dependencies = [
     "numpy>=2.0,<3",
 ]
 
+[project.scripts]
+decoherence-lab = "decoherence_lab.cli:main"
+
 [project.optional-dependencies]
 # The simulator needs only NumPy. Qiskit is for cross-checking it and drawing
 # circuits, Aer for noise models, and the IBM runtime for device data and

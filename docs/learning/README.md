@@ -18,6 +18,7 @@ background, and they follow three rules:
 | 2 | [Grover's search](02-grovers-search.md) | MR 3 |
 | 3 | [Reading the charts: amplitudes, probabilities and shot noise](03-reading-measurements.md) | MR 4 |
 | 4 | [Noise and decoherence](04-noise-and-decoherence.md) | MR 5 |
+| 5 | [Running on real hardware](05-running-on-real-hardware.md) | MR 6 |
 
 ## Reading order
 

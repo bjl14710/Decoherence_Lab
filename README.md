@@ -15,10 +15,13 @@ the same circuit has been checked in simulation.
 
 ## Project status
 
-**You can step through Grover's search in a browser.** A from-scratch,
-NumPy-only state-vector simulator runs circuits gate by gate and agrees with
-Qiskit's exact simulator on random circuits. An interactive app shows the
-amplitudes and probabilities after every step, then the measured counts.
+**The whole bench works in simulation, and the hardware runner is ready.
+No real-hardware run has been recorded yet.**
+
+A from-scratch, NumPy-only state-vector simulator runs circuits gate by gate
+and agrees with Qiskit's exact simulator on random circuits. An interactive
+app shows the amplitudes and probabilities after every step, then the
+measured counts.
 
 ![The app stepping through Grover's search on 3 qubits, stopped just after the oracle](docs/images/app-grover-oracle.png)
 
@@ -48,8 +51,16 @@ every extra two-qubit gate adds error.
 *Screenshot of the app running locally on 2026-12-20. All values are
 **simulated** (1000 shots, seed 1).*
 
-Running on real IBM hardware is next. Until then, nothing in this repository
-comes from a real device.
+### Real hardware
+
+A command-line runner sends the same circuits to real IBM devices. It is a
+dry run unless you add `--confirm`, and every real run is saved to
+[`results/`](results/README.md) as evidence.
+
+**That directory is empty.** Running on a device needs the repository
+owner's IBM account and a few seconds of a small monthly allowance, and it
+has not been done yet. Until a result file is committed there, nothing in
+this repository comes from a real device.
 
 ## Run the app
 
@@ -73,6 +84,30 @@ sample(circuit.final_state(), shots=1000, seed=1)
 # (simulated; theory says 94.5% for '101')
 ```
 
+## Run on real hardware
+
+Simulate first, rehearse, and only then spend device time.
+
+```bash
+uv run decoherence-lab run --circuit grover --qubits 3 --marked 101 --backend fake_torino --shots 2000 --confirm
+```
+
+That is a **rehearsal** against a local noise model: the real code path, with
+no account and no cost.
+
+For a real device, copy `.env.example` to `.env`, add your IBM Quantum token,
+and plan the run:
+
+```bash
+uv run decoherence-lab run --circuit grover --qubits 3 --marked 101 --backend least_busy --shots 1000
+```
+
+This submits nothing. It prints the target device, shot count, transpiled
+depth and two-qubit gate count. To actually run it, repeat the command with
+`--confirm`. The result is saved to `results/` and appears in section 6 of
+the app. [Note 5](docs/learning/05-running-on-real-hardware.md) walks
+through the whole routine.
+
 ## Roadmap
 
 Each step is one small, reviewable pull request with tests and a plain-language
@@ -85,7 +120,7 @@ Each step is one small, reviewable pull request with tests and a plain-language
 | 3 | Grover's search, 2–4 qubits, with a step-by-step amplitude trace | ✅ done |
 | 4 | Plots and an interactive Streamlit app | ✅ done |
 | 5 | Ideal vs. noisy comparison with Qiskit Aer noise models | ✅ done |
-| 6 | Real IBM hardware runner: dry run by default, results saved as evidence | ⬜ planned |
+| 6 | Real IBM hardware runner: dry run by default, results saved as evidence | ✅ done (no real run recorded yet) |
 
 ### Later
 
@@ -120,7 +155,6 @@ uv run mypy
 uv run pytest
 ```
 
-CI never touches real quantum hardware.
 
 ## Ground rules
 
@@ -130,6 +164,8 @@ CI never touches real quantum hardware.
 - **No secrets in git.** The IBM token is read from the environment or from
   the standard `qiskit-ibm-runtime` saved account. See
   [`.env.example`](.env.example).
+- **CI never touches real hardware.** The tests replace the IBM connection
+  with a stub, and fail if anything tries to connect for real.
 
 ## License
 
