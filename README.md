@@ -30,6 +30,13 @@ measured counts.
 oracle. The marked item's amplitude is negative, yet every probability is
 still 0.125. 1000 simulated shots (seed 1) return `101` 940 times.*
 
+![Stepping through Grover's search in the app](docs/demo/grover-steps.gif)
+
+*The app stepping through Grover's search (recorded 2026-12-20, **simulated**).
+A [1 min 46 s video](docs/demo/decoherence-lab-demo.mp4) and the rest of the
+evidence (test output, a three-way check of the math, a rehearsal of the
+hardware runner) are on the [demo and proof page](docs/demo/README.md).*
+
 ### Ideal against noisy
 
 The same circuits are also run through noise models built from real IBM
