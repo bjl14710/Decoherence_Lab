@@ -83,7 +83,8 @@ def sine_table() -> IntArray:
     from this function, so the two cannot disagree.
     """
     angles = 2 * np.pi * np.arange(LUT_SIZE) / LUT_SIZE
-    return np.rint(LUT_PEAK * np.sin(angles)).astype(np.int64)
+    table: IntArray = np.rint(LUT_PEAK * np.sin(angles)).astype(np.int64)
+    return table
 
 
 _SINE_TABLE = sine_table()
