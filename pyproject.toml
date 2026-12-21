@@ -53,7 +53,7 @@ xfail_strict = true
 
 [tool.ruff]
 line-length = 100
-src = ["src", "tests", "app"]
+src = ["src", "tests", "app", "tools"]
 # .claude/ holds Claude Code configuration copied from another repository, including a
 # stdlib-only helper script and Markdown with code samples. It keeps its own style.
 extend-exclude = [".claude"]
@@ -73,7 +73,7 @@ ignore = ["RUF001", "RUF002", "RUF003"]
 
 [tool.mypy]
 strict = true
-files = ["src", "app"]
+files = ["src", "app", "tools"]
 python_version = "3.11"
 
 [[tool.mypy.overrides]]

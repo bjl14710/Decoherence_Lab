@@ -14,6 +14,8 @@ uv run ruff check . && uv run ruff format --check .
 uv run mypy
 uv run streamlit run app/main.py  # the GUI
 uv run decoherence-lab run --circuit grover --qubits 3 --marked 101   # dry run
+uv run pytest -q --junitxml=build/test-results.xml && \
+  uv run python tools/traceability.py build/test-results.xml   # rebuild the trace matrix
 ```
 
 All four checks must pass before a commit. CI runs the same four on Python
@@ -28,6 +30,8 @@ All four checks must pass before a commit. CI runs the same four on Python
 | `metrics.py`, `results.py`, `plots.py`, `cli.py` | Distances, saved-run files, charts, the `decoherence-lab` command. |
 | `app/main.py` | Streamlit GUI. Calls `import_qiskit_safely()` first (see below). |
 | `tests/fakes.py`, `tests/conftest.py` | Stubs for the IBM service. Tests never need a token. |
+| `src/decoherence_lab/control/` | Phase 2: bit-exact models of the control electronics (NCO, pulses). The VHDL must match them sample for sample. |
+| `docs/control/requirements.md`, `tools/traceability.py` | Requirement IDs (`CTL-…`). Code says `Implements: <ID>`, tests say `Verifies: <ID>`; regenerate `docs/control/traceability.md` after changing tests. |
 | `docs/learning/NN-*.md` | Plain-language notes, one per step. |
 | `results/` | Saved real-hardware runs (JSON). |
 
