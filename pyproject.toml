@@ -7,7 +7,30 @@ license = "MIT"
 license-files = ["LICENSE"]
 requires-python = ">=3.11"
 authors = [{ name = "bjl14710" }]
-dependencies = []
+dependencies = [
+    "numpy>=2.0,<3",
+]
+
+[project.scripts]
+decoherence-lab = "decoherence_lab.cli:main"
+
+[project.optional-dependencies]
+# The simulator needs only NumPy. Qiskit is for cross-checking it and drawing
+# circuits, Aer for noise models, and the IBM runtime for device data and
+# (later) real hardware.
+qiskit = [
+    "qiskit>=2.6,<3",
+    "qiskit-aer>=0.18,<0.19",
+    "qiskit-ibm-runtime>=0.53,<0.54",
+]
+# Plots and the interactive app. pylatexenc is needed by Qiskit's
+# matplotlib circuit drawer.
+gui = [
+    "decoherence-lab[qiskit]",
+    "matplotlib>=3.10,<4",
+    "pylatexenc>=2.10,<3",
+    "streamlit>=1.50,<2",
+]
 
 [dependency-groups]
 dev = [
@@ -30,7 +53,10 @@ xfail_strict = true
 
 [tool.ruff]
 line-length = 100
-src = ["src", "tests"]
+src = ["src", "tests", "app"]
+# .claude/ holds Claude Code configuration copied from another repository, including a
+# stdlib-only helper script and Markdown with code samples. It keeps its own style.
+extend-exclude = [".claude"]
 
 [tool.ruff.lint]
 select = [
@@ -42,8 +68,15 @@ select = [
     "SIM",     # simplifications
     "RUF",     # ruff's own checks
 ]
+# Maths symbols such as × and − in user-facing text are deliberate.
+ignore = ["RUF001", "RUF002", "RUF003"]
 
 [tool.mypy]
 strict = true
-files = ["src"]
+files = ["src", "app"]
 python_version = "3.11"
+
+[[tool.mypy.overrides]]
+# Qiskit ships no type information, so mypy treats what it returns as Any.
+module = ["qiskit", "qiskit.*", "qiskit_aer", "qiskit_aer.*", "qiskit_ibm_runtime", "qiskit_ibm_runtime.*"]
+ignore_missing_imports = true
