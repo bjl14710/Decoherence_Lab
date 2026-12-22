@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 1 · The NCO: a sine wave from a counter</title>
+<style>
+  :root {
+    --bg: #fbfaf7; --card: #ffffff; --ink: #1d1d1f; --muted: #5f6368; --line: #e4e1da;
+    --accent: #2f5fb3; --good: #1e7a46; --bad: #b3261e; --code-bg: #f3f1ec;
+    --kw: #8a3ea8; --num: #a3520f; --str: #2d7a3e; --com: #7a7a7a; --fn: #2f5fb3;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #17181a; --card: #202124; --ink: #ececec; --muted: #a8abb0; --line: #34363a;
+      --accent: #8ab4f8; --good: #6dd49a; --bad: #f28b82; --code-bg: #2a2b2e;
+      --kw: #d7a6ef; --num: #f0b27a; --str: #9ad6a6; --com: #8f9399; --fn: #8ab4f8;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 17px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 780px; margin: 0 auto; padding: 32px 20px 80px; }
+  h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 8px; }
+  h2 { font-size: 1.35rem; margin: 0 0 12px; }
+  h3 { font-size: 1.05rem; margin: 20px 0 6px; }
+  .why { color: var(--muted); font-size: 1.05rem; margin: 0 0 20px; }
+  section { background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+            padding: 22px 24px; margin: 18px 0; }
+  .done-row { display: flex; justify-content: flex-end; margin-top: 12px; }
+  .done-row label { font-size: .9rem; color: var(--muted); cursor: pointer; user-select: none; }
+  #progress { position: sticky; top: 0; z-index: 5; background: var(--bg); padding: 10px 0;
+              border-bottom: 1px solid var(--line); font-size: .9rem; color: var(--muted); }
+  #bar { height: 6px; background: var(--line); border-radius: 3px; margin-top: 6px; overflow: hidden; }
+  #bar > div { height: 100%; width: 0; background: var(--accent); transition: width .2s; }
+  code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .86rem; }
+  :not(pre) > code { background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+  pre { background: var(--code-bg); padding: 14px 16px; border-radius: 8px; overflow-x: auto; line-height: 1.5; }
+  .kw { color: var(--kw); } .num { color: var(--num); } .str { color: var(--str); }
+  .com { color: var(--com); font-style: italic; } .fn { color: var(--fn); }
+  .path { font-size: .85rem; color: var(--muted); margin: 14px 0 4px; font-family: ui-monospace, Menlo, monospace; }
+  table { border-collapse: collapse; width: 100%; font-size: .9rem; margin: 10px 0; }
+  th, td { border-bottom: 1px solid var(--line); padding: 6px 8px; text-align: right; }
+  th:first-child, td:first-child { text-align: left; }
+  th { color: var(--muted); font-weight: 600; }
+  .note { border-left: 3px solid var(--accent); padding: 4px 12px; margin: 12px 0; color: var(--ink); }
+  .label { font-size: .8rem; color: var(--muted); }
+  /* demo */
+  .demo { display: grid; grid-template-columns: 220px 1fr; gap: 18px; align-items: start; }
+  @media (max-width: 640px) { .demo { grid-template-columns: 1fr; } }
+  canvas { width: 220px; height: 220px; }
+  .demo-controls button, .demo-controls select { font: inherit; font-size: .9rem; padding: 4px 10px;
+      border-radius: 6px; border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; }
+  .readout { font-family: ui-monospace, Menlo, monospace; font-size: .85rem; margin-top: 10px; }
+  .readout div { display: flex; justify-content: space-between; border-bottom: 1px dashed var(--line); padding: 2px 0; }
+  /* quiz */
+  .question { margin: 18px 0; }
+  .question > p { font-weight: 600; margin-bottom: 6px; }
+  .options { list-style: none; padding: 0; margin: 0; }
+  .options li { border: 1px solid var(--line); border-radius: 8px; padding: 9px 12px; margin: 6px 0; cursor: pointer; }
+  .options li:hover { border-color: var(--accent); }
+  .options li.right { border-color: var(--good); }
+  .options li.wrong { border-color: var(--bad); }
+  .feedback { margin: 8px 0 0; padding: 8px 12px; border-radius: 8px; background: var(--code-bg); font-size: .92rem; }
+  #score { font-weight: 600; }
+  details { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; margin: 10px 0; }
+  summary { cursor: pointer; font-weight: 600; }
+  .contrast { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 640px) { .contrast { grid-template-columns: 1fr; } }
+  .contrast > div { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; }
+</style>
+</head>
+<body>
+<main>
+
+<div id="progress">Progress: <span id="progress-text">0 of 7 sections</span> · Quiz: <span id="score">0 / 6</span>
+  <div id="bar"><div></div></div></div>
+
+<h1>The NCO: a sine wave from a counter</h1>
+<p class="why">Why this matters for Decoherence Lab: every gate the control layer sends to the (simulated) qubit
+rides on the NCO's carrier. If the NCO is off by one count, the qubit sees the wrong frequency or the wrong phase,
+and the Rabi and T1 experiments in C6 give wrong answers.</p>
+<p class="label">All numbers on this page come from running <code>src/decoherence_lab/control/nco.py</code>
+(simulated, 1 GS/s nominal clock, run 2026-12-22). Nothing here touches real hardware.</p>
+
+<!-- 1 -->
+<section data-section>
+<h2>1. The idea in one picture</h2>
+<p>An <b>NCO</b> (numerically controlled oscillator, also called a <b>DDS</b>, direct digital synthesizer) makes a sine wave
+with nothing but an adder, a register and a table. You already know the pieces from FPGA work:</p>
+<ol>
+  <li><b>Phase accumulator.</b> A 32-bit register. Every clock it adds a constant and wraps around at 2<sup>32</sup>.
+      Think of the register as a point on a circle: 0 is 0°, 2<sup>31</sup> is 180°, 2<sup>32</sup> would be 360°, which is 0 again.</li>
+  <li><b>Frequency tuning word (FTW).</b> The constant it adds. A bigger step goes round the circle faster, so the frequency is higher.</li>
+  <li><b>Sine lookup table (LUT).</b> The top 12 bits of the register (0 … 4095) index a table of 4096 precomputed sine values.
+      The other 20 bits are thrown away for the lookup. That is called <b>phase truncation</b>.</li>
+</ol>
+<p>The one formula to remember:</p>
+<pre>f_out = FTW × f_clk / 2<sup>32</sup>          resolution = f_clk / 2<sup>32</sup> = 0.2328 Hz at 1 GS/s</pre>
+<p>Worked example, 100 MHz at 1 GS/s: FTW = round(100e6 × 2<sup>32</sup> / 1e9) = <b>429,496,730</b> (0x1999999A).
+Plug it back in and you get <b>100,000,000.093 Hz</b>. The NCO can't hit 100 MHz exactly, because 2<sup>32</sup>/10 isn't a whole number.
+It is off by 0.093 Hz, less than half a step.</p>
+
+<h3>Try it: one step per click</h3>
+<div class="demo">
+  <canvas id="wheel" width="440" height="440" aria-label="Phase wheel"></canvas>
+  <div class="demo-controls">
+    <label class="label">Tuning word
+      <select id="ftw-select">
+        <option value="429496730">429,496,730 (100 MHz)</option>
+        <option value="1073741824">1,073,741,824 = 2^30 (250 MHz)</option>
+        <option value="42949673">42,949,673 (10 MHz)</option>
+        <option value="3865470566">3,865,470,566 (900 MHz = −100 MHz)</option>
+      </select></label>
+    <p><button id="step">Step one clock</button> <button id="reset">Reset</button></p>
+    <div class="readout">
+      <div><span>clock k</span><span id="r-k">0</span></div>
+      <div><span>accumulator (32 bits)</span><span id="r-acc">0</span></div>
+      <div><span>address = acc &gt;&gt; 20</span><span id="r-addr">0</span></div>
+      <div><span>sin = LUT[addr]</span><span id="r-sin">0</span></div>
+      <div><span>cos = LUT[(addr+1024) mod 4096]</span><span id="r-cos">32767</span></div>
+      <div><span>did it wrap this clock?</span><span id="r-wrap">–</span></div>
+    </div>
+    <p class="label">Step 100 MHz ten times. On clock 10 the register wraps and reads <b>4</b>, not 0:
+      10 × 429,496,730 = 4,294,967,300 = 2<sup>32</sup> + 4. The 4 counts left over are carried forward, so the phase stays continuous.</p>
+  </div>
+</div>
+<div class="done-row"><label><input type="checkbox" data-done> Mark section complete</label></div>
+</section>
+
+<!-- 2 -->
+<section data-section>
+<h2>2. The concept, piece by piece</h2>
+<h3>Why the wrap is free and correct</h3>
+<p>In VHDL an <code>unsigned(31 downto 0)</code> adder simply drops the carry out. That dropped carry is exactly "subtract one full
+turn". Phase is only meaningful modulo one turn, so the overflow you'd normally treat as a bug is the whole trick here.
+The Python model does the same thing with a mask: <code>&amp; (2**32 - 1)</code>.</p>
+
+<h3>Why only the top 12 bits address the table</h3>
+<p>A table with 2<sup>32</sup> entries would be 8 GB. The top 12 bits give 4096 entries, 8 KB at 16 bits each, which fits in a couple of block RAMs.
+The cost is that the phase used for the lookup can be up to one table step behind the true phase. One step is
+2π/4096 rad, and the sine's steepest slope is 32767 codes per radian, so the worst error is about
+32767 × 2π/4096 ≈ 50.3 codes, plus 0.5 for rounding the table: <b>≤ 50.8 codes</b> (that is requirement CTL-NCO-006).</p>
+<table>
+  <tr><th>Tuning word</th><th>Low 20 bits</th><th>Worst cos error (100,000 samples)</th></tr>
+  <tr><td>1,048,576 = 2<sup>20</sup></td><td>all zero</td><td>0.5</td></tr>
+  <tr><td>1,048,577 = 2<sup>20</sup> + 1</td><td>not zero</td><td>5.2</td></tr>
+  <tr><td>429,496,730 (100 MHz)</td><td>not zero</td><td>40.4</td></tr>
+  <tr><td>530,242,871 (123.456789 MHz)</td><td>not zero</td><td>50.6</td></tr>
+</table>
+<p>If the low 20 bits of the FTW are all zero, the accumulator never has anything in the bits we throw away, so there is no truncation error,
+only the ±0.5 from rounding the table. Analog Devices' AN-1396 states the same rule: no phase-truncation spurs when the tuning word's
+lowest set bit is inside the bits that address the table. The error repeats in a pattern, so in the spectrum it shows up as <b>spurs</b>
+(small unwanted tones), not as white noise. How big those spurs are depends on the tuning word. C3 will measure them on the VHDL.</p>
+
+<h3>I and Q: why we read the table twice</h3>
+<p>The NCO puts out two numbers per clock: <b>sin</b> = LUT[address] and <b>cos</b> = LUT[address + 1024]. 1024 is a quarter of 4096,
+i.e. 90°, and cos(x) = sin(x + 90°). So one table gives both. Together they are a <b>complex</b> sample, cos + j·sin, which
+is a point going round the circle, and the direction it goes tells you the sign of the frequency. In SDR terms these are your
+<b>I</b> (in-phase) and <b>Q</b> (quadrature) local-oscillator outputs.</p>
+
+<h3>Phase offset: turning the pulse without touching the clock</h3>
+<p>A second 32-bit input, the <b>phase offset</b>, is added to the accumulator value <i>just before</i> the table lookup.
+It does not change the accumulator. An offset of 2<sup>30</sup> (a quarter turn) turns the 100 MHz cos stream
+[32767, 26527, 10135, −10087] into [0, −19236, −31160, −31176], which is −sin. On a qubit, that offset picks the axis the
+gate rotates around: an X gate and a Y gate are the same pulse with a 90° different offset.</p>
+<div class="done-row"><label><input type="checkbox" data-done> Mark section complete</label></div>
+</section>
+
+<!-- 3 -->
+<section data-section>
+<h2>3. A minimal NCO you could type in a REPL</h2>
+<p>This is a 12-line NCO with no dependencies, written as plainly as possible. It produces the same samples as the project's model.</p>
+<pre><span class="kw">import</span> math
+
+PHASE_BITS = <span class="num">32</span>                        <span class="com"># accumulator width</span>
+ADDR_BITS  = <span class="num">12</span>                        <span class="com"># bits that address the table</span>
+MASK       = (<span class="num">1</span> &lt;&lt; PHASE_BITS) - <span class="num">1</span>         <span class="com"># 0xFFFF_FFFF: "drop the carry out"</span>
+TABLE = [<span class="fn">round</span>(<span class="num">32767</span> * math.<span class="fn">sin</span>(<span class="num">2</span> * math.pi * a / <span class="num">4096</span>)) <span class="kw">for</span> a <span class="kw">in</span> <span class="fn">range</span>(<span class="num">4096</span>)]
+
+<span class="kw">def</span> <span class="fn">nco</span>(ftw, n, offset=<span class="num">0</span>):
+    acc = <span class="num">0</span>                             <span class="com"># the register, after reset</span>
+    <span class="kw">for</span> _ <span class="kw">in</span> <span class="fn">range</span>(n):
+        addr = ((acc + offset) &amp; MASK) &gt;&gt; (PHASE_BITS - ADDR_BITS)   <span class="com"># top 12 bits</span>
+        <span class="kw">yield</span> TABLE[(addr + <span class="num">1024</span>) % <span class="num">4096</span>], TABLE[addr]           <span class="com"># (cos, sin)</span>
+        acc = (acc + ftw) &amp; MASK                                    <span class="com"># one clock</span>
+
+<span class="fn">print</span>(<span class="fn">list</span>(<span class="fn">nco</span>(<span class="num">429496730</span>, <span class="num">4</span>)))
+<span class="com"># [(32767, 0), (26527, 19236), (10135, 31160), (-10087, 31176)]</span></pre>
+<p class="note">Notice the order inside the loop: the output uses the register's <i>current</i> value, then the register is updated.
+That is what a registered accumulator does in hardware: the first sample after reset is phase 0.</p>
+<div class="done-row"><label><input type="checkbox" data-done> Mark section complete</label></div>
+</section>
+
+<!-- 4 -->
+<section data-section>
+<h2>4. In this project</h2>
+<p>The real model is vectorized with NumPy: it computes all samples at once instead of looping. Here are the parts that matter.</p>
+
+<p class="path">src/decoherence_lab/control/nco.py · <code>ftw_for</code></p>
+<pre><span class="kw">return</span> <span class="fn">round</span>(frequency_hz * PHASE_MODULUS / clock_hz) % PHASE_MODULUS</pre>
+<p>The formula from section 1, solved for the FTW, then rounded to the nearest whole step. The <code>% PHASE_MODULUS</code> handles
+the case where rounding pushes a frequency just below the clock rate up to exactly 2<sup>32</sup>, which is the same as 0.</p>
+
+<p class="path">src/decoherence_lab/control/nco.py · <code>phases</code></p>
+<pre>k = np.<span class="fn">arange</span>(num_samples, dtype=np.uint64)
+<span class="kw">return</span> (np.<span class="fn">uint64</span>(start) + k * np.<span class="fn">uint64</span>(ftw)) &amp; np.<span class="fn">uint64</span>(PHASE_MODULUS - <span class="num">1</span>)</pre>
+<p>Instead of adding FTW k times, it computes <code>start + k × FTW</code> directly. Why is that allowed? Adding then wrapping k times gives
+the same answer as multiplying then wrapping once, because wrapping is "mod 2<sup>32</sup>" and mod commutes with + and ×.
+The product can be bigger than 64 bits, but uint64 wraps at 2<sup>64</sup>, which is a multiple of 2<sup>32</sup>, so the low 32 bits
+are still right. (The test <code>test_accumulator_wraps</code> checks this up to 2<sup>21</sup> samples.)</p>
+
+<p class="path">src/decoherence_lab/control/nco.py · <code>lut_address</code></p>
+<pre>shifted = (phase + np.<span class="fn">uint64</span>(offset)) &amp; np.<span class="fn">uint64</span>(PHASE_MODULUS - <span class="num">1</span>)
+<span class="kw">return</span> (shifted &gt;&gt; np.<span class="fn">uint64</span>(PHASE_BITS - LUT_ADDRESS_BITS)).<span class="fn">astype</span>(np.int64)</pre>
+<p>Offset first, then wrap, then keep the top 12 bits (shift right by 20). Adding the offset <i>before</i> truncating matters:
+if you truncated first and then added a 12-bit offset, any offset finer than one table step (about 0.088°) would be lost. That is requirement CTL-NCO-005.</p>
+
+<p class="path">src/decoherence_lab/control/nco.py · <code>cos_sin</code></p>
+<pre>address = <span class="fn">lut_address</span>(phase, offset)
+cosine = _SINE_TABLE[(address + QUARTER_TURN) % LUT_SIZE]
+<span class="kw">return</span> cosine, _SINE_TABLE[address]</pre>
+<p>One table, read at two addresses 1024 apart. In VHDL this becomes a dual-port block RAM, one port per output.
+The <code>% LUT_SIZE</code> is the 12-bit wrap of the second address; in VHDL a 12-bit unsigned adder does it for free.</p>
+
+<p class="path">src/decoherence_lab/control/nco.py · <code>sine_table</code></p>
+<pre>table: IntArray = np.<span class="fn">rint</span>(LUT_PEAK * np.<span class="fn">sin</span>(angles)).<span class="fn">astype</span>(np.int64)</pre>
+<p>The table is generated once, in Python. In C3 the VHDL package with the table will be written <i>from this function</i>,
+so the hardware and the model can't disagree about a single entry. Sample values: LUT[0] = 0, LUT[1] = 50, LUT[512] = 23170 (45°),
+LUT[1024] = 32767, LUT[3072] = −32767. The peak is ±32767, not −32768, so the wave is symmetric.</p>
+<div class="done-row"><label><input type="checkbox" data-done> Mark section complete</label></div>
+</section>
+
+<!-- 5 -->
+<section data-section>
+<h2>5. Often confused with</h2>
+<h3>Tuning word vs phase offset</h3>
+<div class="contrast">
+  <div><b>Tuning word (FTW)</b><br>Added <i>every clock</i> into the register. It sets the <b>frequency</b>. Changing it
+    changes the rate of turning from that clock on; the phase so far is kept.</div>
+  <div><b>Phase offset</b><br>Added <i>once, at the output</i>, and never stored. It sets the <b>starting angle</b> of what you see.
+    Changing it makes an instant jump in phase; the frequency is unchanged.</div>
+</div>
+<p>Both are 32-bit and both are "added to the phase", which is why they get mixed up. Rule: if it goes into the register, it's
+frequency; if it only goes into the lookup, it's phase.</p>
+
+<h3>NCO vs a PLL / VCO</h3>
+<div class="contrast">
+  <div><b>NCO / DDS (digital)</b><br>Exact, instant frequency changes, perfectly repeatable phase, 0.23 Hz steps.
+    Limited to below f_clk/2 and has truncation spurs.</div>
+  <div><b>PLL with a VCO (analog)</b><br>Makes GHz frequencies with low spurs, but it takes time to settle when retuned, and
+    its phase isn't known to the bit.</div>
+</div>
+<p>Real qubit controllers use both: a PLL makes the GHz local oscillator, and the NCO makes a smaller <b>IF</b> (intermediate
+frequency, tens to hundreds of MHz) that a mixer adds on. This project models only the NCO part and assumes an ideal mixer.</p>
+
+<h3>Frequency resolution vs spectral purity</h3>
+<p>Adding accumulator bits gives finer frequency steps but no cleaner sine. Adding <i>address</i> bits (a bigger table) gives a cleaner sine but no finer steps.
+That is why the two widths are separate: 32 bits for resolution, 12 for the table.</p>
+<div class="done-row"><label><input type="checkbox" data-done> Mark section complete</label></div>
+</section>
+
+<!-- 6 -->
+<section data-section>
+<h2>6. Practice</h2>
+<p>Click an answer. The options are shuffled each time the page opens.</p>
+
+<div class="question" data-question>
+  <p>Q1. What tuning word makes 250 MHz at a 1 GS/s clock?</p>
+  <ul class="options">
+    <li data-correct="false" data-why="250,000,000 is the frequency in Hz, not the tuning word. The tuning word is a fraction of a full turn expressed in 2^32 units: FTW = f_out × 2^32 / f_clk. Feeding 250,000,000 in would give 250e6 × 1e9 / 2^32 ≈ 58.2 MHz.">250,000,000 (the frequency itself)</li>
+    <li data-correct="false" data-why="2^31 is half a turn per clock, which is f_clk / 2 = 500 MHz, the Nyquist frequency. At exactly Nyquist the sine samples are all 0 (or ±peak for cos) and the tone is ambiguous. 250 MHz is a quarter turn per clock, half of this.">2,147,483,648 = 2^31 (half a turn per clock)</li>
+    <li data-correct="true" data-why="250 MHz / 1 GHz = 1/4 of a turn per clock, and a quarter of 2^32 is 2^30 = 1,073,741,824. The model confirms frequency_of(2^30) = 250,000,000.0 Hz exactly, with no rounding, because 2^32/4 is a whole number. Its low 20 bits are zero too, so it has no truncation error.">1,073,741,824 = 2^30 (a quarter turn per clock)</li>
+    <li data-correct="false" data-why="2^28 is one sixteenth of a turn per clock, which is 1e9/16 = 62.5 MHz. This answer comes from counting the quarter twice (dividing 2^32 by 16 instead of 4).">268,435,456 = 2^28 (a sixteenth of a turn)</li>
+  </ul>
+  <p class="feedback" hidden></p>
+</div>
+
+<div class="question" data-question>
+  <p>Q2. At 100 MHz the accumulator reads 4 on clock 10, not 0. What does that tell you?</p>
+  <ul class="options">
+    <li data-correct="false" data-why="Nothing is wrong: 10 × 429,496,730 = 4,294,967,300 = 2^32 + 4. The register wrapped once and kept the remainder. A rounding bug would show up as a mismatch against start + k × FTW mod 2^32, and the tests check that for millions of samples.">A rounding bug: it should read exactly 0 after 10 clocks</li>
+    <li data-correct="true" data-why="The wrap removes exactly one full turn (2^32) and keeps the 4 counts of extra phase. Because the FTW is 429,496,730 rather than the ideal 429,496,729.6, each 10-clock cycle gains 4 counts, which is the 0.093 Hz frequency error showing up as slowly drifting phase. Keeping the remainder is what makes the phase continuous.">The wrap kept the leftover phase, so the phase stays continuous</li>
+    <li data-correct="false" data-why="The NCO is never reset between cycles or pulses; it runs free. A reset would make the phase jump back to 0 and lose the 4 counts, which is exactly the discontinuity the design avoids. Phase continuity is what lets a later pulse be phase-coherent with an earlier one.">The NCO resets each period and 4 is the reset latency</li>
+    <li data-correct="false" data-why="The overflow is not lost information. Dropping the carry out of a 32-bit adder subtracts exactly 2^32 = one full turn, and a full turn is the same angle as no turn. Nothing meaningful is lost; only the count of whole turns, which the sine doesn't care about.">An overflow lost the top bit, so 4 is a corrupted value</li>
+  </ul>
+  <p class="feedback" hidden></p>
+</div>
+
+<div class="question" data-question>
+  <p>Q3. Why does cosine read the table at address + 1024?</p>
+  <ul class="options">
+    <li data-correct="false" data-why="That mixes up table address with time. Being 1024 samples later in time would be a phase shift of 1024 × FTW, which depends on the frequency. The +1024 is in the address, which is a fixed 90° in angle regardless of frequency.">Cosine is sine delayed by 1024 clock cycles</li>
+    <li data-correct="false" data-why="2048 is half the table, which is 180°: sin(x + 180°) = −sin(x). That gives minus sine, not cosine. Cosine needs a quarter turn, 4096/4 = 1024.">1024 is half the table, which is a 180° shift</li>
+    <li data-correct="true" data-why="The table holds one full turn in 4096 entries, so 1024 entries is a quarter turn, 90°, and cos(x) = sin(x + 90°). One table read at two addresses gives both I and Q; in VHDL that is one dual-port block RAM.">1024 is a quarter of 4096, i.e. 90°, and cos(x) = sin(x + 90°)</li>
+    <li data-correct="false" data-why="The model has exactly one table, _SINE_TABLE. A second cosine table would double the memory and risk the two tables being rounded differently. The +1024 address trick is precisely how one table does both jobs.">The second half of the table stores a separate cosine</li>
+  </ul>
+  <p class="feedback" hidden></p>
+</div>
+
+<div class="question" data-question>
+  <p>Q4. FTW 2^20 gives a worst error of 0.5 codes; FTW 2^20 + 1 gives 5.2. Why?</p>
+  <ul class="options">
+    <li data-correct="true" data-why="With FTW = 2^20 the low 20 bits of the accumulator stay zero forever, so truncating them throws nothing away; only the ±0.5 table rounding is left. Adding 1 makes the low bits fill up, so the looked-up phase lags the true phase by up to a step, and the error grows. AN-1396 states the same rule.">The low 20 bits stay zero with 2^20, so truncation drops nothing</li>
+    <li data-correct="false" data-why="2^20 + 1 is not a higher frequency in any meaningful sense: it is 244,140.858 Hz vs 244,140.625 Hz, a 0.23 Hz difference. Error from frequency alone would barely change. What changes is whether the discarded bits are always zero.">The +1 raises the frequency, and higher tones have more error</li>
+    <li data-correct="false" data-why="Odd numbers are not a problem for the accumulator; it adds any 32-bit value exactly. What matters is whether the low 20 bits, which are thrown away at lookup, are zero. 3 × 2^20 has zero low bits and measures 0.5 codes, the same as 2^20.">The accumulator can't add odd numbers exactly</li>
+    <li data-correct="false" data-why="The table is the same for every tuning word; it is built once by sine_table(). Rounding error from the table is at most 0.5, which is what 2^20 shows. The extra error with 2^20 + 1 comes from the address, not the table contents.">The table is rebuilt per tuning word and rounds differently</li>
+  </ul>
+  <p class="feedback" hidden></p>
+</div>
+
+<div class="question" data-question>
+  <p>Q5. ftw_for(900 MHz) at 1 GS/s is 2^32 − ftw_for(100 MHz). What does the NCO put out?</p>
+  <ul class="options">
+    <li data-correct="false" data-why="A 1 GS/s sampler can't represent 900 MHz; anything above f_clk/2 = 500 MHz aliases. Stepping 0.9 of a turn forward each clock looks exactly like stepping 0.1 of a turn backward.">A clean 900 MHz tone, since the FTW is still under 2^32</li>
+    <li data-correct="true" data-why="0.9 turn forward = 0.1 turn backward, so the point goes round the circle the other way at 100 MHz: −100 MHz. cos is unchanged (cos is even), sin flips sign (sin is odd). With only cos you couldn't tell +100 from −100 MHz; with I and Q you can.">A −100 MHz tone: the same cos as 100 MHz, with sin negated</li>
+    <li data-correct="false" data-why="It is the same as 100 MHz only if you look at cos alone. The sin output is negated, so the complex signal cos + j·sin rotates the other way. That sign is the whole reason for having a Q channel.">Exactly the same I and Q samples as the 100 MHz tuning word</li>
+    <li data-correct="false" data-why="ftw_for accepts any frequency in [0, f_clk). It only rejects negative or ≥ f_clk values. Frequencies above f_clk/2 are allowed on purpose, because hardware aliases them the same way and the model should match hardware.">An error: ftw_for rejects anything above f_clk / 2</li>
+  </ul>
+  <p class="feedback" hidden></p>
+</div>
+
+<div class="question" data-question>
+  <p>Q6. You want the next pulse to rotate about Y instead of X. What do you change?</p>
+  <ul class="options">
+    <li data-correct="false" data-why="Changing the FTW changes the frequency. The qubit would then be driven off resonance, and the phase would keep drifting from that clock on, rather than being shifted by a clean 90°.">Add 2^30 to the tuning word for the length of the pulse</li>
+    <li data-correct="false" data-why="Resetting loses the phase the accumulator has built up, so this pulse would no longer be phase-coherent with earlier ones. The NCO runs free and is never reset per pulse for exactly this reason.">Reset the accumulator to 2^30 just before the pulse starts</li>
+    <li data-correct="true" data-why="The phase offset is added only at the lookup, so it rotates the output by exactly 90° (2^30 = a quarter turn) without changing frequency or disturbing the running accumulator. The 100 MHz cos stream becomes −sin: [0, −19236, −31160, −31176].">Set the phase offset to 2^30 for the length of the pulse</li>
+    <li data-correct="false" data-why="Swapping gives sin + j·cos, which is the original signal mirrored and turned: the point now goes round the circle the other way, so the frequency sign flips (+100 MHz becomes −100 MHz). That is not a 90° phase shift, and the qubit would be driven at the wrong frequency. The phase offset gives the clean 90° without this side effect.">Swap the cos and sin outputs going to the DAC</li>
+  </ul>
+  <p class="feedback" hidden></p>
+</div>
+<div class="done-row"><label><input type="checkbox" data-done> Mark section complete</label></div>
+</section>
+
+<!-- 7 -->
+<section data-section>
+<h2>7. Check your understanding</h2>
+<p>Answer in your head (or out loud) before opening each one.</p>
+<details><summary>A colleague widens the accumulator from 32 to 48 bits "to get a cleaner sine". Does it work?</summary>
+<p>No. More accumulator bits give finer frequency steps (1e9/2<sup>48</sup> ≈ 3.6 µHz) but the table is still addressed by 12 bits,
+so the truncation error and its spurs stay about the same. To get a cleaner sine, widen the <i>table address</i> (or add interpolation).</p></details>
+<details><summary>In C3 the VHDL NCO matches the model for 10,000 samples at 250 MHz but fails at 100 MHz. Where do you look first?</summary>
+<p>At 250 MHz the FTW is 2<sup>30</sup>, whose low 20 bits are zero, so the truncation path is never exercised. Look at the
+truncation and offset path: is the offset added before the top 12 bits are taken, and is it the top 12 bits (shift by 20)?
+This is also why the tests use several "awkward" tuning words, not round ones.</p></details>
+<details><summary>Why does the model compute start + k × FTW instead of a running sum, and is the VHDL allowed to differ?</summary>
+<p>It's the same value mod 2<sup>32</sup>, and the NumPy version is fast for millions of samples. The VHDL uses a running sum
+(a register and an adder). They are allowed to differ in <i>how</i> as long as every sample is bit-identical, which is exactly
+what the cocotb testbenches will check.</p></details>
+<div class="done-row"><label><input type="checkbox" data-done> Mark section complete</label></div>
+</section>
+
+<p class="label">Sources: the project's own code and tests (<code>nco.py</code>, <code>tests/test_nco.py</code>,
+<code>docs/control/requirements.md</code>); Analog Devices MT-085, "Fundamentals of Direct Digital Synthesis";
+Analog Devices AN-1396, on calculating phase-truncation spurs. Related note: <code>docs/learning/06-a-qubit-gate-is-a-radio-pulse.md</code>.</p>
+</main>
+
+<script>
+// ---- quiz: shuffle options, check by attribute, keep score ----
+function shuffle(arr){
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+const questions = document.querySelectorAll('[data-question]');
+const firstTry = new Map();
+function updateScore(){
+  let right = 0; firstTry.forEach(v => { if (v) right++; });
+  document.getElementById('score').textContent = right + ' / ' + questions.length +
+    (firstTry.size ? ' (first tries)' : '');
+}
+questions.forEach(q => {
+  const list = q.querySelector('.options');
+  shuffle([...list.children]).forEach(li => list.appendChild(li));
+  const feedback = q.querySelector('.feedback');
+  list.querySelectorAll('li').forEach(li => {
+    li.addEventListener('click', () => {
+      const correct = li.dataset.correct === 'true';
+      if (!firstTry.has(q)) { firstTry.set(q, correct); updateScore(); }
+      list.querySelectorAll('li').forEach(o => o.classList.remove('right', 'wrong'));
+      li.classList.add(correct ? 'right' : 'wrong');
+      feedback.hidden = false;
+      feedback.textContent = (correct ? '✓ Correct. ' : '✗ Not quite. ') + li.dataset.why;
+      feedback.style.color = correct ? 'var(--good)' : 'var(--bad)';
+    });
+  });
+});
+
+// ---- section progress ----
+const boxes = document.querySelectorAll('[data-done]');
+function updateProgress(){
+  const n = [...boxes].filter(b => b.checked).length;
+  document.getElementById('progress-text').textContent = n + ' of ' + boxes.length + ' sections';
+  document.querySelector('#bar > div').style.width = (100 * n / boxes.length) + '%';
+}
+boxes.forEach(b => b.addEventListener('change', updateProgress));
+
+// ---- phase wheel demo: same arithmetic as nco.py ----
+const TABLE = Array.from({length: 4096}, (_, a) => Math.round(32767 * Math.sin(2 * Math.PI * a / 4096)));
+const canvas = document.getElementById('wheel');
+const ctx = canvas.getContext('2d');
+let acc = 0, k = 0, wrapped = null, trail = [];
+function ftw(){ return Number(document.getElementById('ftw-select').value); }
+function draw(){
+  const css = getComputedStyle(document.documentElement);
+  const ink = css.getPropertyValue('--ink').trim(), line = css.getPropertyValue('--line').trim();
+  const accent = css.getPropertyValue('--accent').trim(), muted = css.getPropertyValue('--muted').trim();
+  const W = canvas.width, c = W / 2, r = W * 0.38;
+  ctx.clearRect(0, 0, W, W);
+  ctx.lineWidth = 2; ctx.strokeStyle = line;
+  ctx.beginPath(); ctx.arc(c, c, r, 0, 2 * Math.PI); ctx.stroke();
+  ctx.fillStyle = muted; ctx.font = '22px sans-serif'; ctx.textAlign = 'center';
+  ctx.fillText('0', c + r + 22, c + 8); ctx.fillText('2^30', c, c - r - 14);
+  ctx.fillText('2^31', c - r - 30, c + 8); ctx.fillText('3·2^30', c, c + r + 32);
+  trail.forEach((p, i) => {
+    const a = p / 4294967296 * 2 * Math.PI;
+    ctx.fillStyle = muted; ctx.beginPath();
+    ctx.arc(c + r * Math.cos(a), c - r * Math.sin(a), 6, 0, 2 * Math.PI); ctx.fill();
+  });
+  const a = acc / 4294967296 * 2 * Math.PI, x = c + r * Math.cos(a), y = c - r * Math.sin(a);
+  ctx.strokeStyle = accent; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.moveTo(c, c); ctx.lineTo(x, y); ctx.stroke();
+  ctx.fillStyle = accent; ctx.beginPath(); ctx.arc(x, y, 10, 0, 2 * Math.PI); ctx.fill();
+  const addr = acc >>> 20;
+  document.getElementById('r-k').textContent = k;
+  document.getElementById('r-acc').textContent = acc.toLocaleString('en-US');
+  document.getElementById('r-addr').textContent = addr;
+  document.getElementById('r-sin').textContent = TABLE[addr];
+  document.getElementById('r-cos').textContent = TABLE[(addr + 1024) % 4096];
+  document.getElementById('r-wrap').textContent = wrapped === null ? '–' : (wrapped ? 'yes (carry dropped)' : 'no');
+}
+document.getElementById('step').addEventListener('click', () => {
+  trail.push(acc); if (trail.length > 12) trail.shift();
+  const sum = acc + ftw();
+  wrapped = sum >= 4294967296;
+  acc = sum % 4294967296; k++;
+  draw();
+});
+function reset(){ acc = 0; k = 0; wrapped = null; trail = []; draw(); }
+document.getElementById('reset').addEventListener('click', reset);
+document.getElementById('ftw-select').addEventListener('change', reset);
+draw();
+</script>
+</body>
+</html>
