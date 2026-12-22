@@ -37,6 +37,19 @@ RFSoC data converter would use; no hardware is involved.
 | CTL-NCO-005 | A 32-bit phase offset shall be added to the accumulator, modulo 2³², before the top 12 bits are taken. |
 | CTL-NCO-006 | Every output sample shall be within 32767 × 2π / 4096 + 0.5 (about 50.8) codes of 32767 × cos or sin of the exact, untruncated phase. |
 
+## VHDL implementation
+
+The hardware versions of the blocks above. Each is compared with its Python
+model inside a simulator (GHDL, driven by cocotb). All of this is simulated:
+nothing has been run on an FPGA.
+
+| ID | Requirement |
+|---|---|
+| CTL-HDL-001 | The VHDL phase accumulator shall equal the golden model `nco.phases` bit for bit on every clock cycle, for edge-case tuning words (0, 1, half scale, all ones), random tuning words, and a run of 20,000 cycles. |
+| CTL-HDL-002 | Reset shall be synchronous and active high: a rising edge with `rst = 1` shall set the phase to 0, and `rst` shall have no effect between rising edges. The first rising edge with `rst = 0` shall give 1 × FTW. |
+| CTL-HDL-003 | A new tuning word shall take effect on the next rising edge and continue from the current phase, with no jump. |
+| CTL-HDL-004 | The phase width shall be set by the generic `PHASE_BITS`. The design shall match the model at 32 bits (as used) and at 8 bits. |
+
 ## Pulse generator
 
 | ID | Requirement |

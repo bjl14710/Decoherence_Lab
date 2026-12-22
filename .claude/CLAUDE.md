@@ -14,8 +14,9 @@ uv run ruff check . && uv run ruff format --check .
 uv run mypy
 uv run streamlit run app/main.py  # the GUI
 uv run decoherence-lab run --circuit grover --qubits 3 --marked 101   # dry run
+uv run python tools/run_hdl_tests.py   # VHDL tests; needs GHDL (see hdl/README.md)
 uv run pytest -q --junitxml=build/test-results.xml && \
-  uv run python tools/traceability.py build/test-results.xml   # rebuild the trace matrix
+  uv run python tools/traceability.py build/test-results.xml build/hdl/results.xml   # rebuild the trace matrix (after the HDL tests)
 ```
 
 All four checks must pass before a commit. CI runs the same four on Python
@@ -31,7 +32,8 @@ All four checks must pass before a commit. CI runs the same four on Python
 | `app/main.py` | Streamlit GUI. Calls `import_qiskit_safely()` first (see below). |
 | `tests/fakes.py`, `tests/conftest.py` | Stubs for the IBM service. Tests never need a token. |
 | `src/decoherence_lab/control/` | Phase 2: bit-exact models of the control electronics (NCO, pulses, readout demodulator) that the VHDL must match sample for sample, plus float plant models (`qubit.py`, the resonator half of `readout.py`). |
-| `docs/control/requirements.md`, `tools/traceability.py` | Requirement IDs (`CTL-…`). Code says `Implements: <ID>`, tests say `Verifies: <ID>`; regenerate `docs/control/traceability.md` after changing tests. |
+| `hdl/rtl/`, `hdl/tests/` | VHDL-2008 (`numeric_std` only, synchronous reset, generics, no vendor IP) and its cocotb testbenches, each comparing a block with its Python model. New blocks go in `BENCHES` in `tools/run_hdl_tests.py`. |
+| `docs/control/requirements.md`, `tools/traceability.py` | Requirement IDs (`CTL-…`). Code says `Implements: <ID>` (VHDL in a comment), tests say `Verifies: <ID>`; regenerate `docs/control/traceability.md` after changing tests. |
 | `tools/control_figures.py` | Regenerates the control-layer figures in `docs/control/figures/` and prints the numbers the learning notes quote. |
 | `docs/learning/NN-*.md` | Plain-language notes, one per step. |
 | `results/` | Saved real-hardware runs (JSON). |

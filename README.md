@@ -121,8 +121,10 @@ The project grows in phases; the full plan is in [docs/ROADMAP.md](docs/ROADMAP.
 Phase 2, now in progress, adds a **simulated qubit-control layer**: the FPGA
 signal chain that makes qubit pulses and reads qubits out. So far it has
 bit-exact Python models of the oscillator (NCO), pulse generator and readout
-demodulator, plus a simulated qubit and readout resonator to drive and read;
-the VHDL versions, checked sample for sample against those models, come next. Every
+demodulator, plus a simulated qubit and readout resonator to drive and read.
+The first VHDL block, the NCO's phase accumulator, is in [hdl/](hdl/README.md)
+and matches its model on every clock cycle in simulation; the rest of the VHDL
+comes next. Nothing has been run on an FPGA. Every
 requirement is traced to the code and tests that cover it
 ([requirements](docs/control/requirements.md),
 [traceability matrix](docs/control/traceability.md)).

@@ -114,3 +114,33 @@ def test_duplicate_requirement_is_rejected(tmp_path: Path) -> None:
     path.write_text(REQUIREMENTS + "| CTL-ABC-001 | Again. |\n")
     with pytest.raises(ValueError, match="twice"):
         traceability.read_requirements(path)
+
+
+def test_vhdl_comments_and_a_second_results_file_are_read(tmp_path: Path) -> None:
+    """HDL blocks tag requirements in comments; their results come from cocotb's own file."""
+    (tmp_path / "hdl/rtl").mkdir(parents=True)
+    (tmp_path / "hdl/rtl/block.vhd").write_text(
+        "-- A block.\n-- Implements: CTL-ABC-001,\n--   CTL-ABC-002\nlibrary ieee;\n"
+        "entity my_block is\nend entity my_block;\n"
+    )
+    (tmp_path / "hdl/tests").mkdir()
+    (tmp_path / "hdl/tests/test_block.py").write_text(
+        'async def runs(dut):\n    """Verifies: CTL-ABC-001, CTL-ABC-002"""\n'
+    )
+    (tmp_path / "requirements.md").write_text(REQUIREMENTS)
+    trace = traceability.collect(
+        tmp_path / "requirements.md", [tmp_path / "hdl/rtl"], [tmp_path / "hdl/tests"], tmp_path
+    )
+    assert trace.implemented_by["CTL-ABC-002"] == ["hdl/rtl/block.vhd: my_block"]
+
+    python_xml, hdl_xml = tmp_path / "python.xml", tmp_path / "hdl.xml"
+    python_xml.write_text(f"<testsuites><testsuite>{PASSING}</testsuite></testsuites>")
+    case = '<testcase classname="hdl.tests.test_block" name="runs"/>'
+    hdl_xml.write_text(f"<testsuites><testsuite>{case}</testsuite></testsuites>")
+    assert traceability.problems(trace, traceability.read_results(python_xml, hdl_xml)) == []
+    # Without the HDL results, the HDL tests count as not run.
+    missing = traceability.problems(trace, traceability.read_results(python_xml))
+    assert missing == [
+        "CTL-ABC-001: hdl.tests.test_block.runs not run",
+        "CTL-ABC-002: hdl.tests.test_block.runs not run",
+    ]

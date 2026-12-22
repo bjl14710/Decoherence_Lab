@@ -39,11 +39,68 @@ jobs:
       - name: Tests
         id: tests
         run: uv run pytest --junitxml=build/test-results.xml
-      # Every control-layer requirement needs an implementation and a passing
-      # test, and the committed matrix must match this run. It also runs after
-      # failing tests, to show which requirements they leave unverified.
-      - name: Requirements traceability
-        if: ${{ !cancelled() && steps.tests.outcome != 'skipped' }}
+      - name: Keep the results for the traceability check
+        if: ${{ !cancelled() && steps.tests.outcome != 'skipped' && matrix.python-version == '3.13' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: python-results
+          path: build/test-results.xml
+
+  hdl:
+    name: VHDL tests (GHDL + cocotb)
+    runs-on: ubuntu-24.04 # the GHDL build below is made for this release
+    timeout-minutes: 5
+    env:
+      GHDL: ghdl-mcode-6.0.0-ubuntu24.04-x86_64
+      GHDL_SHA256: 30d6a977b8456d140bbafecbbe64b1947a3d92eeae8f5e6d9f528a174f9566e7
+    steps:
+      - uses: actions/checkout@v6
+      - uses: astral-sh/setup-uv@v7
+        with:
+          python-version: "3.13"
+          enable-cache: true
+      - name: Install Python packages (no Qiskit needed here)
+        run: uv sync --locked
+      - name: Cache GHDL
+        id: ghdl
+        uses: actions/cache@v6
+        with:
+          path: ~/ghdl
+          key: ${{ env.GHDL }}-${{ env.GHDL_SHA256 }}
+      - name: Download GHDL
+        if: steps.ghdl.outputs.cache-hit != 'true'
         run: |
-          uv run python tools/traceability.py build/test-results.xml --check
+          curl -sSfL -o ghdl.tar.gz "https://github.com/ghdl/ghdl/releases/download/v6.0.0/$GHDL.tar.gz"
+          echo "$GHDL_SHA256  ghdl.tar.gz" | sha256sum --check
+          mkdir -p ~/ghdl && tar xzf ghdl.tar.gz -C ~/ghdl --strip-components=1
+      - run: echo "$HOME/ghdl/bin" >> "$GITHUB_PATH"
+      - name: Synthesis check and testbenches
+        run: uv run python tools/run_hdl_tests.py
+      - name: Keep the results for the traceability check
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: hdl-results
+          path: build/hdl/results.xml
+
+  # Every control-layer requirement needs an implementation and a passing
+  # test, in Python or VHDL, and the committed matrix must match this run. It
+  # also runs after failing tests, to show what they leave unverified.
+  traceability:
+    name: requirements traceability
+    needs: [check, hdl]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v8
+        with:
+          name: python-results
+          path: results/python
+      - uses: actions/download-artifact@v8
+        with:
+          name: hdl-results
+          path: results/hdl
+      - run: |
+          python3 tools/traceability.py results/python/test-results.xml results/hdl/results.xml --check
           cat docs/control/traceability.md >> "$GITHUB_STEP_SUMMARY"
