@@ -19,6 +19,7 @@ background, and they follow three rules:
 | 3 | [Reading the charts: amplitudes, probabilities and shot noise](03-reading-measurements.md) | MR 4 |
 | 4 | [Noise and decoherence](04-noise-and-decoherence.md) | MR 5 |
 | 5 | [Running on real hardware](05-running-on-real-hardware.md) | MR 6 |
+| 6 | [A qubit gate is a radio pulse: NCO, I/Q and fixed point](06-a-qubit-gate-is-a-radio-pulse.md) | C1a |
 
 ## Reading order
 

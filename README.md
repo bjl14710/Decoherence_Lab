@@ -117,8 +117,17 @@ through the whole routine.
 
 ## Roadmap
 
-Each step is one small, reviewable pull request with tests and a plain-language
-[learning note](docs/learning/README.md).
+The project grows in phases; the full plan is in [docs/ROADMAP.md](docs/ROADMAP.md).
+Phase 2, now in progress, adds a **simulated qubit-control layer**: the FPGA
+signal chain that makes qubit pulses and reads qubits out. So far it has
+bit-exact Python models of the oscillator (NCO) and pulse generator; the VHDL
+versions, checked sample for sample against those models, come next. Every
+requirement is traced to the code and tests that cover it
+([requirements](docs/control/requirements.md),
+[traceability matrix](docs/control/traceability.md)).
+
+Phase 1 steps, each one small, reviewable pull request with tests and a
+plain-language [learning note](docs/learning/README.md):
 
 | # | Step | Status |
 |---|------|--------|
