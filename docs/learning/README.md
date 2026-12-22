@@ -20,7 +20,11 @@ background, and they follow three rules:
 | 4 | [Noise and decoherence](04-noise-and-decoherence.md) | MR 5 |
 | 5 | [Running on real hardware](05-running-on-real-hardware.md) | MR 6 |
 | 6 | [A qubit gate is a radio pulse: NCO, I/Q and fixed point](06-a-qubit-gate-is-a-radio-pulse.md) | C1a |
+| 7 | [The virtual qubit and how we read it](07-the-virtual-qubit-and-readout.md) | C1b |
 
 ## Reading order
 
 Read them in number order. Each one assumes only the notes before it.
+
+Interactive lessons made by `/teach` are in [lessons/](lessons/); progress is
+tracked in [PROGRESS.md](PROGRESS.md).

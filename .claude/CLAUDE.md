@@ -30,8 +30,9 @@ All four checks must pass before a commit. CI runs the same four on Python
 | `metrics.py`, `results.py`, `plots.py`, `cli.py` | Distances, saved-run files, charts, the `decoherence-lab` command. |
 | `app/main.py` | Streamlit GUI. Calls `import_qiskit_safely()` first (see below). |
 | `tests/fakes.py`, `tests/conftest.py` | Stubs for the IBM service. Tests never need a token. |
-| `src/decoherence_lab/control/` | Phase 2: bit-exact models of the control electronics (NCO, pulses). The VHDL must match them sample for sample. |
+| `src/decoherence_lab/control/` | Phase 2: bit-exact models of the control electronics (NCO, pulses, readout demodulator) that the VHDL must match sample for sample, plus float plant models (`qubit.py`, the resonator half of `readout.py`). |
 | `docs/control/requirements.md`, `tools/traceability.py` | Requirement IDs (`CTL-…`). Code says `Implements: <ID>`, tests say `Verifies: <ID>`; regenerate `docs/control/traceability.md` after changing tests. |
+| `tools/control_figures.py` | Regenerates the control-layer figures in `docs/control/figures/` and prints the numbers the learning notes quote. |
 | `docs/learning/NN-*.md` | Plain-language notes, one per step. |
 | `results/` | Saved real-hardware runs (JSON). |
 

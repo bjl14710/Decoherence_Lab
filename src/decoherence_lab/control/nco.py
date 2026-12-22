@@ -74,6 +74,21 @@ def phases(ftw: int, num_samples: int, start: int = 0) -> NDArray[np.uint64]:
     return (np.uint64(start) + k * np.uint64(ftw)) & np.uint64(PHASE_MODULUS - 1)
 
 
+def phase_at(ftw: int, sample: int, start: int = 0) -> int:
+    """Return the accumulator value on cycle ``sample``: ``(start + sample × ftw) mod 2**32``.
+
+    Implements: CTL-NCO-002
+
+    A free-running NCO's phase depends only on how long it has run, so a
+    pulse that starts on cycle ``sample`` starts with this phase.
+    """
+    _check_word(ftw, "ftw")
+    _check_word(start, "start")
+    if sample < 0:
+        raise ValueError(f"sample must not be negative, got {sample}")
+    return (start + sample * ftw) % PHASE_MODULUS
+
+
 def sine_table() -> IntArray:
     """Return the sine LUT: entry ``a`` is ``round(32767 × sin(2π a / 4096))``.
 

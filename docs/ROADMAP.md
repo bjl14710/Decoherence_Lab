@@ -27,9 +27,9 @@ Traceability: [`docs/control/traceability.md`](control/traceability.md).
 
 | Step | Contents | Status |
 |---|---|---|
-| C1a | Bit-exact Python models of the NCO and pulse generator; requirements and traceability check in CI | ✅ this step |
-| C1b | Virtual qubit (Rabi, T1, T2) and dispersive readout models; IQ-blob and readout-fidelity plots | next |
-| C2 | HDL toolchain (GHDL + cocotb) and the VHDL phase accumulator | |
+| C1a | Bit-exact Python models of the NCO and pulse generator; requirements and traceability check in CI | ✅ done |
+| C1b | Virtual qubit (Rabi, T1, T2) and dispersive readout models; IQ-blob and readout-fidelity plots | ✅ this step |
+| C2 | HDL toolchain (GHDL + cocotb) and the VHDL phase accumulator | next |
 | C3 | VHDL NCO/DDS with spectral and coverage checks | |
 | C4 | VHDL pulse generator and minimal sequencer | |
 | C5 | VHDL readout demodulator and discriminator, with measured latency | |

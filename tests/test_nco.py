@@ -63,6 +63,16 @@ def test_accumulator_stays_exact_over_a_long_run() -> None:
         assert int(phase[k]) == (7 + k * ftw) % TWO_32
 
 
+@pytest.mark.parametrize("ftw", EDGE_FTWS)
+def test_phase_at_a_later_cycle_matches_the_running_accumulator(ftw: int) -> None:
+    """Verifies: CTL-NCO-002"""
+    run = nco.phases(ftw, 5000, start=99)
+    for sample in (0, 1, 4096, 4999):
+        assert nco.phase_at(ftw, sample, start=99) == int(run[sample])
+    with pytest.raises(ValueError, match="negative"):
+        nco.phase_at(ftw, -1)
+
+
 def test_sine_table_matches_its_definition() -> None:
     """Verifies: CTL-NCO-003"""
     table = nco.sine_table()
