@@ -22,7 +22,7 @@ atoms, held in place and driven mostly by lasers.
 | Layer | What it answers | Industry examples | This repository |
 |---|---|---|---|
 | [1. Chip layout](#1-chip-layout) | What shapes go on the chip? | Quantum Metal, KQCircuits, gdsfactory, KLayout | *planned* |
-| [2. Electromagnetic simulation](#2-electromagnetic-simulation) | How will those shapes behave? | Ansys HFSS and Q3D, COMSOL, Sonnet, Palace, Elmer | *planned, optional* |
+| [2. Electromagnetic simulation](#2-electromagnetic-simulation) | How will those shapes behave? | Ansys HFSS and Q3D, COMSOL, Sonnet, Palace, Elmer | *planned* |
 | [3. Qubit physics](#3-qubit-physics) | What frequency, and how long does it last? | scqubits, QuTiP, pyEPR | A small hand-written qubit model |
 | [4. Mechanics and optics](#4-mechanics-and-optics) | What holds it, and how does light reach it? | Ansys Zemax OpticStudio | Nothing, not planned |
 | [5. Fabrication](#5-fabrication) | Who makes the chip? | imec, GlobalFoundries, Anderon | Nothing, not planned |
@@ -49,8 +49,8 @@ libraries: you write code that places a qubit, instead of drawing it.
 - [KLayout](https://www.klayout.de/): the viewer and editor for the finished
   file. It also runs [design-rule checks](https://www.klayout.de/doc/manual/drc.html).
 
-**This repository.** Nothing yet. Phase 5 plans a 2-qubit layout with Quantum
-Metal and KLayout, because both are free and scripted in Python.
+**This repository.** Nothing yet. Phase 5 plans a one-qubit layout with
+Quantum Metal and KLayout, because both are free and scripted in Python.
 
 ## 2. Electromagnetic simulation
 
@@ -80,8 +80,8 @@ PCB trace, it is the same job.
   [qubit tutorial](https://qiskit-community.github.io/qiskit-metal/tut/4-Analysis/4.19-Analyze-a-transmon-using-ElmerFEM.html)
   for.
 
-**This repository.** Nothing yet. Palace is an optional part of phase 5, because
-it is open source and was built for this purpose.
+**This repository.** Nothing yet. Phase 5 plans to simulate the layout's
+capacitance with Palace or Elmer, because both are open source.
 
 ## 3. Qubit physics
 
@@ -210,8 +210,9 @@ decode them, the backlog grows.
 
 The two times come from different experiments, so they are not a race result.
 
-**This repository.** Nothing yet. Phase 3 plans to use Stim, PyMatching and
-Deltakit, then a small decoder in VHDL checked against PyMatching.
+**This repository.** Nothing yet. Phase 3 plans to use Stim and PyMatching,
+then a small decoder in VHDL whose error rate is compared with PyMatching's.
+Deltakit may come later.
 
 ## 8. Compilers and performance
 
