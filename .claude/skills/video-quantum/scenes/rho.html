@@ -1,0 +1,6 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body><script src="props.js"></script><script src="quantum.js"></script><script src="../data/noise.js"></script><script>
+const tb=at('tab',3),d=at('diag',6),c=at('cor',10),p=at('plus',17),q=at('coin',23),n=at('no',26);
+draw(t=>{head('The density matrix','One table for both');[0,1].forEach(i=>{const x=250+i*830,y=330,w=i?q:p,on=P(t,w,w+.5);txt(i?'random coin':'superposition',x+194,285,{a:'center',s:40,w:700,c:i?C.vio:C.acc});
+  A(P(t,tb,tb+.5),()=>{const v=(r,k)=>r==k?(t>=d?'0.5':''):(t>=w?(i?'0':'0.5'):t>=c?'?':'');mat(x,y,190,[[v(0,0),v(0,1)],[v(1,0),v(1,1)]],(r,k)=>r==k?(t>=d&&t<c?C.ok:0):(t>=w?(i?C.bad:C.warn):t>=c?C.warn:0));txt('0',x-34,y+108,{s:34,w:700,c:C.muted,a:'center'});txt('1',x-34,y+306,{s:34,w:700,c:C.muted,a:'center'})})});
+ const L=[[d,'diagonal: the chances of 0 and 1',C.ok],[c,'corners: how firmly the phase is kept',C.warn]];L.forEach(([w,s,k],i)=>A(P(t,w,w+.5),()=>txt(s,960,785+i*56,{a:'center',s:38,w:700,c:k})))});
+</script></body></html>

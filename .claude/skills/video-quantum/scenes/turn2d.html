@@ -1,0 +1,14 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body><script src="props.js"></script><script src="quantum.js"></script><script src="../data/angle.js"></script><script>
+const D=kit.D,O=[640,700],R=430,N=(D.arrows||[]).map(a=>({...a,at:kit.num(a.at,0)})),GO=at('goal',1e9),HE=at('height',1e9);
+const pt=(a,r=R)=>[O[0]+Math.cos(a*DEG)*r,O[1]-Math.sin(a*DEG)*r];
+draw(t=>{head(D.kicker,D.title);g.strokeStyle='#4b5a74';g.lineWidth=3;g.beginPath();g.moveTo(O[0]-R-40,O[1]);g.lineTo(O[0]+R+60,O[1]);g.moveTo(O[0],O[1]+150);g.lineTo(O[0],O[1]-R-30);g.stroke();
+ if(t<GO)txt('marked',O[0]+20,O[1]-R-8,{s:30,w:600,c:C.muted});txt('everything else',O[0]+R+76,O[1]+10,{s:30,w:600,c:C.muted});
+ for(const m of D.mirror||[]){const a=kit.num(m.at,0);A(P(t,a,a+.5),()=>{const p=pt(m.deg,-R*.55),q=pt(m.deg,R*1.12);dash(p[0],p[1],q[0],q[1],C.vio,6);txt(m.label,q[0]+10,q[1]-16,{a:'right',s:32,w:700,c:C.vio})})}
+ A(P(t,GO,GO+.5),()=>{const q=pt(90,R*1.02);dash(O[0],O[1],q[0],q[1],C.ok,6);txt('goal: 90°',q[0]+24,q[1]+24,{s:34,w:700,c:C.ok})});
+ for(const a of D.ang||[]){const w=kit.num(a.at,0),k=ease(P(t,w,w+(a.d||.7)));if(k>0){arc(O[0],O[1],a.r||230,a.a,a.a+(a.b-a.a)*k,C.warn,7);const M=(a.a+a.b)/2,q=pt(Math.abs(M)<3?8:M,(a.r||230)+58);A(k,()=>txt(a.text,q[0],q[1],{a:'center',b:'middle',s:36,w:800,c:C.warn}))}}
+ let i=-1;N.forEach((a,k)=>{if(t>=a.at)i=k});const lab=(a,deg,al=1)=>{const q=pt(deg,R+30),l=Math.cos(deg*DEG);A(al,()=>txt(a.label,q[0]+(l>0?8:-8),q[1]+(deg<0?34:0),{a:l>0?'left':'right',s:32,w:700,c:C.acc}))};
+ for(let k=0;k<i;k++)A(D.trail?.45:.28,()=>{const q=pt(N[k].deg);arrow(O[0],O[1],q[0],q[1],1,C.acc,'',9);if(N[k].label)lab(N[k],N[k].deg)});
+ if(i>=0){const a=N[i],p=ease(P(t,a.at,a.at+1.2));let x,y;if(!i){[x,y]=pt(a.deg,R*ease(P(t,a.at,a.at+.6)))}else if(a.flip!==undefined){const d=(N[i-1].deg-a.flip)*DEG,f=a.flip*DEG,c=Math.cos(d)*R,s=Math.sin(d)*R*(1-2*p);x=O[0]+Math.cos(f)*c-Math.sin(f)*s;y=O[1]-Math.sin(f)*c-Math.cos(f)*s}else[x,y]=pt(N[i-1].deg+(a.deg-N[i-1].deg)*p);
+  arrow(O[0],O[1],x,y,1,C.acc,'',12);if(a.label)lab(a,a.deg,i?P(t,a.at+1,a.at+1.4):P(t,a.at+.5,a.at+.9));A(P(t,HE,HE+.5),()=>{dash(x,y,x,O[1],C.ok,5);txt('0.35',x+16,(y+O[1])/2+10,{s:32,w:700,c:C.ok})})}
+ notes(t,1270,340,84,38)});
+</script></body></html>

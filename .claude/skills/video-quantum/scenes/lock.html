@@ -1,0 +1,7 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body><script src="props.js"></script><script src="quantum.js"></script><script>
+const e=at('easy',3),b=at('big',5),l=at('lock',11),s=at('shor',15),r=at('rhythm',20);
+draw(t=>{head('Factoring','Easy for 15, hard for 600 digits');txt('15',330,370,{a:'center',s:100,w:800,c:C.acc});A(P(t,e,e+.5),()=>txt('=  3 × 5',420,366,{s:76,w:800,c:C.ok}));
+ A(P(t,b,b+.5),()=>{const d='83159072641830596274';rr(960,265,830,240,16,C.panel,C.line,3);for(let i=0;i<5;i++)txt(d.slice(i*3)+d+d.slice(0,i*3+1),990,310+i*44,{s:32,m:1,c:C.muted});txt('=  ?  ×  ?',1375,570,{a:'center',s:54,w:800,c:C.bad});txt('(illustration)',1790,540,{a:'right',s:26,c:C.muted})});
+ A(P(t,l,l+.5),()=>At(330,560,1.1,()=>{g.beginPath();g.arc(0,-34,42,Math.PI,0);g.strokeStyle='#ffd27a';g.lineWidth=14;g.stroke();rr(-62,-36,124,100,14,'#d9a441');dot(0,8,'#5a3d00',11)}));A(P(t,l,l+.5),()=>txt('internet security',430,570,{s:38,w:600}));
+ A(P(t,s,s+.5),()=>txt('1994: Peter Shor, a fast quantum method',330,735,{a:'left',s:42,w:700,c:C.vio}));A(P(t,r,r+.5),()=>{for(let i=0;i<32;i++){const h=i%4==2;rr(330+i*39,h?765:805,16,h?70:30,4,h?C.warn:'#33425f')}})});
+</script></body></html>

@@ -1,0 +1,7 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body><script src="props.js"></script><script src="quantum.js"></script><script src="../data/angle.js"></script><script>
+const h=at('h',1),q=at('q',4),v=at('v',7),s=at('s',11),si=at('sim',15),O=[560,740],R=430,d=103.52,X=O[0]+Math.cos(d*DEG)*R,Y=O[1]-Math.sin(d*DEG)*R;
+draw(t=>{head('The formula','From an angle to a chance');g.strokeStyle='#4b5a74';g.lineWidth=3;g.beginPath();g.moveTo(140,O[1]);g.lineTo(1000,O[1]);g.moveTo(O[0],O[1]);g.lineTo(O[0],270);g.stroke();arc(O[0],O[1],120,0,d,C.warn);txt('103.5°',O[0]+110,O[1]-110,{s:38,w:800,c:C.warn});arrow(O[0],O[1],X,Y,1,C.acc,'',12);
+ A(P(t,h,h+.5),()=>{dash(X,Y,X,O[1],C.ok,7);txt('height',X-24,O[1]-200,{a:'right',s:38,w:700,c:C.ok})});
+ [[h,'height  =  sin( angle )',C.ok],[q,'chance  =  sin²( angle )',C.acc],[v,'sin(103.5°)  =  0.972',C.text],[s,'0.972²  =  94.5%',C.text]].forEach(([w,z,c],i)=>A(P(t,w,w+.5),()=>txt(z,1070,345+i*92,{s:44,w:700,c})));
+ A(P(t,si,si+.5),()=>{card(1050,690,760,130,C.ok);txt('Simulator: '+pct(ANGLE.by_rounds[2]),1430,772,{a:'center',s:50,w:800,c:C.ok})})});
+</script></body></html>

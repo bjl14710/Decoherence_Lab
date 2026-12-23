@@ -1,0 +1,5 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body><script src="props.js"></script><script src="quantum.js"></script><script src="../data/noise.js"></script><script>
+const a=at('a',3),b=at('b',6),v=at('avg',12),d=at('d',14),c=at('c',16),n=at('name',18),s=x=>x<0?'−'+Math.abs(x):String(x),M=k=>NOISE[k].map(r=>r.map(z=>s(z[0])));
+draw(t=>{head('Where the corners go','The average of two perfect tables');[['rho_plus','phase +',a,130,C.acc],['rho_minus','phase −',b,720,C.vio],['rho_average','average',v,1370,C.warn]].forEach(([k,l,w,x,c0],i)=>A(P(t,w,w+.6),()=>{txt(l,x+174,300,{a:'center',s:40,w:700,c:c0});let m=M(k);if(i==2)m=[[t>d?m[0][0]:'',t>c?m[0][1]:''],[t>c?m[1][0]:'',t>d?m[1][1]:'']];mat(x,340,170,m,(r,q)=>r==q?(t>d?C.ok:0):(t>c?C.bad:0));if(i<2)txt('half of the runs',x+174,750,{a:'center',s:32,c:C.muted})}));
+ A(P(t,b,b+.5),()=>txt('+',600,540,{a:'center',s:90,w:700,c:C.muted}));A(P(t,v,v+.5),()=>txt('→',1220,540,{a:'center',s:90,w:700,c:C.muted}));A(P(t,n,n+.5),()=>txt('Decoherence: a phase that nobody can keep track of',960,838,{a:'center',s:42,w:700,c:C.bad}))});
+</script></body></html>

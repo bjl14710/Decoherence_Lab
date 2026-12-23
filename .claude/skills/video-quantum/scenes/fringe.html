@@ -1,0 +1,9 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body><script src="props.js"></script><script src="quantum.js"></script><script src="../data/phase.js"></script><script>
+const ci=at('circ',3),p0=at('p0',8),p9=at('p90',11),p8=at('p180',14),e=at('end',18),D=PHASE;
+draw(t=>{head('Making a phase visible','Sandwich it between two Hadamards');const f=t<p9?0:t<p8?90*ease(P(t,p9,p9+1)):90+90*ease(P(t,p8,p8+1)),on=P(t,p0,p0+.4);
+ g.strokeStyle='#8a99b0';g.lineWidth=5;g.beginPath();g.moveTo(120,420);g.lineTo(820,420);g.stroke();txt('0',95,434,{a:'center',s:42,w:800,c:C.acc});
+ ['H','φ','H'].forEach((s,i)=>A(P(t,ci+i*1,ci+i*1+.4),()=>{const x=[200,410,620][i];rr(x,365,110,110,14,C.panel2,i==1?C.warn:C.acc,5);txt(s,x+55,424,{a:'center',b:'middle',s:54,w:800,c:i==1?C.warn:C.acc})}));
+ A(on,()=>{dial(465,650,115,1,f,C.warn);txt(`φ = ${Math.round(f)}°`,465,820,{a:'center',s:40,w:700,c:C.warn});
+ const q=chart(1050,300,720,440,[0,360],[0,1],{yt:[0,.25,.5,.75,1],xt:[0,90,180,270,360],xf:v=>v+'°',xl:'phase φ',yl:'chance of measuring 1'}),pts=D.angles.map((a,i)=>[a,D.fringe[i]]);A(.35,()=>line(q,pts,C.acc,6));const n=Math.round(f/5);if(n)line(q,pts,C.acc,8,n+1);const y=D.fringe[n],[dx,dy]=q(f,y);dot(dx,dy,C.warn,15);txt(pct(y),dx+28,dy+(y>.9?44:-20),{s:40,w:800})});
+ A(P(t,e,e+.5),()=>txt('phase in, chance out',465,300,{a:'center',s:40,w:700,c:C.ok}))});
+</script></body></html>

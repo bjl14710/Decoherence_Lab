@@ -1,0 +1,7 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body><script src="props.js"></script><script src="quantum.js"></script><script src="../data/noise.js"></script><script>
+const s=at('surf',2),G=at('go',5),a=at('t2',7),b=at('t1',11),m=at('mid',15),D=NOISE.plus;
+draw(t=>{head('On the Bloch sphere','Noise pulls the qubit inside');const p=globe(640,545,285),n=Math.round(36*ease(P(t,G,G+5))),v=D[n];path(p,D.slice(0,n+1).length>1?D.slice(0,n+1):[v,v],C.warn,7);ball(p,v,C.ok,15);
+ const A3=(f,to,c,l)=>{const x=p(f),y=p(to);arrow(x[0],x[1],y[0],y[1],1,c,'',9);txt(l,y[0]+(l=='T2'?-6:-24),y[1]+(l=='T2'?-26:-8),{a:l=='T2'?'center':'right',s:36,w:800,c})};
+ A(P(t,a,a+.5),()=>A3([1,0,-.35],[.25,0,-.35],C.vio,'T2'));A(P(t,b,b+.5),()=>A3([.95,-.45,-.1],[.95,-.45,.6],C.acc,'T1'));A(P(t,m,m+.5),()=>{const c=p([0,0,0]);dot(c[0],c[1],C.bad,13)});
+ [[s,'surface: a perfect qubit',C.ok],[a,'T2: toward the vertical axis',C.vio],[b,'T1: up, toward 0',C.acc],[m,'the middle: a random coin',C.bad]].forEach(([w,z,c],i)=>A(P(t,w,w+.5),()=>{rr(1102,390+i*92,8,46,4,c);txt(z,1130,426+i*92,{s:40,w:600,c})}))});
+</script></body></html>

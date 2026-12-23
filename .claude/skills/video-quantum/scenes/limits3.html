@@ -1,0 +1,7 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body><script src="props.js"></script><script src="quantum.js"></script><script>
+const m=at('map',2),o=at('one',7),e=at('ent',10),f=at('four',14);
+draw(t=>{head('Two warnings','Where the picture stops');A(P(t,m,m+.5),()=>{const p=globe(420,480,170);ball(p,turn([1,0,0],[0,0,1],t*25),C.ok);txt('A map of the state',420,735,{a:'center',s:40,w:700});txt('not a photo of the qubit',420,785,{a:'center',s:36,w:600,c:C.muted})});
+ A(P(t,o,o+.5),()=>{g.fillStyle=C.line;g.fillRect(840,250,4,560);for(const x of[1090,1430]){globe(x,410,115,{poles:0})}arrow(1215,410,1305,410,1,C.vio,'',6);arrow(1305,410,1215,410,1,C.vio,'',6)});
+ A(P(t,e,e+.5),()=>{cross(1090,410,95);cross(1430,410,95);txt('Two entangled qubits do not fit here',1260,590,{a:'center',s:38,w:700,c:C.bad})});
+ A(P(t,f,f+.5),()=>{['00','01','10','11'].forEach((s,i)=>{const x=975+i*190;dial(x,705,62,[.71,0,0,.71][i],0,C.ok,{lw:7});txt(s,x,808,{a:'center',s:32,w:700,m:1})});txt('for example',1260,632,{a:'center',s:28,c:C.muted})})});
+</script></body></html>

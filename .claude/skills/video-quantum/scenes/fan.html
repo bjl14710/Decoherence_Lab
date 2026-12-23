@@ -1,0 +1,8 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body><script src="props.js"></script><script src="quantum.js"></script><script src="../data/noise.js"></script><script>
+const r=at('runs',5),G=at('go',9),E=at('every',12),V=at('avg',14),co=at('cor',18),T=at('t',21),D=NOISE,X=500,Y=520,R=255;
+draw(t=>{head('T2','The phase drifts');let n=t<G?0:t<V?Math.min(110,Math.round((t-G)/(E+1.2-G)*110)):t<T?Math.round(100*P(t,V,V+(T-V)*.8)):30;n=cl(n,0,120);dial(X,Y,R,0,0);
+ A(P(t,r,r+.4),()=>D.phases.forEach(p=>{const a=p[n];g.beginPath();g.moveTo(X,Y);g.lineTo(X+Math.cos(a)*R,Y-Math.sin(a)*R);g.strokeStyle=hexa(C.acc,.4);g.lineWidth=4;g.stroke()}));
+ if(t>V){const L=D.average_arrow[n]*R;arrow(X,Y,X+Math.max(L,14),Y,1,C.warn,'',14)}txt(`${D.time_us[n].toFixed(0)} µs`,X,835,{a:'center',s:40,w:700});txt('40 runs, one arrow each',X,248,{a:'center',s:30,c:C.muted});
+ A(P(t,V,V+.5),()=>{const q=chart(1000,320,770,410,[0,60],[0,1],{yt:[0,.25,.5,.75,1],xt:[0,15,30,45,60],xl:'time in microseconds',yl:'length of the average arrow'}),pts=D.time_us.map((u,i)=>[u,D.average_arrow[i]]);line(q,pts,C.warn,7,t<T?n+1:121);A(P(t,co,co+.5),()=>txt('= 2 × the corner of the table',1770,480,{a:'right',s:34,w:700,c:C.ok}));
+  A(P(t,T,T+.5),()=>{const[x,y]=q(15,D.average_arrow[30]);dash(x,q(0,1)[1],x,q(0,0)[1],C.vio);dot(x,y,C.warn,14);txt('T2 = 15 µs',x+18,q(0,1)[1]+32,{s:36,w:700,c:C.vio});txt('37% left',x+28,y-10,{s:40,w:800})})})});
+</script></body></html>

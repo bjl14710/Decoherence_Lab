@@ -1,0 +1,9 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body><script src="props.js"></script><script src="quantum.js"></script><script>
+const m1=at('m1',2),m2=at('m2',4),h=at('h',7),r1=at('r1',9),r2=at('r2',11),ph=at('ph',14),R=kit.D.rows,COIN=kit.D.coin;
+function bar2(x,y,a,c){[a,1-a].forEach((v,i)=>{rr(x,y-52+i*62,360,42,8,'#131d30');if(v>0)rr(x,y-52+i*62,360*v,42,8,c);txt(String(i),x-34,y-20+i*62,{s:32,w:700,c:C.muted});txt(pct(v),x+376,y-20+i*62,{s:32,w:700})})}
+draw(t=>{head(kit.D.kicker,kit.D.title);A(P(t,m1,m1+.5),()=>txt('measure',640,275,{a:'center',s:34,w:600,c:C.muted}));A(P(t,h,h+.5),()=>txt('Hadamard first, then measure',1370,275,{a:'center',s:34,w:600,c:C.muted}));
+ R.forEach((r,i)=>{const y=400+i*250,c=i?C.vio:C.acc,mm=i?m2:m1,rr2=i?r2:r1;if(COIN&&i)coin(230,y,1.15,'?');else qubit(230,y,1.1,Math.PI/2,c);txt(r.name,230,y+118,{a:'center',s:30,w:600});
+  A(P(t,mm,mm+.5),()=>bar2(480,y,.5,c));A(P(t,h,h+.5),()=>{arrow(970,y,1060,y,1,C.muted,'',6);rr(1080,y-40,80,80,12,C.panel2,C.warn,4);txt('H',1120,y+4,{a:'center',b:'middle',s:44,w:800,c:C.warn})});
+  A(P(t,rr2,rr2+.5),()=>bar2(1270,y,r.after,c))});
+ A(P(t,ph,ph+.5),()=>txt(kit.D.end,960,832,{a:'center',s:46,w:800,c:C.ok}))});
+</script></body></html>

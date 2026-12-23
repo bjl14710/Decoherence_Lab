@@ -1,0 +1,7 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body><script src="props.js"></script><script src="quantum.js"></script><script src="../data/angle.js"></script><script>
+const s=at('seven',3),m=at('marked',6),two=at('two',10),u=at('up',13),ac=at('across',15),ar=at('arrow',18),[,,[,A7,M]]=ANGLE.arrows,O=[1180,770],R=440,v=A7/Math.sqrt(7);
+draw(t=>{head('Fewer numbers','Eight amplitudes, but only two values');const L=['000','001','010','011','100','101','110','111'];bars(L.map((_,i)=>i==5?M:v),110,770,820,440,{labels:L,ls:28,vs:28,col:i=>i==5?(t>m?C.warn:C.acc):(t>s&&t<m?C.ok:C.acc)});
+ txt('amplitudes after round one',520,860,{a:'center',s:30,w:600,c:C.muted});
+ A(P(t,u,u+.5),()=>{arrow(O[0],O[1],O[0],O[1]-R-50,1,C.warn,'',5);txt('the marked answer',O[0]+26,O[1]-R-26,{s:34,w:600,c:C.warn})});A(P(t,ac,ac+.5),()=>{arrow(O[0],O[1],O[0]+R+90,O[1],1,C.ok,'',5);txt('everything else',O[0]+R+90,O[1]+46,{a:'right',s:34,w:600,c:C.ok})});
+ A(P(t,ar,ar+.5),()=>{const x=O[0]+A7*R,y=O[1]-M*R;dash(x,y,x,O[1],C.warn,3);dash(x,y,O[0],y,C.ok,3);arrow(O[0],O[1],x,y,ease(P(t,ar,ar+1)),C.acc,'',12);txt('the whole state',x+26,y+10,{s:36,w:700,c:C.acc})})});
+</script></body></html>

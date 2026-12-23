@@ -1,0 +1,7 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body><script src="props.js"></script><script src="quantum.js"></script><script src="../data/angle.js"></script><script>
+const G=at('g',6),c=at('c',9),r=at('root',14),k=at('know',18),S=v=>v.toLocaleString('en-US');
+draw(t=>{head('A longer list','About a million answers');[[8,20.7,'8 answers'],[ANGLE.big_items,.056,S(ANGLE.big_items)+' answers']].forEach(([n,d,l],i)=>{const x=150+i*860,y=430,R=520;g.strokeStyle='#4b5a74';g.lineWidth=3;g.beginPath();g.moveTo(x,y);g.lineTo(x+R+20,y);g.stroke();arrow(x,y,x+Math.cos(d*DEG)*R,y-Math.sin(d*DEG)*R,1,C.acc,'',9);txt(l,x,y+48,{s:34,w:600,c:C.muted});txt(`start: ${d}°`,x,y+96,{s:36,w:800,c:C.warn})});
+ const W=1240,m=ANGLE.big_items/2;A(P(t,G,G+.5),()=>{txt('Grover',330,612,{a:'right',s:36,w:700,c:C.ok});rr(360,582,Math.max(2,W*ANGLE.big_rounds/m),42,1,C.ok);txt(S(ANGLE.big_rounds)+' rounds',385,614,{s:36,w:800,c:C.ok})});
+ A(P(t,c,c+.5),()=>{txt('one by one',330,680,{a:'right',s:36,w:700,c:C.bad});rr(360,650,Math.max(2,W*ease(P(t,c,c+1.6))),42,6,C.bad);txt('about '+S(m)+' tries',1590,638,{a:'right',s:36,w:800,c:C.bad})});
+ A(P(t,r,r+.5),()=>txt('rounds grow with √N: a square root, not an exponential',360,762,{s:36,w:700,c:C.acc}));A(P(t,k,k+.5),()=>txt('You must know how many answers are marked',360,824,{s:36,w:700,c:C.warn}))});
+</script></body></html>

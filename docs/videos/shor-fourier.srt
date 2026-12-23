@@ -1,0 +1,384 @@
+1
+00:00:00,350 --> 00:00:01,942
+What are the factors of fifteen?
+
+2
+00:00:02,222 --> 00:00:03,464
+Easy: three and five.
+
+3
+00:00:03,744 --> 00:00:06,003
+Now try a number with six hundred digits.
+
+4
+00:00:06,283 --> 00:00:09,545
+Nobody has published a fast way on an ordinary computer,
+
+5
+00:00:09,545 --> 00:00:12,166
+and a lot of internet security rests on that.
+
+6
+00:00:12,446 --> 00:00:16,578
+In nineteen ninety four, Peter Shor found a fast way for a quantum computer.
+
+7
+00:00:16,858 --> 00:00:18,450
+It works by finding a rhythm.
+
+8
+00:00:19,550 --> 00:00:21,444
+Start with ordinary arithmetic.
+
+9
+00:00:21,724 --> 00:00:24,116
+Take one, and keep multiplying by seven.
+
+10
+00:00:24,396 --> 00:00:28,440
+But after every step, keep only the remainder after dividing by fifteen.
+
+11
+00:00:28,720 --> 00:00:30,709
+One, seven, four, thirteen.
+
+12
+00:00:30,989 --> 00:00:31,929
+And then one again.
+
+13
+00:00:32,209 --> 00:00:34,070
+Seven, four, thirteen, one.
+
+14
+00:00:34,350 --> 00:00:36,425
+The pattern repeats every four steps.
+
+15
+00:00:36,705 --> 00:00:38,693
+That number, four, is called the period.
+
+16
+00:00:39,817 --> 00:00:41,042
+Why do we want the period?
+
+17
+00:00:41,322 --> 00:00:42,959
+Because it gives away the factors.
+
+18
+00:00:43,239 --> 00:00:44,740
+Take half of the period: two.
+
+19
+00:00:45,020 --> 00:00:46,717
+Seven squared is forty nine.
+
+20
+00:00:46,997 --> 00:00:48,761
+One below that is forty eight.
+
+21
+00:00:49,041 --> 00:00:50,325
+One above it is fifty.
+
+22
+00:00:50,605 --> 00:00:53,464
+Now ask what forty eight and fifteen have in common.
+
+23
+00:00:53,744 --> 00:00:54,310
+Three.
+
+24
+00:00:54,590 --> 00:00:55,846
+And fifty and fifteen?
+
+25
+00:00:56,126 --> 00:00:56,728
+Five.
+
+26
+00:00:57,008 --> 00:00:58,046
+There are the factors.
+
+27
+00:00:58,326 --> 00:01:00,311
+That part is easy for any computer.
+
+28
+00:01:01,417 --> 00:01:03,262
+The hard part is finding the period.
+
+29
+00:01:03,542 --> 00:01:06,695
+For a huge number, the pattern is far too long to write down.
+
+30
+00:01:06,975 --> 00:01:08,572
+So here is the quantum part.
+
+31
+00:01:08,852 --> 00:01:12,512
+Four qubits hold all the steps, from zero to fifteen, at once.
+
+32
+00:01:12,792 --> 00:01:15,137
+Next to each step, we compute its remainder.
+
+33
+00:01:15,417 --> 00:01:17,060
+Now read only the remainder.
+
+34
+00:01:17,340 --> 00:01:18,223
+Say it is four.
+
+35
+00:01:18,503 --> 00:01:20,858
+Every step that gave something else is gone.
+
+36
+00:01:21,138 --> 00:01:23,784
+Steps two, six, ten and fourteen remain.
+
+37
+00:01:24,917 --> 00:01:26,250
+What is left is a comb.
+
+38
+00:01:26,530 --> 00:01:29,302
+The teeth are four apart, so the period is in there.
+
+39
+00:01:29,582 --> 00:01:32,365
+But if we measure now, we get one tooth, at random.
+
+40
+00:01:32,645 --> 00:01:35,459
+Run it again, and the whole comb may start somewhere else.
+
+41
+00:01:35,739 --> 00:01:38,142
+One tooth tells you nothing about the spacing.
+
+42
+00:01:39,250 --> 00:01:43,077
+So we need a tool that sees the spacing, and ignores the starting point.
+
+43
+00:01:43,357 --> 00:01:45,089
+That is the Fourier transform.
+
+44
+00:01:45,369 --> 00:01:47,057
+It tests one rhythm at a time.
+
+45
+00:01:47,337 --> 00:01:49,096
+For every tooth, it draws an arrow,
+
+46
+00:01:49,096 --> 00:01:51,659
+and turns that arrow a little more with every step.
+
+47
+00:01:51,939 --> 00:01:55,678
+With the wrong rhythm, the arrows point in all directions, and cancel.
+
+48
+00:01:55,958 --> 00:01:58,112
+With the right rhythm, they line up, and add.
+
+49
+00:01:59,217 --> 00:02:01,115
+Do this for all sixteen rhythms.
+
+50
+00:02:01,395 --> 00:02:03,104
+Twelve of them cancel to zero.
+
+51
+00:02:03,384 --> 00:02:06,196
+Four are left: zero, four, eight and twelve.
+
+52
+00:02:06,476 --> 00:02:10,257
+The comb could have started anywhere, and these peaks would be in the same place.
+
+53
+00:02:10,537 --> 00:02:14,565
+The starting point only changes their phase, and a measurement does not see that.
+
+54
+00:02:15,684 --> 00:02:16,586
+Now we measure.
+
+55
+00:02:16,866 --> 00:02:17,960
+Say we get twelve.
+
+56
+00:02:18,240 --> 00:02:22,255
+Twelve sixteenths is three quarters, and the four at the bottom is the period.
+
+57
+00:02:22,535 --> 00:02:24,490
+A four works as well: one quarter.
+
+58
+00:02:24,770 --> 00:02:25,782
+An eight does not.
+
+59
+00:02:26,062 --> 00:02:29,075
+It gives one half, so we try two, and the test fails.
+
+60
+00:02:29,355 --> 00:02:30,953
+And a zero tells us nothing.
+
+61
+00:02:31,233 --> 00:02:33,247
+So half of the time we have the answer.
+
+62
+00:02:33,527 --> 00:02:35,116
+Otherwise, we run it again.
+
+63
+00:02:36,218 --> 00:02:38,368
+Here is the whole thing in the project's simulator.
+
+64
+00:02:38,648 --> 00:02:42,341
+First, the comb, with its teeth at two, six, ten and fourteen.
+
+65
+00:02:42,621 --> 00:02:44,689
+Then the transform, and the chances.
+
+66
+00:02:44,969 --> 00:02:46,336
+Which results are possible?
+
+67
+00:02:46,616 --> 00:02:48,566
+Zero, four, eight and twelve.
+
+68
+00:02:48,846 --> 00:02:52,529
+And the last step, the common factors with fifteen: three and five.
+
+69
+00:02:53,651 --> 00:02:55,287
+How big is this transform?
+
+70
+00:02:55,567 --> 00:03:00,226
+On four qubits, it takes four Hadamards, six controlled turns, and two swaps.
+
+71
+00:03:00,506 --> 00:03:04,397
+An ordinary fast Fourier transform has to work through the whole list,
+
+72
+00:03:04,397 --> 00:03:06,510
+and the list doubles with every qubit.
+
+73
+00:03:06,790 --> 00:03:10,667
+Here, the number of gates grows only with the square of the number of qubits.
+
+74
+00:03:10,947 --> 00:03:11,966
+But there is a price.
+
+75
+00:03:12,246 --> 00:03:13,840
+You never see the whole spectrum.
+
+76
+00:03:14,120 --> 00:03:15,559
+You get one sample from it.
+
+77
+00:03:16,684 --> 00:03:18,486
+This is the circuit in the project.
+
+78
+00:03:18,767 --> 00:03:20,484
+One Hadamard for each qubit.
+
+79
+00:03:20,764 --> 00:03:24,539
+Then a turn for every qubit below it, smaller for the ones further away.
+
+80
+00:03:24,819 --> 00:03:26,763
+At the end, the order is reversed.
+
+81
+00:03:27,044 --> 00:03:31,865
+The tests compare it with the definition of the Fourier transform, for up to four qubits.
+
+82
+00:03:32,984 --> 00:03:34,287
+Now for the honest part.
+
+83
+00:03:34,567 --> 00:03:37,771
+Our run is a simulation, with four qubits for the steps.
+
+84
+00:03:38,051 --> 00:03:42,153
+We wrote the multiplication down as a table, instead of building it from gates.
+
+85
+00:03:42,434 --> 00:03:44,517
+Real keys are a very different size.
+
+86
+00:03:44,797 --> 00:03:48,913
+In twenty twenty five, one estimate was just under a million noisy qubits.
+
+87
+00:03:49,193 --> 00:03:52,831
+In twenty twenty six, another came down to under one hundred thousand.
+
+88
+00:03:53,111 --> 00:03:55,867
+The largest arrays today hold about ten thousand,
+
+89
+00:03:55,867 --> 00:03:58,905
+and long programs on them are still an open challenge.
+
+90
+00:03:59,185 --> 00:04:03,043
+And replacements for those keys have been a standard since twenty twenty four.
+
+91
+00:04:04,151 --> 00:04:06,781
+So, factoring is turned into finding a period.
+
+92
+00:04:07,061 --> 00:04:09,478
+A quantum computer holds all the steps at once,
+
+93
+00:04:09,478 --> 00:04:12,256
+but looking at them directly gives you nothing useful.
+
+94
+00:04:12,536 --> 00:04:16,641
+The Fourier transform makes the wrong rhythms cancel, and the right ones add.
+
+95
+00:04:16,921 --> 00:04:19,198
+Then ordinary arithmetic does the rest.
+
+96
+00:04:19,478 --> 00:04:22,303
+It is interference again, just as in the first video.
+

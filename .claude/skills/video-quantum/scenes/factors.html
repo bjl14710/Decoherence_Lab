@@ -1,0 +1,6 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body><script src="props.js"></script><script src="quantum.js"></script><script>
+const h=at('half',4),s=at('sq',7),l=at('lo',9),u=at('hi',11),a=at('g3',17),b=at('g5',21),e=at('easy',24),bx=(x,y,w,T,v,c,S=56)=>A(P(at0,w,w+.5),()=>{card(x-190,y-60,380,120,c);txt(v,x,y+4,{a:'center',b:'middle',s:S,w:800,c})});let at0=0;
+draw(t=>{at0=t;head('Why the period helps','It gives away the factors');bx(330,350,.2,0,'period 4',C.warn);A(P(t,h,h+.4),()=>arrow(530,350,650,350,1,C.muted,'',7));bx(860,350,h,0,'half = 2',C.warn);A(P(t,s,s+.4),()=>arrow(1060,350,1180,350,1,C.muted,'',7));bx(1390,350,s,0,'7² = 49',C.acc);
+ [[l,a,560,'48','3','48 and 15 share'],[u,b,720,'50','5','50 and 15 share']].forEach(([w,z,y,n,f,q])=>{A(P(t,w,w+.5),()=>{txt(n=='48'?'one below':'one above',330,y+14,{a:'center',s:38,w:600,c:C.muted});card(520,y-60,230,120,C.acc);txt(n,635,y+4,{a:'center',b:'middle',s:64,w:800,c:C.acc})});A(P(t,z-1.2,z-.7),()=>{txt(q,830,y+14,{s:42,w:600});arrow(1200,y,1300,y,1,C.muted,'',7)});A(P(t,z,z+.4),()=>{card(1330,y-60,200,120,C.ok);txt(f,1430,y+4,{a:'center',b:'middle',s:76,w:800,c:C.ok})})});
+ A(P(t,e,e+.5),()=>txt('15 = 3 × 5',1690,655,{a:'center',s:46,w:800,c:C.ok}))});
+</script></body></html>

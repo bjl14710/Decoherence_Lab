@@ -1,0 +1,8 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body><script src="props.js"></script><script src="quantum.js"></script><script>
+const i0=at('i',4),mu=at('mul',7),tw=at('twice',10),eq=at('eq',14),iq=at('iq',19),X=620,Y=545,R=250;
+draw(t=>{head('Complex numbers','The letter i is a quarter turn');const an=90*ease(P(t,mu+.4,mu+1.6))+90*ease(P(t,tw,tw+1.2));dial(X,Y,R,0,0);
+ [['1',0,1],['i',90,P(t,i0,i0+.5)],['−1',180,P(t,tw+1,tw+1.5)],['−i',270,P(t,eq,eq+.5)]].forEach(([s,q,o])=>A(o,()=>txt(s,X+Math.cos(q*DEG)*(R+52),Y-Math.sin(q*DEG)*(R+46),{a:'center',b:'middle',s:50,w:800,c:s=='i'?C.vio:C.text})));
+ A(t<mu?P(t,i0,i0+.5):0,()=>arrow(X,Y,X,Y-R,1,C.vio,'',10));dial(X,Y,R,1,an,C.acc,{bare:1,lw:12});if(an>1)arc(X,Y,90,0,an,C.warn);
+ A(P(t,mu,mu+.5),()=>txt('× i   =   turn by 90°',1080,400,{s:48,w:700,c:C.warn}));A(P(t,tw,tw+.5),()=>txt('twice   =   180°',1080,490,{s:48,w:700,c:C.warn}));A(P(t,eq,eq+.5),()=>txt('i × i  =  −1',1080,600,{s:64,w:800,c:C.ok}));
+ A(P(t,iq,iq+.5),()=>{txt('Radio: I is this way →, Q is this way ↑',1080,710,{s:36,w:600,c:C.muted});txt('The same plane',1080,762,{s:36,w:600,c:C.muted})})});
+</script></body></html>

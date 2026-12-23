@@ -1,0 +1,7 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body><script src="props.js"></script><script src="quantum.js"></script><script src="../data/shor.js"></script><script>
+const u=at('rule',2),s=at('seq',10),a=at('again',14),r=at('rep',19),p=at('per',22),V=SHOR.powers;
+draw(t=>{head('Ordinary arithmetic','Multiply by 7, keep the remainder of 15');A(P(t,u,u+.5),()=>txt('× 7,  then the remainder after ÷ 15',520,280,{a:'center',s:40,w:700,c:C.warn}));
+ const X=520,Y=555,R=190,q=[90,0,-90,180];q.forEach((d,i)=>{const w=s+i*.75,x=X+Math.cos(d*DEG)*R*1.25,y=Y-Math.sin(d*DEG)*R;A(P(t,w,w+.4),()=>{g.beginPath();g.arc(x,y,64,0,7);g.fillStyle=C.panel2;g.fill();g.strokeStyle=C.acc;g.lineWidth=5;g.stroke();txt(String(V[i]),x,y+3,{a:'center',b:'middle',s:56,w:800,c:C.acc})});const n=q[(i+1)%4],x2=X+Math.cos(n*DEG)*R*1.25,y2=Y-Math.sin(n*DEG)*R,k=i==3?a:w+.4,L=Math.hypot(x2-x,y2-y),ux=(x2-x)/L,uy=(y2-y)/L;arrow(x+ux*76,y+uy*76,x2-ux*76,y2-uy*76,P(t,k,k+.4),C.warn,'',7)});
+ V.slice(0,12).forEach((v,i)=>{const w=i<4?s+i*.75:i==4?a:r+(i-5)*.2;A(P(t,w,w+.3),()=>{const x=1010+(i%4)*200,y=330+Math.floor(i/4)*130;rr(x,y,170,100,14,i%4?C.panel:hexa(C.ok,.18),i%4?C.line:C.ok,4);txt(String(v),x+85,y+53,{a:'center',b:'middle',s:50,w:800,c:i%4?C.text:C.ok})})});
+ A(P(t,p,p+.5),()=>txt('period = 4',1395,800,{a:'center',s:60,w:800,c:C.ok}))});
+</script></body></html>

@@ -1,0 +1,9 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body><script src="props.js"></script><script src="quantum.js"></script><script src="../data/shor.js"></script><script>
+const teeth=(off,x,y,w,h,c,hot=-1)=>{const s=w/16;g.strokeStyle='#4b5a74';g.lineWidth=3;g.beginPath();g.moveTo(x,y);g.lineTo(x+w,y);g.stroke();for(let i=0;i<16;i++){const on=i%4==off;rr(x+i*s+s*.2,y-(on?h:6),s*.6,on?h:6,on?8:2,on?(i==hot?C.warn:c):'#33425f')}};
+
+const nm=at('name',4),d=at('draw',9),w=at('wrong',14),ca=at('cancel',17),r=at('right',20),ad=r+1.5,W=SHOR.winding;
+draw(t=>{head('The Fourier transform','Test one rhythm at a time');A(.95,()=>teeth(2,130,430,760,120,C.acc));txt('the comb',130,285,{s:32,w:600,c:C.muted});const k=t<r?3:4,X=1330,Y=520,R=230,s0=t<r?d:r,S=t<w?2.6:1.2;
+ A(P(t,d,d+.5),()=>{dial(X,Y,R,0,0);[2,6,10,14].forEach((x,i)=>{const p=ease(P(t,s0+.3+i*(t<r?.9:.25),s0+.9+i*(t<r?.9:.25)));if(p<=0)return;const a=k*x*22.5*p,al=t<r?1:1;arrow(X,Y,X+Math.cos(a*DEG)*R*(.8+i*.05),Y-Math.sin(a*DEG)*R*(.8+i*.05),1,[C.acc,C.vio,C.warn,C.ok][i],'',10);A(.9,()=>dot(130+(x+.5)*47.5,460,[C.acc,C.vio,C.warn,C.ok][i],12))});txt(t<r?'rhythm 3':'rhythm 4',X,248,{a:'center',s:44,w:800,c:t<r?C.bad:C.ok})});
+ const no=(o,s,y,c)=>A(P(t,o,o+.5),()=>txt(s,130,y,{s:42,w:700,c}));no(nm,'tests a rhythm, ignores the start',560,C.text);no(d,'one arrow per tooth, turned by its step',630,C.text);no(ca,'wrong rhythm: they cancel',700,C.bad);no(ad,'right rhythm: they add up',770,C.ok);
+ A(P(t,ca,ca+.4)*(t<r?1:0),()=>txt('sum = 0',X,835,{a:'center',s:50,w:800,c:C.bad}));A(P(t,ad,ad+.4),()=>txt('sum = 4 arrows long',X,835,{a:'center',s:50,w:800,c:C.ok}))});
+</script></body></html>

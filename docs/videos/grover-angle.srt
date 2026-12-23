@@ -1,0 +1,300 @@
+1
+00:00:00,350 --> 00:00:03,225
+Grover's search finds one marked answer in a list.
+
+2
+00:00:03,505 --> 00:00:07,033
+With eight answers, one round gives a chance of seventy eight percent.
+
+3
+00:00:07,313 --> 00:00:09,299
+Two rounds give ninety four and a half.
+
+4
+00:00:09,579 --> 00:00:11,730
+And three rounds drop it to thirty three.
+
+5
+00:00:12,010 --> 00:00:13,643
+More work, and a worse answer.
+
+6
+00:00:13,923 --> 00:00:14,429
+Why?
+
+7
+00:00:14,709 --> 00:00:16,961
+The reason is one picture, and one angle.
+
+8
+00:00:18,083 --> 00:00:19,513
+Here are the eight amplitudes.
+
+9
+00:00:19,793 --> 00:00:22,580
+Seven of them are ordinary, and they always stay equal.
+
+10
+00:00:22,860 --> 00:00:24,541
+Only the marked one is different.
+
+11
+00:00:24,821 --> 00:00:26,615
+So we do not need eight numbers.
+
+12
+00:00:26,895 --> 00:00:27,684
+Two are enough.
+
+13
+00:00:27,964 --> 00:00:31,344
+How much is on the marked answer, and how much is on everything else.
+
+14
+00:00:31,624 --> 00:00:35,772
+Put them on two axes, and the whole state becomes one arrow on a flat sheet.
+
+15
+00:00:36,883 --> 00:00:38,632
+At the start, all eight are equal.
+
+16
+00:00:38,912 --> 00:00:41,640
+The marked answer holds only one eighth of the chance.
+
+17
+00:00:41,920 --> 00:00:43,887
+So the arrow lies almost flat.
+
+18
+00:00:44,167 --> 00:00:47,781
+Its height is one over the square root of eight, zero point three five.
+
+19
+00:00:48,061 --> 00:00:50,641
+That is an angle of twenty point seven degrees.
+
+20
+00:00:50,921 --> 00:00:51,993
+Remember that angle.
+
+21
+00:00:52,273 --> 00:00:53,869
+Everything else follows from it.
+
+22
+00:00:54,149 --> 00:00:56,582
+Our goal is to make the arrow point straight up.
+
+23
+00:00:57,683 --> 00:01:00,740
+Step one of a round flips the sign of the marked answer.
+
+24
+00:01:01,020 --> 00:01:02,764
+In the picture, up becomes down.
+
+25
+00:01:03,044 --> 00:01:05,651
+The arrow is mirrored across the flat axis.
+
+26
+00:01:05,931 --> 00:01:07,591
+It was at plus twenty point seven.
+
+27
+00:01:07,871 --> 00:01:09,877
+Now it is at minus twenty point seven.
+
+28
+00:01:10,983 --> 00:01:13,952
+Step two mirrors every amplitude around the average.
+
+29
+00:01:14,232 --> 00:01:16,051
+In the picture, that is a mirror too.
+
+30
+00:01:16,332 --> 00:01:20,187
+This time, the mirror is the line where all eight are equal: the starting line.
+
+31
+00:01:20,467 --> 00:01:23,088
+The arrow was forty one point four degrees below it.
+
+32
+00:01:23,368 --> 00:01:27,604
+So it lands forty one point four degrees above it, at sixty two point one degrees.
+
+33
+00:01:28,717 --> 00:01:29,581
+Here is the key.
+
+34
+00:01:29,861 --> 00:01:32,169
+Two mirrors in a row always make a turn.
+
+35
+00:01:32,449 --> 00:01:35,120
+And the turn is twice the angle between the mirrors.
+
+36
+00:01:35,400 --> 00:01:37,880
+The mirrors are twenty point seven degrees apart.
+
+37
+00:01:38,160 --> 00:01:41,724
+So every round turns the arrow by forty one point four degrees.
+
+38
+00:01:42,004 --> 00:01:43,359
+Always the same amount.
+
+39
+00:01:43,639 --> 00:01:45,517
+It cannot slow down near the target.
+
+40
+00:01:46,650 --> 00:01:48,153
+So now we can simply count.
+
+41
+00:01:48,433 --> 00:01:50,057
+The start is at twenty point seven.
+
+42
+00:01:50,337 --> 00:01:52,389
+Round one: sixty two point one.
+
+43
+00:01:52,669 --> 00:01:55,156
+Round two: one hundred and three point five.
+
+44
+00:01:55,436 --> 00:01:56,562
+The target is ninety,
+
+45
+00:01:56,562 --> 00:01:59,942
+so we are thirteen and a half degrees past it, but still close.
+
+46
+00:02:00,222 --> 00:02:03,010
+Round three: one hundred and forty four point nine.
+
+47
+00:02:03,290 --> 00:02:05,260
+Now we are falling down the other side.
+
+48
+00:02:06,383 --> 00:02:08,717
+The height of the arrow is the sine of its angle.
+
+49
+00:02:08,997 --> 00:02:10,626
+Square it, and you have the chance.
+
+50
+00:02:10,906 --> 00:02:15,390
+The sine of one hundred and three point five degrees is zero point nine seven two.
+
+51
+00:02:15,670 --> 00:02:18,015
+Squared, that is ninety four and a half percent.
+
+52
+00:02:18,295 --> 00:02:21,959
+The simulator, which knows nothing about angles, gives the same number.
+
+53
+00:02:23,083 --> 00:02:25,996
+In the project, the whole explanation is two lines.
+
+54
+00:02:26,276 --> 00:02:28,061
+The first finds the starting angle.
+
+55
+00:02:28,341 --> 00:02:32,655
+The second turns it by two angles per round, takes the sine, and squares it.
+
+56
+00:02:32,935 --> 00:02:35,582
+The tests check it against the full simulation.
+
+57
+00:02:36,683 --> 00:02:38,960
+The project's app draws the same curve.
+
+58
+00:02:39,240 --> 00:02:41,376
+Zero, one, two, three rounds.
+
+59
+00:02:41,656 --> 00:02:42,901
+Now look at round six.
+
+60
+00:02:43,181 --> 00:02:45,347
+It is almost exactly one hundred percent.
+
+61
+00:02:45,627 --> 00:02:48,475
+The arrow has swung on, until it points straight down.
+
+62
+00:02:48,755 --> 00:02:50,881
+Down counts as well, because we square.
+
+63
+00:02:51,161 --> 00:02:54,533
+But that costs three times the work, for about five points more.
+
+64
+00:02:55,650 --> 00:02:59,639
+For a longer list, the starting angle is smaller, and so is every turn.
+
+65
+00:02:59,919 --> 00:03:03,513
+With about a million answers, the best is eight hundred and four rounds.
+
+66
+00:03:03,793 --> 00:03:07,602
+Trying them one by one takes about half a million tries on average.
+
+67
+00:03:07,882 --> 00:03:11,735
+That is a real speedup, but it is a square root, not an exponential one.
+
+68
+00:03:12,015 --> 00:03:14,160
+And you need to know how many answers are marked.
+
+69
+00:03:14,440 --> 00:03:16,472
+Otherwise, you do not know when to stop.
+
+70
+00:03:17,584 --> 00:03:20,961
+So, the eight amplitudes are really one arrow on a flat sheet.
+
+71
+00:03:21,241 --> 00:03:24,092
+A round is two mirrors, and two mirrors make a turn.
+
+72
+00:03:24,372 --> 00:03:27,615
+For eight answers, that is forty one point four degrees each time.
+
+73
+00:03:27,895 --> 00:03:29,908
+Two rounds come closest to straight up.
+
+74
+00:03:30,188 --> 00:03:31,513
+A third goes past it.
+
+75
+00:03:31,793 --> 00:03:33,415
+That is why more is not better.
+

@@ -22,13 +22,15 @@ background, and they follow three rules:
 | 6 | [A qubit gate is a radio pulse: NCO, I/Q and fixed point](06-a-qubit-gate-is-a-radio-pulse.md) | C1a |
 | 7 | [The virtual qubit and how we read it](07-the-virtual-qubit-and-readout.md) | C1b |
 | 8 | [Checking hardware against a model: the phase accumulator in VHDL](08-checking-hardware-against-a-model.md) | C2 |
+| 9 | [Phase, angles, noise, checks and rhythms: the maths behind the videos](09-the-math-behind-the-videos.md) | V2 |
 
 ## Reading order
 
 Read them in number order. Each one assumes only the notes before it.
 
-Prefer to watch first? Two narrated videos cover the maths (notes 1 and 2) and the
-control electronics (notes 6 to 8): [docs/videos/](../videos/README.md).
+Prefer to watch first? Narrated videos cover the first maths (notes 1 and 2), the
+control electronics (notes 6 to 8) and five further topics (note 9):
+[docs/videos/](../videos/README.md).
 
 Interactive lessons made by `/teach` are in [lessons/](lessons/); progress is
 tracked in [PROGRESS.md](PROGRESS.md).

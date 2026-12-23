@@ -1,0 +1,5 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body><script src="props.js"></script><script src="quantum.js"></script><script src="../data/shor.js"></script><script>
+const T=[at('twelve',2),at('four',9),at('eight',12),at('zero',19)],h=at('half',22),R=SHOR.reads;
+draw(t=>{head('Read the answer','The bottom of the fraction');txt('1000 simulated shots',1790,190,{a:'right',s:28,c:C.muted});[['12','1100','12/16 = 3/4','period 4',C.ok],['4','0100','4/16 = 1/4','period 4',C.ok],['8','1000','8/16 = 1/2','2? The test fails',C.bad],['0','0000','0/16 = 0','tells us nothing',C.bad]].forEach(([k,b,f,r,c],i)=>{const y=250+i*132;A(P(t,T[i],T[i]+.5),()=>{rr(130,y,1660,114,16,C.panel,C.line,3);txt(k,240,y+76,{a:'center',s:64,w:800,c:C.acc});txt(R[b]+' times',340,y+70,{s:34,c:C.muted});txt(f,640,y+76,{s:54,w:800});txt(r,1230,y+74,{s:46,w:800,c})})});
+ A(P(t,h,h+.5),()=>txt('right half of the time; otherwise, run it again',960,840,{a:'center',s:44,w:700,c:C.warn}))});
+</script></body></html>

@@ -1,0 +1,9 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body><script src="props.js"></script><script src="quantum.js"></script><script>
+const Q=(x,y,v,c=C.acc,s=1)=>{g.beginPath();g.arc(x,y,62*s,0,7);g.fillStyle=hexa(c,.18);g.fill();g.strokeStyle=c;g.lineWidth=5;g.stroke();txt(v,x,y+3,{a:'center',b:'middle',s:56*s,w:800,c})};
+const ST=(z,o,x,y,s=52)=>{g.font=F(800,s,1);const p=[[z[0],C.acc],[z[1],C.muted],['  +  ',C.muted],[o[0],C.vio],[o[1],C.muted]];let w=0;for(const[k]of p)w+=g.measureText(k).width;let X=x-w/2;for(const[k,c]of p){txt(k,X,y,{s,w:800,m:1,c});X+=g.measureText(k).width}};
+
+const f=at('flip',2),a=at('a',4),b=at('b',8),k=at('both',13),n=at('num',18),d=at('found',23);
+draw(t=>{head('An error happens','Which qubit was it?');['left','middle','right'].forEach((s,i)=>{const X=480+i*480,h=i==1&&t>f,X2=h?X+Math.sin(t*40)*10*(1-P(t,f,f+.8)):X;Q(X2,400,h&&t>k?'!':'?',h&&t>k?C.bad:C.acc,1.25);txt(s,X,530,{a:'center',s:38,w:700,c:h&&t>k?C.bad:C.text})});if(t>f&&t<f+1.2)txt('flip!',960,300,{a:'center',s:44,w:800,c:C.bad});
+ [[a,'A',720],[b,'B',1200]].forEach(([w,s,X])=>{g.strokeStyle='#4b5a74';g.lineWidth=6;g.beginPath();g.moveTo(X-155,400);g.lineTo(X+155,400);g.stroke();const on=t>w;rr(X-50,350,100,100,16,C.panel2,on?C.bad:C.muted,6);txt(s,X,403,{a:'center',b:'middle',s:54,w:800,c:on?C.bad:C.muted});A(P(t,w,w+.4),()=>txt('different',X,500,{a:'center',s:36,w:700,c:C.bad}))});
+ A(P(t,k,k+.5),()=>txt('only the middle one is in both checks',960,615,{a:'center',s:42,w:700,c:C.warn}));const e=t>f+.8;ST(['0.6',e?'|010⟩':'|000⟩'],['0.8',e?'|101⟩':'|111⟩'],960,735,58);A(P(t,n,n+.5),()=>rr(500,665,920,100,18,null,C.ok,5));A(P(t,d,d+.5),()=>txt('found, without touching 0.6 and 0.8',960,835,{a:'center',s:44,w:800,c:C.ok}))});
+</script></body></html>

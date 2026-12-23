@@ -1,0 +1,6 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body><script src="props.js"></script><script src="quantum.js"></script><script src="../data/code.js"></script><script>
+const te=at('ten',4),h=at('hun',10),k=at('half',15),G=at('good',18),R=CODE.rates;
+draw(t=>{head('Does it pay off?','Good qubits get much better');const q=chart(230,300,900,440,[0,.6],[0,.65],{yt:[0,.1,.2,.3,.4,.5,.6],xt:[0,.1,.2,.3,.4,.5,.6],xf:pct,xl:'chance that one qubit flips',yl:'chance of a wrong result'});line(q,[[0,0],[.6,.6]],C.muted,5);line(q,R,C.ok,8);{const[x,y]=q(.4,.4);txt('one bare qubit',x-30,y-24,{a:'right',s:32,w:700,c:C.muted});const[a,b]=q(.27,.15);txt('three-qubit code',a+80,b+36,{s:32,w:700,c:C.ok})}
+ [[te,.1,'10%','2.8%'],[h,.01,'1%','0.03%'],[k,.5,'50%','50%']].forEach(([w,p,a,b],i)=>A(P(t,w,w+.5),()=>{const v=R[Math.round(p*100)][1],[x,y]=q(p,v),c=i==2?C.bad:C.warn;dot(x,y,c,14);card(1240,290+i*145,560,120,c);txt(a,1280,368+i*145,{s:48,w:800,c:C.muted});txt('→',1440,366+i*145,{s:44,c:C.muted});txt(b,1540,368+i*145,{s:54,w:800,c})}));
+ A(P(t,G,G+.5),()=>txt('it only helps if the qubits are good enough',1520,790,{a:'center',s:29,w:700,c:C.ok}))});
+</script></body></html>

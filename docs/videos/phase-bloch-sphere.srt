@@ -1,0 +1,372 @@
+1
+00:00:00,350 --> 00:00:01,382
+Here are two qubits.
+
+2
+00:00:01,662 --> 00:00:04,909
+Measure the first, and you get zero or one, fifty fifty.
+
+3
+00:00:05,189 --> 00:00:07,525
+Measure the second: also fifty fifty.
+
+4
+00:00:07,805 --> 00:00:08,772
+They look the same.
+
+5
+00:00:09,052 --> 00:00:11,897
+Now put both through the same gate first, a Hadamard.
+
+6
+00:00:12,177 --> 00:00:13,983
+The first is now always zero.
+
+7
+00:00:14,263 --> 00:00:15,677
+The second is always one.
+
+8
+00:00:15,957 --> 00:00:17,383
+So they were different all along.
+
+9
+00:00:17,663 --> 00:00:19,170
+The difference is called phase.
+
+10
+00:00:20,283 --> 00:00:24,560
+In the first video, an amplitude was a number that could be plus or minus.
+
+11
+00:00:24,840 --> 00:00:26,053
+Really, it is an arrow.
+
+12
+00:00:26,333 --> 00:00:28,307
+It has a length, and it has a direction.
+
+13
+00:00:28,587 --> 00:00:31,009
+The length squared is the chance, as before.
+
+14
+00:00:31,289 --> 00:00:32,761
+The direction is the phase.
+
+15
+00:00:33,041 --> 00:00:35,211
+Plus is an arrow at zero degrees.
+
+16
+00:00:35,491 --> 00:00:38,326
+Minus is the same arrow, turned half way round.
+
+17
+00:00:38,606 --> 00:00:40,974
+And everything in between is allowed too.
+
+18
+00:00:42,083 --> 00:00:44,988
+Engineers write these arrows as complex numbers.
+
+19
+00:00:45,268 --> 00:00:48,580
+The strange letter i is just an arrow at ninety degrees.
+
+20
+00:00:48,860 --> 00:00:51,158
+Multiplying by i means: turn a quarter.
+
+21
+00:00:51,438 --> 00:00:53,784
+Do it twice, and you have turned half way round.
+
+22
+00:00:54,064 --> 00:00:55,144
+That is minus one.
+
+23
+00:00:55,424 --> 00:00:57,256
+So i times i is minus one.
+
+24
+00:00:57,536 --> 00:00:59,327
+There is nothing imaginary about it.
+
+25
+00:00:59,607 --> 00:01:00,415
+It is a turn.
+
+26
+00:01:00,695 --> 00:01:04,795
+If you have worked with I and Q signals in radio, this is the same picture.
+
+27
+00:01:05,917 --> 00:01:09,132
+A qubit has two arrows, one for zero and one for one.
+
+28
+00:01:09,412 --> 00:01:12,357
+Turn both by the same angle, and no measurement can tell.
+
+29
+00:01:12,637 --> 00:01:14,981
+That is a global phase, and you can ignore it.
+
+30
+00:01:15,261 --> 00:01:18,192
+Turn only one of them, and the angle between them changes.
+
+31
+00:01:18,472 --> 00:01:21,202
+That is the relative phase, and that one is real.
+
+32
+00:01:22,317 --> 00:01:24,371
+So what is left to describe a qubit?
+
+33
+00:01:24,651 --> 00:01:25,394
+Two things.
+
+34
+00:01:25,674 --> 00:01:29,273
+How the chance is split between zero and one, and the relative phase.
+
+35
+00:01:29,553 --> 00:01:33,082
+That is two angles, like latitude and longitude on a globe.
+
+36
+00:01:33,362 --> 00:01:34,601
+This is the Bloch sphere.
+
+37
+00:01:34,881 --> 00:01:36,274
+The north pole is zero.
+
+38
+00:01:36,554 --> 00:01:37,889
+The south pole is one.
+
+39
+00:01:38,169 --> 00:01:40,425
+On the equator, the chance is fifty fifty.
+
+40
+00:01:40,705 --> 00:01:42,955
+And how far you go around it is the phase.
+
+41
+00:01:44,084 --> 00:01:46,459
+The plus state sits here, at zero degrees.
+
+42
+00:01:46,739 --> 00:01:50,364
+The minus state is on the opposite side, at one hundred and eighty.
+
+43
+00:01:50,644 --> 00:01:52,740
+Those were the two qubits from the start.
+
+44
+00:01:53,020 --> 00:01:55,434
+And at ninety degrees is the state with an i in it.
+
+45
+00:01:55,714 --> 00:01:58,379
+All three are fifty fifty, and all three are different.
+
+46
+00:01:59,484 --> 00:02:00,924
+Now gates become easy.
+
+47
+00:02:01,204 --> 00:02:03,800
+Every gate on one qubit is a turn of the globe.
+
+48
+00:02:04,080 --> 00:02:08,152
+X is a half turn around this sideways axis, so zero becomes one.
+
+49
+00:02:08,432 --> 00:02:11,019
+Hadamard is a half turn around a tilted axis.
+
+50
+00:02:11,299 --> 00:02:12,882
+It takes zero to the equator.
+
+51
+00:02:13,162 --> 00:02:15,722
+S is a quarter turn around the vertical axis.
+
+52
+00:02:16,002 --> 00:02:17,534
+It changes only the phase.
+
+53
+00:02:17,814 --> 00:02:20,137
+T is half of that: forty five degrees.
+
+54
+00:02:21,251 --> 00:02:24,084
+How do you see a phase, if it does not change the chances?
+
+55
+00:02:24,364 --> 00:02:25,355
+You sandwich it.
+
+56
+00:02:25,635 --> 00:02:28,403
+One Hadamard, then the phase, then another Hadamard.
+
+57
+00:02:28,683 --> 00:02:31,234
+With no phase, the answer is always zero.
+
+58
+00:02:31,514 --> 00:02:33,523
+At ninety degrees, it is fifty fifty.
+
+59
+00:02:33,803 --> 00:02:36,453
+At one hundred and eighty degrees, it is always one.
+
+60
+00:02:36,733 --> 00:02:39,507
+The second Hadamard turned the phase into a chance.
+
+61
+00:02:39,787 --> 00:02:42,672
+Many quantum algorithms end with a step like this.
+
+62
+00:02:43,784 --> 00:02:46,417
+Let us check that with the project's own simulator.
+
+63
+00:02:46,697 --> 00:02:48,981
+We make the plus state and the minus state.
+
+64
+00:02:49,261 --> 00:02:51,875
+The chances are the same: one half and one half.
+
+65
+00:02:52,155 --> 00:02:54,289
+Now we add the second Hadamard to each.
+
+66
+00:02:54,569 --> 00:02:56,124
+The first is always zero.
+
+67
+00:02:56,404 --> 00:02:57,819
+The second is always one.
+
+68
+00:02:58,951 --> 00:03:03,031
+In the project, a turn around the vertical axis is one small matrix.
+
+69
+00:03:03,311 --> 00:03:07,715
+One arrow turns back by half the angle, and the other turns forward by half.
+
+70
+00:03:07,995 --> 00:03:11,600
+What counts is the angle between them, and that is the full angle.
+
+71
+00:03:12,718 --> 00:03:15,392
+On real hardware, this is not abstract at all.
+
+72
+00:03:15,672 --> 00:03:17,073
+A gate is a radio pulse,
+
+73
+00:03:17,073 --> 00:03:19,992
+and the wave in that pulse has a phase of its own.
+
+74
+00:03:20,272 --> 00:03:22,447
+Here are two pulses in our virtual qubit.
+
+75
+00:03:22,727 --> 00:03:25,455
+They have the same size and the same frequency.
+
+76
+00:03:25,735 --> 00:03:28,881
+The second wave simply starts a quarter turn further along.
+
+77
+00:03:29,161 --> 00:03:31,104
+The first tips the qubit this way.
+
+78
+00:03:31,384 --> 00:03:32,898
+The second tips it that way.
+
+79
+00:03:33,178 --> 00:03:36,295
+So the phase of the wave chooses the axis of the turn.
+
+80
+00:03:36,575 --> 00:03:39,582
+And a turn around the vertical axis needs no pulse at all.
+
+81
+00:03:39,862 --> 00:03:42,748
+You just shift the phase of every pulse that follows.
+
+82
+00:03:43,851 --> 00:03:44,731
+Two warnings.
+
+83
+00:03:45,011 --> 00:03:47,123
+The globe is a map, not a photograph.
+
+84
+00:03:47,403 --> 00:03:51,153
+The qubit is not a little ball, and nothing inside the chip is pointing up.
+
+85
+00:03:51,433 --> 00:03:53,489
+And the globe holds one qubit only.
+
+86
+00:03:53,769 --> 00:03:56,724
+Two entangled qubits do not fit on two globes.
+
+87
+00:03:57,004 --> 00:03:59,000
+They need their own list of four arrows.
+
+88
+00:04:00,118 --> 00:04:03,899
+So, an amplitude is an arrow, and its direction is the phase.
+
+89
+00:04:04,179 --> 00:04:06,816
+Only the angle between the two arrows is real.
+
+90
+00:04:07,096 --> 00:04:11,140
+The Bloch sphere shows the chance as height, and the phase as the way around.
+
+91
+00:04:11,420 --> 00:04:12,726
+Every gate is a turn.
+
+92
+00:04:13,006 --> 00:04:15,482
+And a second Hadamard makes the phase visible.
+
+93
+00:04:15,762 --> 00:04:19,335
+And that is what the pulses in the FPGA video are steering.
+
