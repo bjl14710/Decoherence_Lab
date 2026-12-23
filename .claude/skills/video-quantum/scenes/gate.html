@@ -1,0 +1,10 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body><script src="props.js"></script><script src="quantum.js"></script><script src="../data/math.js"></script><script>
+const D=kit.D,M=at('mat',1),V=at('vin',3),R1=at('r1',5),R2=at('r2',8),SQ=at('sq',11);
+draw(t=>{head(D.head[0],D.head[1]);const y0=270,rh=130;
+ const lit=t>=R1&&t<R2?0:t>=R2&&t<SQ?1:-1;
+ A(P(t,M,M+.6),()=>{rr(120,y0,420,2*rh,18,C.panel,C.vio,4);[['0.71','0.71'],['0.71','−0.71']].forEach((r,i)=>{if(lit===i)rr(130,y0+i*rh+10,400,rh-20,12,hexa(C.vio,.25));r.forEach((s,j)=>txt(s,235+j*195,y0+i*rh+84,{a:'center',s:54,w:700,m:1,c:s[0]==='−'?C.bad:C.text}))});txt('Hadamard gate',330,y0+2*rh+46,{a:'center',s:30,c:C.vio,w:600})});
+ A(P(t,V,V+.6),()=>{txt('×',585,y0+rh+18,{a:'center',s:56,w:700});rr(630,y0,190,2*rh,18,C.panel,C.acc,4);D.vec.forEach((s,i)=>txt(s,725,y0+i*rh+84,{a:'center',s:54,w:700,m:1}));txt('qubit',725,y0+2*rh+46,{a:'center',s:30,c:C.acc,w:600});txt('=',865,y0+rh+18,{a:'center',s:56,w:700})});
+ [[R1,D.t1,C.acc],[R2,D.t2,C.ok]].forEach(([T,q,c],i)=>{const y=y0+i*rh,bad=D.cancel&&i===1;const e=i?SQ:R2,st=Math.min(1.1,(e-T)/5);
+  A(P(t,T,T+.4),()=>{card(910,y+8,890,rh-16,C.line);const u=[1060,1210,1360];q.slice(0,3).forEach((s,k)=>A(P(t,T+k*st*.6,T+k*st*.6+.4),()=>txt(s,u[k],y+82,{a:'center',s:k===1?50:42,w:700,m:1,c:s==='−'?C.bad:C.text})));A(P(t,T+3*st,T+3*st+.4),()=>{txt('=',1510,y+82,{a:'center',s:46,w:700});txt(q[3],1650,y+86,{a:'center',s:58,w:800,m:1,c:bad?C.bad:C.ok})})})});
+ A(P(t,SQ,SQ+.6),()=>{const p=P(t,SQ,SQ+1.2);[['chance of 0',D.res[0]],['chance of 1',D.res[1]]].forEach(([l,v],i)=>{const y=640+i*92,w=v*v;txt(l,130,y+44,{s:36,w:600,c:C.muted});rr(400,y,800,62,10,C.panel2);if(w>.01)rr(400,y,800*w*p,62,10,i?C.vio:C.acc);txt(pct(w),1230,y+47,{s:46,w:800})});wrap(D.note,1410,692,400,50,{s:40,w:700,c:C.warn})})});
+</script></body></html>

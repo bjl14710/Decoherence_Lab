@@ -1,0 +1,6 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body><script src="props.js"></script><script src="quantum.js"></script><script src="../data/math.js"></script><script>
+const im=[2,5,6].map(k=>{const i=new Image();i.src=`../data/app${k}.png`;return i}),TT=[0,at('two',4),at('meas',8)],SM=at('sim',11),N=[['Step 2 of 5','The marked sign is flipped. All eight chances are still 12.5%.'],['Step 5 of 5','After two rounds the marked answer has a chance of 94.5%.'],['1000 shots','940 of 1000 found it. The exact chance is 94.5%.']];
+draw(t=>{head("The project's app",'The same numbers, live');let k=0;TT.forEach((q,i)=>{if(t>=q)k=i});rr(100,226,1296,652,14,'#fff',C.line,4);
+ const p=k?P(t,TT[k],TT[k]+.5):1;if(k&&p<1)g.drawImage(im[k-1],108,232,1280,640);A(p,()=>g.drawImage(im[k],108,232,1280,640));
+ A(p,()=>{txt(N[k][0],1440,330,{s:38,w:800,c:C.acc});wrap(N[k][1],1440,390,380,46,{s:34,w:500})});A(P(t,SM,SM+.5),()=>{card(1430,680,390,120,C.warn);txt('SIMULATED',1625,756,{a:'center',s:44,w:800,c:C.warn})})});
+</script></body></html>

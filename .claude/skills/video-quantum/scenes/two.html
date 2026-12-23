@@ -1,0 +1,13 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body><script src="props.js"></script><script src="quantum.js"></script><script src="../data/math.js"></script><script>
+const F4=at('four',2),H=at('h',5),X=at('cx',12),E=at('end',15);
+draw(t=>{head('Two qubits','Four answers, four amplitudes');const L=['00','01','10','11'],x=140,w=1000,y=740,s=w/4,half=400,r=.7071;
+ const ph=P(t,H,H+1.2),pc=P(t,X,X+1.6),end=t>E;
+ A(P(t,F4,F4+.6),()=>{g.strokeStyle='#4b5a74';g.lineWidth=3;g.beginPath();g.moveTo(x,y);g.lineTo(x+w,y);g.stroke();L.forEach((l,i)=>txt(l,x+s*(i+.5),y+58,{a:'center',s:44,w:700,m:1,c:end&&(i===0||i===3)?C.ok:C.muted}));
+  const v0=1+(r-1)*ph,bar=(cx,v,c)=>{if(v<.01)return;rr(cx-62,y-v*half,124,v*half,8,c);txt(v.toFixed(2),cx,y-v*half-18,{a:'center',s:40,w:800})};
+  bar(x+s*.5,v0,end?C.ok:C.acc);const cx=x+s*(1.5+2*pc);bar(cx,r*ph,end?C.ok:C.vio);
+  if(pc>0&&pc<1){arrow(x+s*1.5,330,x+s*3.5,330,pc,C.warn,'',7)}
+  for(const i of[1,2,3]){const z=(i===1&&(ph<.01||pc>.05))||(i===2&&(pc<.35||pc>.65))||(i===3&&pc<.95);if(z)txt('0',x+s*(i+.5),y-18,{a:'center',s:36,w:700,c:C.muted})}});
+ card(1240,250,560,560,C.line);txt('left qubit',1290,345,{s:30,c:C.muted});txt('right qubit',1290,598,{s:30,c:C.muted});g.strokeStyle='#8a99b0';g.lineWidth=5;for(const yy of[420,680]){g.beginPath();g.moveTo(1290,yy);g.lineTo(1760,yy);g.stroke()}
+ A(P(t,H,H+.5),()=>{rr(1370,632,96,96,12,C.vio);txt('H',1418,700,{a:'center',s:58,w:800,c:'#fff'})});
+ A(P(t,X-3,X-2.4),()=>{g.strokeStyle=g.fillStyle=C.warn;g.lineWidth=7;g.beginPath();g.moveTo(1630,680);g.lineTo(1630,378);g.stroke();g.beginPath();g.arc(1630,680,17,0,7);g.fill();g.beginPath();g.arc(1630,420,42,0,7);g.stroke();g.beginPath();g.moveTo(1588,420);g.lineTo(1672,420);g.stroke();txt('controlled not',1630,770,{a:'center',s:30,w:600,c:C.warn})})});
+</script></body></html>

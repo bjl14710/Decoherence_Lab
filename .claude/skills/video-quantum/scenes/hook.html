@@ -1,0 +1,6 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body><script src="props.js"></script><script src="quantum.js"></script><script src="../data/math.js"></script><script>
+const T=[1,2,3,4].map(i=>at('c'+i,i*2)),K=[['x²','Square','an amplitude → a chance'],['×','Multiply','by a table → a gate'],['+ −','Add and cancel','→ interference'],['≠','Compare','products → entanglement']],Q=[C.acc,C.vio,C.ok,C.warn];
+draw(t=>{head('The math inside','A quantum computer is arithmetic');
+ chip(430,540,1.75,C.vio,()=>{for(let i=0;i<9;i++){g.beginPath();g.arc(-56+(i%3)*56,-56+Math.floor(i/3)*56,17,0,7);g.fillStyle=hexa(C.vio,.45+.5*Math.abs(Math.sin(t*2+i*1.3)));g.fill()}});
+ K.forEach((k,i)=>A(P(t,T[i]+i*.15,T[i]+.6+i*.15),()=>{const x=830+(i%2)*500,y=270+Math.floor(i/2)*290;card(x,y,460,250,Q[i]);txt(k[0],x+36,y+112,{s:84,w:800,c:Q[i]});txt(k[1],x+36,y+174,{s:38,w:700});txt(k[2],x+36,y+218,{s:28,c:C.muted})}))});
+</script></body></html>

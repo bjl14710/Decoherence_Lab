@@ -1,0 +1,8 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body><script src="props.js"></script><script src="quantum.js"></script><script src="../data/math.js"></script><script>
+const a=[at('a',4),at('b',7),at('c',11)],Qq=at('q',14),K=[['10 qubits','1,024','numbers','16 kB','fits anywhere',C.ok],['30 qubits','1,073,741,824','numbers','17 GB','a good computer',C.warn],['50 qubits','1.1 million billion','numbers','18 million GB','out of reach for a PC',C.bad]];
+draw(t=>{head('The wall','Every extra qubit doubles the list');
+ K.forEach((k,i)=>A(P(t,a[i],a[i]+.6),()=>{const x=110+i*580;card(x,240,540,430,k[5]);txt(k[0],x+270,306,{a:'center',s:44,w:800,c:k[5]});txt(k[1],x+270,380,{a:'center',s:i===2?46:50,w:700});txt(k[2],x+270,420,{a:'center',s:28,c:C.muted});txt(k[3],x+270,510,{a:'center',s:60,w:800});txt(k[4],x+270,556,{a:'center',s:28,c:C.muted});
+   const n=[1,6,26][i];for(let j=0;j<n;j++){const q=j%13,r=Math.floor(j/13);A(P(t,a[i]+.4+j*.03,a[i]+.6+j*.03),()=>rr(x+270-Math.min(n,13)*19+q*38,588+r*36,32,28,4,hexa(k[5],.75)))}}));
+ if(t<a[0]){for(let i=0;i<7;i++){const n=2**i,p=P(t,1+i*.45,1.4+i*.45);A(p,()=>{rr(300+i*190,700-n*6,130,n*6,8,C.acc);txt(String(n),365+i*190,680-n*6,{a:'center',s:36,w:700});txt(i+(i===1?' qubit':' qubits'),365+i*190,750,{a:'center',s:28,c:C.muted})})}}
+ A(P(t,Qq,Qq+.6),()=>{chip(640,780,.55,C.vio,()=>{for(let i=0;i<4;i++){g.beginPath();g.arc(-35+(i%2)*70,-35+(i>>1)*70,24,0,7);g.fillStyle=hexa(C.vio,.5+.5*Math.sin(t*3+i));g.fill()}});txt('The qubits carry the list',750,796,{s:46,w:800,c:C.vio})})});
+</script></body></html>

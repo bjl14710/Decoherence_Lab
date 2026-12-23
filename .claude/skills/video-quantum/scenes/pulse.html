@@ -1,0 +1,12 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body><script src="props.js"></script><script src="quantum.js"></script><script src="../data/fpga.js"></script><script>
+const D2=FPGA,SH=at('shape',2),TU=at('turn',7),PP=at('p',11),HA=at('half',17),OF=at('off',21);
+draw(t=>{head('The pulse','Size and frequency decide the turn');const half=t>HA&&t<OF,off=t>=OF,T0=off?1e9:half?HA+.4:TU,k=off?40:cl((t-T0)/3)*40,b=half?D2.blochh:D2.bloch,I=half?D2.ih:D2.i,am=half?.2335:.467;
+ card(110,245,880,600,C.line);txt('pulse sent to the qubit (40 ns)',150,300,{s:30,c:C.muted});const x=170,w=760,y=560,h=440;g.strokeStyle='#4b5a74';g.lineWidth=3;g.beginPath();g.moveTo(x,y);g.lineTo(x+w,y);g.stroke();
+ const flat=1-P(t,SH,SH+1.6);g.beginPath();for(let q=0;q<=400;q++){const i=q/400*39,j=Math.min(38,Math.floor(i)),e=D2.env[j]+(D2.env[j+1]-D2.env[j])*(i-j),v=am*(e+(1-e)*flat)*Math.cos(2*Math.PI*i*(off?.11:.1));q?g.lineTo(x+i/39*w,y-v*h):g.moveTo(x,y-v*h)}g.strokeStyle=off?C.bad:half?C.warn:C.acc;g.lineWidth=6;g.stroke();
+ A(1-flat,()=>{g.setLineDash([12,10]);g.strokeStyle=C.ok;g.lineWidth=4;for(const s of[1,-1]){g.beginPath();D2.env.forEach((e,i)=>{const X=x+i/39*w,Y=y-s*e*am*h;i?g.lineTo(X,Y):g.moveTo(X,Y)});g.stroke()}g.setLineDash([])});
+ if(k>0&&k<40){g.strokeStyle=C.text;g.lineWidth=4;g.beginPath();g.moveTo(x+k/40*w,340);g.lineTo(x+k/40*w,780);g.stroke()}
+ txt(off?'10 MHz off':half?'half the size':'full size',550,815,{a:'center',s:36,w:700,c:off?C.bad:half?C.warn:C.acc});
+ card(1040,245,770,600,C.line);const i0=Math.min(39,Math.floor(k)),f=k-i0,B=j=>b[i0][j]+(b[i0+1][j]-b[i0][j])*f,cx=1290,cy=545,R=190;g.beginPath();g.arc(cx,cy,R,0,7);g.fillStyle=hexa(C.vio,.12);g.fill();g.strokeStyle=C.vio;g.lineWidth=5;g.stroke();txt('0',cx,cy-R-20,{a:'center',s:42,w:800,c:C.muted});txt('1',cx,cy+R+52,{a:'center',s:42,w:800,c:C.muted});
+ const p1=off?D2.p110:(1-B(2))/2;if(!off)arrow(cx,cy,cx+B(1)*-R*.94,cy-B(2)*R*.94,1,C.vio,'',12);else txt('misses',cx,cy+16,{a:'center',s:46,w:800,c:C.bad});
+ txt('chance of 1',1640,440,{a:'center',s:32,c:C.muted});txt((p1*100).toFixed(1)+'%',1640,530,{a:'center',s:72,w:800,c:off?C.bad:half?C.warn:t>PP?C.ok:C.text})});
+</script></body></html>

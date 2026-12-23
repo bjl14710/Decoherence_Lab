@@ -1,0 +1,11 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body><script src="props.js"></script><script src="quantum.js"></script><script src="../data/math.js"></script><script>
+const T2=at('two',2),SQ=at('sq',5),EX=at('ex',8),RS=at('res',11),SU=at('sum',14),AR=at('arrow',17),fin=Math.atan2(.8,.6);
+draw(t=>{head('Piece 1: square','Two numbers describe a qubit');
+ const p=P(t,EX,EX+2),an=t<EX?.5+.28*Math.sin(t*1.1)*(1-P(t,EX-.6,EX)):.5+(fin-.5)*p,a=Math.cos(an),b=Math.sin(an),ox=200,oy=830,R=530;
+ A(P(t,T2,T2+.6),()=>{g.strokeStyle='#33456a';g.lineWidth=4;g.beginPath();g.arc(ox,oy,R,-Math.PI/2,0);g.stroke();arrow(ox,oy,ox+R+50,oy,1,C.acc,'',6);arrow(ox,oy,ox,oy-R-50,1,C.vio,'',6);txt('0',ox+R+66,oy+12,{s:40,w:800,c:C.acc});txt('1',ox+26,oy-R-24,{s:40,w:800,c:C.vio});
+  g.setLineDash([10,10]);g.lineWidth=4;g.strokeStyle=C.acc;g.beginPath();g.moveTo(ox+R*a,oy-R*b);g.lineTo(ox+R*a,oy);g.stroke();g.strokeStyle=C.vio;g.beginPath();g.moveTo(ox+R*a,oy-R*b);g.lineTo(ox,oy-R*b);g.stroke();g.setLineDash([]);
+  arrow(ox,oy,ox+R*a,oy-R*b,1,t>AR?C.ok:C.text,'',12);A(P(t,AR,AR+.5),()=>txt('length 1',ox+R*a*.5-150,oy-R*b*.5-40,{s:34,w:700,c:C.ok}))});
+ const row=(y,l,v,c)=>{A(P(t,T2,T2+.6),()=>{card(960,y,840,190,c);txt('Answer '+l,1000,y+58,{s:32,w:600,c:C.muted});txt(f2(v),1000,y+138,{s:72,w:800,c})});
+  A(P(t,SQ,SQ+.6),()=>{txt('squared',1255,y+92,{a:'center',s:28,c:C.muted});arrow(1190,y+116,1320,y+116,1,C.muted,'',6);if(t<EX||t>RS){txt(pct(v*v),1360,y+138,{s:72,w:800});rr(1590,y+92,180,40,8,C.panel2);rr(1590,y+92,180*v*v,40,8,c)}else txt('?',1360,y+138,{s:72,w:800,c:C.muted})})};
+ row(270,'0',a,C.acc);row(490,'1',b,C.vio);A(P(t,SU,SU+.6),()=>txt('36% + 64% = 100%',1380,775,{a:'center',s:54,w:800,c:C.ok}))});
+</script></body></html>

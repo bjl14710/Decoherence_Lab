@@ -1,0 +1,7 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body><script src="props.js"></script><script src="quantum.js"></script><script src="../data/fpga.js"></script><script>
+const CO=at('cond',5),AS=at('asic',11),MW=at('mw',15),BU=at('but',19);
+draw(t=>{head('What it does not do','The conductor, not the orchestra');
+ A(P(t,.2,.8),()=>{for(let i=0;i<5;i++)qubit(660+(i%3)*150+(i>2?75:0),i>2?700:540,.75,t>CO?Math.sin(t*2.2+i*.6)*1.4:0,C.vio);txt('qubits: they compute',810,820,{a:'center',s:32,w:600,c:C.vio});
+  chip(300,560,1.15,C.ok,()=>txt('FPGA',0,18,{a:'center',s:54,w:800,c:C.ok}));txt('FPGA: it conducts',300,820,{a:'center',s:32,w:600,c:C.ok});A(P(t,CO,CO+.4),()=>{const a=-.7+Math.sin(t*4.4)*.4;g.strokeStyle='#f4f8ff';g.lineWidth=11;g.lineCap='round';g.beginPath();g.moveTo(400,430);g.lineTo(400+Math.cos(a)*150,430+Math.sin(a)*150);g.stroke()})});
+ A(P(t,AS,AS+.6),()=>{card(1200,245,610,600,C.warn);txt('Custom chip',1505,315,{a:'center',s:44,w:800,c:C.warn});chip(1505,440,.62,C.warn);[['smaller',C.ok,AS+.6],['less power: 8 milliwatts in one design',C.ok,MW],['cannot be rewired',C.bad,BU]].forEach(([s,c,T],i)=>A(P(t,T,T+.4),()=>{g.beginPath();g.arc(1240,602+i*72,10,0,7);g.fillStyle=c;g.fill();txt(s,1265,613+i*72,{s:29,w:600})}))})});
+</script></body></html>
