@@ -119,6 +119,8 @@ through the whole routine.
 
 The project grows in phases. **[docs/ROADMAP.md](docs/ROADMAP.md)** has a diagram
 of how they fit together, every step, and links to the pull requests.
+**[docs/industry-toolchain.md](docs/industry-toolchain.md)** compares each layer
+with the tools the industry uses.
 
 | Phase | Theme | Status |
 |---|---|---|
