@@ -1,0 +1,8 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body><script src="props.js"></script><script src="quantum.js"></script><script src="../data/fpga.js"></script><script>
+const FR=at('fridge',3),SE=at('send',8),LI=at('listen',11),FP=at('fpga',14);
+draw(t=>{head('Who runs the qubits?','A quantum computer needs a controller');
+ A(P(t,.1,.7),()=>{fridge(1440,545,1.1,t,P(t,FR,FR+.6));txt('fridge',1650,300,{s:32,c:C.muted,w:600})});A(P(t,FR,FR+.6),()=>{txt('qubits',1650,750,{s:40,w:800,c:C.vio});txt('near absolute zero',1650,790,{s:26,c:C.muted})});
+ A(P(t,.6,1.2),()=>{rr(150,250,420,590,18,'#10192a','#8a99b0',5);for(const i of[0,3,4])rr(180,280+i*110,360,90,8,C.panel2,'#4b5a74',3);rr(180,390,360,200,10,C.panel2,t>FP?C.ok:'#4b5a74',t>FP?7:3);if(t>FP)txt('FPGA',360,515,{a:'center',s:74,w:800,c:C.ok});else txt('?',360,520,{a:'center',s:90,w:800,c:C.muted});txt('control electronics',360,872,{a:'center',s:30,w:600,c:C.muted})});
+ A(P(t,SE,SE+.5),()=>{wave(600,470,1240,470,t,C.acc,20,60,1,6);arrow(1200,470,1262,470,1,C.acc,'',9);txt('the right signal, on time',925,420,{a:'center',s:34,w:600,c:C.acc})});
+ A(P(t,LI,LI+.5),()=>{wave(1240,650,610,650,t,C.warn,10,60,.9,5,.45);arrow(650,650,592,650,1,C.warn,'',9);txt('a faint answer',925,720,{a:'center',s:34,w:600,c:C.warn})})});
+</script></body></html>

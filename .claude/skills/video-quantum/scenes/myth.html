@@ -1,0 +1,9 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body><script src="props.js"></script><script src="quantum.js"></script><script src="../data/math.js"></script><script>
+const NO=at('no',6),DR=at('draw',9),GU=at('guess',12),SK=at('skill',14),L=['000','001','010','011','100','101','110','111'],FX=[.0078,.0078,.0078,.0078,.0078,.9453,.0078,.0078];
+draw(t=>{head('What people get wrong','“It tries everything and picks the best”');
+ if(t<DR-1.4){A(P(t,1,1.6),()=>{L.forEach((l,i)=>{const x=330+(i%4)*330,y=300+Math.floor(i/4)*230;card(x,y,280,180,C.acc);txt(l,x+140,y+80,{a:'center',s:48,w:700,m:1});gear(x+140,y+130,.32,C.muted,t*2)});if(t>NO)cross(960,510,250,C.bad,P(t,NO,NO+.4))});return}
+ const s=P(t,SK,SK+1.4),v=FX.map(q=>.125+(q-.125)*s);txt(t>SK?'Minus signs cancel the wrong answers first':'Equal chances',140,280,{s:38,w:700,c:t>SK?C.ok:C.muted});
+ bars(v,120,760,1180,430,{labels:L,ls:32,fmt:pct,vs:30,col:i=>i===5?C.warn:C.acc});
+ card(1400,250,400,560,C.line);txt('you measure',1600,315,{a:'center',s:34,c:C.muted});const spin=t<DR+1?Math.floor(t*12)%8:t<SK+1.2?2:t<SK+2.2?Math.floor(t*12)%8:5,ok=t>SK+2.2;rr(1460,360,280,190,20,C.panel2,ok?C.ok:C.warn,6);txt(L[spin],1600,484,{a:'center',s:84,w:800,m:1});
+ A(P(t,GU,GU+.4),()=>txt(ok?'found it':t>SK?'':'just a guess',1600,640,{a:'center',s:46,w:800,c:ok?C.ok:C.warn}));A(ok?1:0,()=>txt('94.5% of the time',1600,700,{a:'center',s:34,c:C.muted}))});
+</script></body></html>

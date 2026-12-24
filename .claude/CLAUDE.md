@@ -35,6 +35,7 @@ All four checks must pass before a commit. CI runs the same four on Python
 | `hdl/rtl/`, `hdl/tests/` | VHDL-2008 (`numeric_std` only, synchronous reset, generics, no vendor IP) and its cocotb testbenches, each comparing a block with its Python model. New blocks go in `BENCHES` in `tools/run_hdl_tests.py`. |
 | `docs/control/requirements.md`, `tools/traceability.py` | Requirement IDs (`CTL-…`). Code says `Implements: <ID>` (VHDL in a comment), tests say `Verifies: <ID>`; regenerate `docs/control/traceability.md` after changing tests. |
 | `tools/control_figures.py` | Regenerates the control-layer figures in `docs/control/figures/` and prints the numbers the learning notes quote. |
+| `docs/videos/`, `.claude/skills/video-quantum/` | Finished narrated videos with their sources, and the props, scenes and storyboards they are made from. `tools/video_data.py` records the numbers they show. |
 | `docs/learning/NN-*.md` | Plain-language notes, one per step. |
 | `results/` | Saved real-hardware runs (JSON). |
 

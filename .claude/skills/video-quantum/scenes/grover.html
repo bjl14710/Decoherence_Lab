@@ -1,0 +1,9 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body><script src="props.js"></script><script src="quantum.js"></script><script src="../data/math.js"></script><script>
+const D=kit.D,ST=D.stages.map((s,i)=>({...s,at:kit.num(s.at,i*4)})),L=['000','001','010','011','100','101','110','111'],AV=at('avg',1e9);
+draw(t=>{head(D.kicker,D.title);let i=0;ST.forEach((s,k)=>{if(t>=s.at)i=k});const p=P(t,ST[i].at,ST[i].at+1.6),a=ST[Math.max(0,i-1)].v,b=ST[i].v,v=b.map((q,k)=>i?a[k]+(q-a[k])*p:q);
+ const x=120,w=1180,y=600,h=300;txt('amplitudes',x,262,{s:30,w:600,c:C.muted});
+ bars(v,x,y,w,h,{under:D.avgv,labels:L,ly:838,ls:32,vs:30,col:k=>k===5?C.warn:C.acc,lc:k=>k===5?C.warn:C.muted});
+ A(P(t,AV,AV+.6),()=>{const yy=y-D.avgv*h;g.setLineDash([16,12]);g.strokeStyle=C.ok;g.lineWidth=5;g.beginPath();g.moveTo(x,yy);g.lineTo(x+w,yy);g.stroke();g.setLineDash([]);rr(x+w-290,y+72,270,54,10,C.bg,C.ok,2);txt('average 0.27',x+w-155,y+110,{a:'center',s:30,w:700,c:C.ok})});
+ card(1400,250,400,590,C.line);txt('chance of 101',1600,310,{a:'center',s:32,w:600,c:C.muted});const c=v[5]*v[5];const shown=i&&p<1?b[5]**2*p+a[5]**2*(1-p):b[5]**2;txt((shown*100).toFixed(1)+'%',1600,392,{a:'center',s:70,w:800,c:C.warn});
+ rr(1540,430,120,280,10,C.panel2);rr(1540,710-280*shown,120,280*shown,10,C.warn);wrap(ST[i].label,1600,768,350,40,{a:'center',s:32,w:600})});
+</script></body></html>

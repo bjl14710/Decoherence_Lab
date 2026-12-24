@@ -1,0 +1,9 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body><script src="props.js"></script><script src="quantum.js"></script><script src="../data/math.js"></script><script>
+const T=at('test',3),Lc=at('l',6),Mc=at('m',8),LV=at('lv',10),MV=at('mv',12),NO=at('no',14),SO=at('so',17);
+draw(t=>{head('Piece 4: compare','Can you describe them one at a time?');const v=['0.71','0','0','0.71'],L=['00','01','10','11'];
+ v.forEach((s,i)=>{const x=310+i*325,o=i===0||i===3,on=o?t>Lc:t>Mc;rr(x,250,290,170,18,C.panel,on?(o?C.ok:C.warn):C.line,on?6:3);txt(L[i],x+145,298,{a:'center',s:32,m:1,c:C.muted});txt(s,x+145,384,{a:'center',s:68,w:800,m:1})});
+ A(P(t,Lc,Lc+.5),()=>{card(310,480,600,190,C.ok);txt('first × last',610,540,{a:'center',s:36,c:C.muted});if(t>LV)txt('0.71 × 0.71 = 0.5',610,622,{a:'center',s:52,w:800,c:C.ok})});
+ A(P(t,Mc,Mc+.5),()=>{card(1010,480,600,190,C.warn);txt('middle × middle',1310,540,{a:'center',s:36,c:C.muted});if(t>MV)txt('0 × 0 = 0',1310,622,{a:'center',s:52,w:800,c:C.warn})});
+ A(P(t,NO,NO+.4),()=>txt('≠',960,612,{a:'center',s:90,w:800,c:C.bad}));
+ const a=t*1.1;A(P(t,.2,.8),()=>{for(const qx of[760,1160]){g.beginPath();g.arc(qx,775,66,0,7);g.fillStyle=hexa(C.vio,.18);g.fill();g.strokeStyle=C.vio;g.lineWidth=5;g.stroke();txt(t>SO?'':'?',qx,795,{a:'center',s:56,w:800,c:C.vio})}if(t>SO){for(let k=0;k<3;k++)wave(835,775,1085,775,t+k*.33,C.vio,14+k*6,60,.4,4);txt('entangled',960,725,{a:'center',s:34,w:700,c:C.vio})}})});
+</script></body></html>

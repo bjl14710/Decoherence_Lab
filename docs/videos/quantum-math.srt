@@ -1,0 +1,440 @@
+1
+00:00:00,350 --> 00:00:02,318
+A quantum computer looks like magic.
+
+2
+00:00:02,598 --> 00:00:06,735
+Underneath, it is arithmetic you already know: multiply, add, and square.
+
+3
+00:00:07,015 --> 00:00:10,560
+Here are four pieces of that arithmetic, worked out with real numbers.
+
+4
+00:00:10,840 --> 00:00:13,350
+Then we use them all in one small program.
+
+5
+00:00:14,483 --> 00:00:16,465
+A normal bit is zero or one.
+
+6
+00:00:16,745 --> 00:00:20,172
+A qubit is described by two numbers, called amplitudes.
+
+7
+00:00:20,452 --> 00:00:22,704
+One belongs to zero, the other to one.
+
+8
+00:00:22,984 --> 00:00:26,227
+Square an amplitude, and you get the chance of seeing that answer.
+
+9
+00:00:26,507 --> 00:00:28,812
+Take zero point six and zero point eight.
+
+10
+00:00:29,092 --> 00:00:32,328
+Their squares are thirty six percent and sixty four percent.
+
+11
+00:00:32,608 --> 00:00:35,433
+The two chances always add up to one hundred percent.
+
+12
+00:00:35,713 --> 00:00:38,584
+So you can picture a qubit as an arrow of length one.
+
+13
+00:00:39,717 --> 00:00:42,464
+An amplitude can do something a probability cannot.
+
+14
+00:00:42,744 --> 00:00:43,805
+It can be negative.
+
+15
+00:00:44,085 --> 00:00:48,576
+Plus zero point eight and minus zero point eight both square to sixty four percent.
+
+16
+00:00:48,856 --> 00:00:51,461
+So if you measure right now, you cannot tell them apart.
+
+17
+00:00:51,741 --> 00:00:53,362
+The minus sign is invisible.
+
+18
+00:00:53,642 --> 00:00:55,957
+Remember it, because it is about to do all the work.
+
+19
+00:00:57,084 --> 00:00:58,931
+To change a qubit, you apply a gate.
+
+20
+00:00:59,211 --> 00:01:02,157
+A gate is a small table of numbers, called a matrix.
+
+21
+00:01:02,437 --> 00:01:04,223
+This one is the Hadamard gate.
+
+22
+00:01:04,503 --> 00:01:06,727
+Start with a qubit that is certainly zero.
+
+23
+00:01:07,007 --> 00:01:08,888
+Its amplitudes are one and zero.
+
+24
+00:01:09,168 --> 00:01:11,956
+Now the top row: zero point seven one times one,
+
+25
+00:01:11,956 --> 00:01:14,106
+plus zero point seven one times zero.
+
+26
+00:01:14,386 --> 00:01:16,118
+That gives zero point seven one.
+
+27
+00:01:16,398 --> 00:01:18,134
+The bottom row gives the same.
+
+28
+00:01:18,414 --> 00:01:21,507
+Square them, and each answer has a chance of fifty percent.
+
+29
+00:01:21,787 --> 00:01:23,306
+It is a perfect coin flip.
+
+30
+00:01:24,417 --> 00:01:26,182
+Now apply the same gate again.
+
+31
+00:01:26,462 --> 00:01:28,778
+Flip a coin twice, and it is still random.
+
+32
+00:01:29,058 --> 00:01:30,353
+But watch these numbers.
+
+33
+00:01:30,633 --> 00:01:32,897
+The top row adds one half and one half.
+
+34
+00:01:33,177 --> 00:01:33,901
+That is one.
+
+35
+00:01:34,181 --> 00:01:37,102
+The bottom row adds one half and minus one half.
+
+36
+00:01:37,382 --> 00:01:38,279
+That is zero.
+
+37
+00:01:38,559 --> 00:01:40,943
+The qubit is back at zero, with certainty.
+
+38
+00:01:41,223 --> 00:01:43,552
+The two paths to one cancelled each other.
+
+39
+00:01:43,832 --> 00:01:45,796
+The two paths to zero added up.
+
+40
+00:01:46,076 --> 00:01:47,142
+This is interference,
+
+41
+00:01:47,142 --> 00:01:51,151
+and it is what makes a quantum computer more than a machine for random numbers.
+
+42
+00:01:52,284 --> 00:01:54,716
+In the project, that gate is a single line.
+
+43
+00:01:54,996 --> 00:01:58,638
+These four numbers are the Hadamard gate, with its one minus sign.
+
+44
+00:01:58,918 --> 00:02:01,699
+The number itself is one over the square root of two,
+
+45
+00:02:01,699 --> 00:02:03,326
+because its square is one half.
+
+46
+00:02:03,606 --> 00:02:07,754
+The project's tests check these gates against Qiskit, IBM's own toolkit.
+
+47
+00:02:08,884 --> 00:02:12,656
+Two qubits need four amplitudes, one for each possible answer.
+
+48
+00:02:12,936 --> 00:02:14,648
+Put a Hadamard on the right qubit.
+
+49
+00:02:14,928 --> 00:02:17,838
+Now zero zero and zero one share the chance.
+
+50
+00:02:18,118 --> 00:02:20,624
+Next comes a gate called controlled not.
+
+51
+00:02:20,904 --> 00:02:23,970
+It flips the left qubit, but only when the right one is one.
+
+52
+00:02:24,250 --> 00:02:26,295
+In our list, that just moves one number.
+
+53
+00:02:26,575 --> 00:02:29,121
+Now only zero zero and one one are left.
+
+54
+00:02:30,251 --> 00:02:32,224
+Measure one qubit, and you know the other.
+
+55
+00:02:32,504 --> 00:02:33,496
+Is that special?
+
+56
+00:02:33,776 --> 00:02:35,598
+Here is a test you can do by hand.
+
+57
+00:02:35,878 --> 00:02:37,716
+If the two qubits were independent,
+
+58
+00:02:37,716 --> 00:02:41,604
+the first number times the last would equal the product of the middle two.
+
+59
+00:02:41,884 --> 00:02:43,527
+Here, one side is one half.
+
+60
+00:02:43,807 --> 00:02:45,210
+The other side is zero.
+
+61
+00:02:45,490 --> 00:02:46,461
+They do not match.
+
+62
+00:02:46,741 --> 00:02:49,449
+So you cannot describe these qubits one at a time.
+
+63
+00:02:49,729 --> 00:02:50,897
+That is entanglement.
+
+64
+00:02:52,018 --> 00:02:53,060
+Now use all of it.
+
+65
+00:02:53,340 --> 00:02:56,304
+Grover's search finds one marked answer among eight.
+
+66
+00:02:56,584 --> 00:03:01,458
+Three qubits give eight amplitudes, and they start out equal, at zero point three five.
+
+67
+00:03:01,738 --> 00:03:04,605
+So each answer has a chance of twelve and a half percent.
+
+68
+00:03:04,885 --> 00:03:07,326
+Step one flips the sign of the marked answer.
+
+69
+00:03:07,606 --> 00:03:09,437
+The chances have not changed at all.
+
+70
+00:03:09,717 --> 00:03:12,362
+This is the invisible minus sign from before.
+
+71
+00:03:13,485 --> 00:03:14,953
+Step two makes it visible.
+
+72
+00:03:15,233 --> 00:03:17,084
+Take the average of all eight numbers.
+
+73
+00:03:17,364 --> 00:03:19,371
+The minus sign has pulled it down a little.
+
+74
+00:03:19,651 --> 00:03:22,091
+Now mirror every number around that average.
+
+75
+00:03:22,371 --> 00:03:24,872
+The ordinary ones drop to zero point one eight.
+
+76
+00:03:25,152 --> 00:03:29,302
+The marked one was far below, so it lands far above, at zero point eight eight.
+
+77
+00:03:29,582 --> 00:03:33,257
+One round took it from twelve and a half percent to seventy eight percent.
+
+78
+00:03:34,385 --> 00:03:37,327
+A second round brings it to ninety four and a half percent.
+
+79
+00:03:37,607 --> 00:03:38,851
+So why not keep going?
+
+80
+00:03:39,131 --> 00:03:41,877
+Because a third round drops it to thirty three percent.
+
+81
+00:03:42,157 --> 00:03:44,606
+Each round turns the state by a fixed angle,
+
+82
+00:03:44,606 --> 00:03:46,777
+and now we have turned past the target.
+
+83
+00:03:47,056 --> 00:03:49,003
+The math also tells you when to stop.
+
+84
+00:03:50,118 --> 00:03:52,489
+Here is the same calculation in the project's app.
+
+85
+00:03:52,769 --> 00:03:55,482
+This is the sign flip, with the chances still equal.
+
+86
+00:03:55,762 --> 00:03:58,083
+After two rounds, one bar stands out.
+
+87
+00:03:58,363 --> 00:04:00,307
+Then it measures one thousand times.
+
+88
+00:04:00,587 --> 00:04:03,414
+The marked answer comes up nine hundred and forty times.
+
+89
+00:04:03,694 --> 00:04:06,569
+All of this is simulated, on an ordinary computer.
+
+90
+00:04:07,685 --> 00:04:11,280
+So if an ordinary computer can do this, why build a quantum one?
+
+91
+00:04:11,560 --> 00:04:14,070
+Because every extra qubit doubles the list.
+
+92
+00:04:14,350 --> 00:04:16,744
+Ten qubits need about a thousand numbers.
+
+93
+00:04:17,024 --> 00:04:19,977
+Thirty qubits need a billion, or seventeen gigabytes.
+
+94
+00:04:20,257 --> 00:04:22,892
+Fifty qubits need eighteen million gigabytes.
+
+95
+00:04:23,172 --> 00:04:25,698
+A quantum computer never writes that list down.
+
+96
+00:04:25,978 --> 00:04:27,153
+Its qubits carry it.
+
+97
+00:04:28,285 --> 00:04:29,075
+One warning.
+
+98
+00:04:29,355 --> 00:04:34,226
+People often say a quantum computer tries every answer at once, and picks the best one.
+
+99
+00:04:34,506 --> 00:04:35,314
+It does not.
+
+100
+00:04:35,594 --> 00:04:38,515
+When you measure, you get a single answer, drawn at random.
+
+101
+00:04:38,795 --> 00:04:40,988
+With equal chances, that is just a guess.
+
+102
+00:04:41,268 --> 00:04:46,300
+The skill is in placing the minus signs, so that wrong answers cancel before you look.
+
+103
+00:04:47,419 --> 00:04:48,579
+So, four pieces.
+
+104
+00:04:48,860 --> 00:04:50,737
+Square an amplitude to get a chance.
+
+105
+00:04:51,017 --> 00:04:53,363
+Multiply by a matrix to apply a gate.
+
+106
+00:04:53,643 --> 00:04:56,198
+Let minus signs cancel the wrong paths.
+
+107
+00:04:56,478 --> 00:05:00,367
+And remember that entangled qubits cannot be described one at a time.
+
+108
+00:05:00,647 --> 00:05:03,401
+I kept to plain positive and negative numbers.
+
+109
+00:05:03,681 --> 00:05:06,957
+Real amplitudes can also have a direction, called a phase.
+
+110
+00:05:07,237 --> 00:05:08,719
+That is a good next video.
+

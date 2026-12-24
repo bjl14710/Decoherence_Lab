@@ -16,7 +16,7 @@ projects (trading, flight software, games, instrument simulation) was left out.
 | `settings.json` | Permissions and the two coach-mode hooks |
 | `commands/` | 28 slash commands (below) |
 | `agents/` | 10 subagents: `reviewer`, `strict-reviewer`, `tester`, `test-auditor`, `verifier`, `edge-case-hunter`, `debugger`, `explorer`, `context-compressor`, `security-reviewer` |
-| `skills/` | `code-economy` (write less, test everything, readable PRs) and `web-research` (check current sources instead of memory) |
+| `skills/` | `code-economy` (write less, test everything, readable PRs), `web-research` (check current sources instead of memory) and `video-quantum` (props and scenes for narrated videos; written for this repository) |
 | `output-styles/coach.md` | The coach-mode rules |
 | `tools/coach.py` | The coach-mode engine (standard library only) |
 

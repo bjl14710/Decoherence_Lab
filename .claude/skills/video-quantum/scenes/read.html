@@ -1,0 +1,9 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body><script src="props.js"></script><script src="quantum.js"></script><script src="../data/fpga.js"></script><script>
+const D2=FPGA,RA=at('raw',2),MU=at('mult',8),AD=at('add',12),SI=at('side',17);
+draw(t=>{head('The answer','Hidden in the noise');
+ A(P(t,RA,RA+.5),()=>{card(110,240,1700,230,C.warn);txt('raw samples of one shot (400 ns)',140,282,{s:28,c:C.muted});const p=P(t,RA,RA+3)*399;g.strokeStyle=C.warn;g.lineWidth=2.5;g.beginPath();for(let i=0;i<=p;i++){const X=140+i/399*1640,Y=375-D2.adc1[i]/8192*110;i?g.lineTo(X,Y):g.moveTo(X,Y)}g.stroke();txt('0 or 1?',1780,284,{a:'right',s:34,w:800,c:C.warn})});
+ if(t<AD)A(P(t,MU,MU+.5),()=>{card(260,560,380,180,C.warn);txt('noisy sample',450,665,{a:'center',s:40,w:700,c:C.warn});txt('×',710,675,{a:'center',s:70,w:800});card(780,560,380,180,C.acc);wave(810,650,1130,650,t,C.acc,34,80,1,7);txt('+',1230,675,{a:'center',s:70,w:800});card(1300,560,380,180,C.ok);txt('running total',1490,665,{a:'center',s:40,w:700,c:C.ok})});
+ A(P(t,AD,AD+.5),()=>{const x=200,w=1240,y=670,h=36,n=P(t,AD+.3,SI+.6)*79;card(110,490,1700,362,C.line);txt('running total, 16 shots',140,532,{s:28,c:C.muted});g.setLineDash([12,10]);g.strokeStyle='#8a99b0';g.lineWidth=3;g.beginPath();g.moveTo(x,y);g.lineTo(x+w,y);g.stroke();g.setLineDash([]);
+  [[D2.cum0,C.acc],[D2.cum1,C.vio]].forEach(([S,c])=>S.forEach(s=>{g.strokeStyle=hexa(c,.85);g.lineWidth=4;g.beginPath();g.moveTo(x,y);for(let i=0;i<=n;i++)g.lineTo(x+(i+1)/80*w,y-s[i]*h);g.stroke()}));
+  A(P(t,SI,SI+.5),()=>{txt('qubit was 1',1480,590,{s:42,w:800,c:C.vio});txt('qubit was 0',1480,775,{s:42,w:800,c:C.acc})})})});
+</script></body></html>

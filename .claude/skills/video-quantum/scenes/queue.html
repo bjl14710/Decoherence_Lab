@@ -1,0 +1,8 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body><script src="props.js"></script><script src="quantum.js"></script><script src="../data/fpga.js"></script><script>
+const RO=at('rounds',5),SL=at('slow',11),FA=at('fast',17),SO=at('soft',24);
+draw(t=>{head('Error correction','Keep up, or fall behind for ever');
+ const lane=(y,T,l,c,rate,end)=>A(P(t,T-.2,T+.4),()=>{const e=Math.max(0,Math.min(t,end)-T)*1.7,arrived=Math.floor(e),done=Math.min(arrived,Math.floor(e*rate)),q=arrived-done;txt(l,110,y-78,{s:36,w:700,c});rr(110,y-55,1190,130,16,C.panel,C.line,3);for(let i=0;i<Math.min(q,13);i++)rr(1206-i*88,y-30,74,80,8,c===C.bad?hexa(C.bad,.8):hexa(C.acc,.85));const f=e-arrived;if(q<13)rr(120+f*(1206-Math.max(q,0)*88-120),y-30,74,80,8,hexa(C.acc,.55));gear(1440,y+10,.72,c,t*rate*2.4);txt('decoder',1540,y+2,{s:34,w:700,c});txt(q>1?q+' rounds waiting':'keeping up',1540,y+44,{s:28,c:C.muted})});
+ A(P(t,RO,RO+.5)*(t<SL-.2?1:0),()=>{txt('one round of checks every',960,430,{a:'center',s:44,c:C.muted});txt('1.1 µs',960,580,{a:'center',s:140,w:800,c:C.acc});txt('on Willow',960,650,{a:'center',s:36,c:C.muted});for(let i=0;i<8;i++)A(((t-RO)*1.7-i)%8>0?1:0,()=>rr(620+i*88,710,74,80,8,hexa(C.acc,.85)))});
+ lane(400,SL,'Too slow',C.bad,.35,FA+2);lane(650,FA,'Decoder in an FPGA: under 1 µs per round, on average',C.ok,1,1e9);
+ A(P(t,SO,SO+.5),()=>txt('Another way: Google decoded Willow with software on a workstation',960,805,{a:'center',s:34,w:600,c:C.warn}))});
+</script></body></html>

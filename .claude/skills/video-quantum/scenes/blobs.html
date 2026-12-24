@@ -1,0 +1,8 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body><script src="props.js"></script><script src="quantum.js"></script><script src="../data/fpga.js"></script><script>
+const D2=FPGA,DO=at('dots',.5),LN=at('line',6),LE=at('left',8),RI=at('right',9),FI=at('fid',12);
+draw(t=>{head('The decision','One comparison');const cx=720,s=88,Q=D2.b0.concat(D2.b1).map(p=>p[1]),mq=Q.reduce((a,b)=>a+b,0)/Q.length,cy=545;card(110,240,1220,610,C.line);
+ const n=P(t,DO,DO+4)*500;[[D2.b0,C.acc],[D2.b1,C.vio]].forEach(([B,c])=>{g.fillStyle=hexa(c,.7);for(let i=0;i<n;i++){const X=cx+(B[i][0]-D2.thr)*s,Y=cy-(B[i][1]-mq)*s;g.beginPath();g.arc(X,Y,6,0,7);g.fill()}});
+ A(P(t,LN,LN+.5),()=>{g.strokeStyle=C.warn;g.lineWidth=7;g.beginPath();g.moveTo(cx,260);g.lineTo(cx,260+570*P(t,LN,LN+.8));g.stroke()});
+ A(P(t,LE,LE+.4),()=>txt('0',210,350,{a:'center',s:100,w:800,c:C.acc}));A(P(t,RI,RI+.4),()=>txt('1',1230,350,{a:'center',s:100,w:800,c:C.vio}));
+ A(P(t,FI,FI+.5),()=>{card(1390,340,420,380,C.ok);txt('right',1600,420,{a:'center',s:36,c:C.muted});txt((D2.fid*100).toFixed(1)+'%',1600,540,{a:'center',s:96,w:800,c:C.ok});txt('of the time',1600,610,{a:'center',s:36,c:C.muted});txt('simulated',1600,676,{a:'center',s:30,w:600,c:C.warn})})});
+</script></body></html>

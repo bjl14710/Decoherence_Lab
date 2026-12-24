@@ -27,5 +27,8 @@ background, and they follow three rules:
 
 Read them in number order. Each one assumes only the notes before it.
 
+Prefer to watch first? Two narrated videos cover the maths (notes 1 and 2) and the
+control electronics (notes 6 to 8): [docs/videos/](../videos/README.md).
+
 Interactive lessons made by `/teach` are in [lessons/](lessons/); progress is
 tracked in [PROGRESS.md](PROGRESS.md).
