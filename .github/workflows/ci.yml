@@ -37,4 +37,13 @@ jobs:
       - name: Type-check
         run: uv run mypy
       - name: Tests
-        run: uv run pytest
+        id: tests
+        run: uv run pytest --junitxml=build/test-results.xml
+      # Every control-layer requirement needs an implementation and a passing
+      # test, and the committed matrix must match this run. It also runs after
+      # failing tests, to show which requirements they leave unverified.
+      - name: Requirements traceability
+        if: ${{ !cancelled() && steps.tests.outcome != 'skipped' }}
+        run: |
+          uv run python tools/traceability.py build/test-results.xml --check
+          cat docs/control/traceability.md >> "$GITHUB_STEP_SUMMARY"
