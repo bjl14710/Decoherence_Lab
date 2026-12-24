@@ -117,37 +117,27 @@ through the whole routine.
 
 ## Roadmap
 
-The project grows in phases; the full plan is in [docs/ROADMAP.md](docs/ROADMAP.md).
-Phase 2, now in progress, adds a **simulated qubit-control layer**: the FPGA
-signal chain that makes qubit pulses and reads qubits out. So far it has
-bit-exact Python models of the oscillator (NCO), pulse generator and readout
-demodulator, plus a simulated qubit and readout resonator to drive and read.
-The first VHDL block, the NCO's phase accumulator, is in [hdl/](hdl/README.md)
-and matches its model on every clock cycle in simulation; the rest of the VHDL
-comes next. Nothing has been run on an FPGA. Every
-requirement is traced to the code and tests that cover it
-([requirements](docs/control/requirements.md),
+The project grows in phases. **[docs/ROADMAP.md](docs/ROADMAP.md)** has a diagram
+of how they fit together, every step, and links to the pull requests.
+
+| Phase | Theme | Status |
+|---|---|---|
+| 1 | Algorithms and noise | ✅ done (no real-hardware run recorded yet) |
+| 2 | Control layer: the pulses that drive a qubit and the readout | 🔨 in progress |
+| 3 | Error correction and decoder | planned |
+| 4 | Calibration and operations | planned |
+| 5 | Chip design | planned |
+| 6 | Real control hardware (optional) | planned |
+
+Phase 2 adds a **simulated qubit-control layer**: the FPGA signal chain that
+makes qubit pulses and reads qubits out. So far it has bit-exact Python models
+of the oscillator (NCO), pulse generator and readout demodulator, plus a
+simulated qubit and readout resonator to drive and read. The first VHDL block,
+the NCO's phase accumulator, is in [hdl/](hdl/README.md) and matches its model
+on every clock cycle in simulation; the rest of the VHDL comes next. Nothing has
+been run on an FPGA. Every requirement is traced to the code and tests that
+cover it ([requirements](docs/control/requirements.md),
 [traceability matrix](docs/control/traceability.md)).
-
-Phase 1 steps, each one small, reviewable pull request with tests and a
-plain-language [learning note](docs/learning/README.md):
-
-| # | Step | Status |
-|---|------|--------|
-| 1 | Scaffold: packaging, lint, type-check, tests, CI | ✅ done |
-| 2 | From-scratch state-vector simulator (NumPy only) | ✅ done |
-| 3 | Grover's search, 2–4 qubits, with a step-by-step amplitude trace | ✅ done |
-| 4 | Plots and an interactive Streamlit app | ✅ done |
-| 5 | Ideal vs. noisy comparison with Qiskit Aer noise models | ✅ done |
-| 6 | Real IBM hardware runner: dry run by default, results saved as evidence | ✅ done (no real run recorded yet) |
-
-### Later
-
-- Error correction with [Stim](https://github.com/quantumlib/Stim): a
-  repetition code and a small surface code, measuring how the logical error
-  rate scales with code distance
-- A simple decoder, then a comparison against PyMatching
-- Notes on real-time decoding latency (FPGA decoders)
 
 ## Setup
 
