@@ -89,13 +89,29 @@ finds a marked item in fewer steps than checking the items one by one.
 
 ### Performance track: Rust simulator core
 
-**Status: planned.** There is no Rust code in this repository.
+**Status: planned.** There is no Rust code in this repository. Nothing blocks it:
+the simulator it speeds up is on `main`.
 
 The idea is to rewrite the simulator's inner loop in Rust and check it against
-the NumPy version, which stays as the reference. The reason is size: the
-simulator stores one complex number per possible outcome, so every extra qubit
-doubles the memory and the work. Speedups will be quoted only once they are
-measured.
+the NumPy version, which stays as the reference and the default. The repository
+must keep working for someone with no Rust compiler. Speedups will be quoted
+only once they are measured, including the cases where Rust is slower.
+
+Two habits of the current code would hide any speedup, so they come first:
+
+- The multi-controlled Z gate in Grover's search is stored as a full matrix. At
+  12 qubits one matrix takes 256 MiB and the circuit holds 100 of them, about
+  25 GiB. The gate only flips the sign of one number.
+- Running a circuit keeps the state after every gate, because the app steps
+  through them. A long circuit runs out of memory long before the qubit count
+  does.
+
+| Step | Contents |
+|---|---|
+| R1 | Benchmarks and a profile: where does the time go, from 10 qubits up? |
+| R1b | Fix the two habits above in plain NumPy, then measure again |
+| R2 | Rust kernels for one-qubit, controlled and diagonal gates, compared with NumPy on random states |
+| R3 | One call for the whole circuit, then threads. Report against NumPy and Qiskit Aer |
 
 ## Phase 2: Control layer
 
@@ -146,20 +162,31 @@ them again and again for signs of trouble. A **decoder** is the classical
 program that turns those signs into "this is the error that most likely
 happened".
 
-- Start with a repetition code, the simplest error-correcting code, then a small
-  **surface code** (qubits on a 2D grid). Simulate both with
-  [Stim](https://github.com/quantumlib/Stim), a fast simulator for
-  error-correction circuits.
-- Decode with [PyMatching](https://pymatching.readthedocs.io/), and use
-  [sinter](https://github.com/quantumlib/Stim/tree/main/glue/sample) to run many
-  shots. The goal is the **threshold**: the physical error rate below which
-  adding qubits helps instead of hurting.
-- Repeat the study in Riverlane's
-  [Deltakit](https://github.com/Deltakit/deltakit), a toolkit for
-  error-correction experiments.
-- Stretch goal: a [Union-Find](https://arxiv.org/abs/1709.06218) decoder in VHDL,
-  first for a distance-3 repetition code, checked against PyMatching, with
-  notes on decoding fast enough to keep up with the qubits.
+| Step | Contents | Needs |
+|---|---|---|
+| D1 | Repetition code, the simplest error-correcting code, by hand in NumPy and then in [Stim](https://github.com/quantumlib/Stim), a fast simulator for error-correction circuits | nothing |
+| D2 | **Surface code** (qubits on a 2D grid) at distances 3, 5 and 7, decoded with [PyMatching](https://pymatching.readthedocs.io/) and sampled with [sinter](https://github.com/quantumlib/Stim/tree/main/glue/sample). Goal: the **threshold**, the physical error rate below which adding qubits helps instead of hurting | D1 |
+| D3 | A [Union-Find](https://arxiv.org/abs/1709.06218) decoder in Python, written with fixed-size arrays so it can be the reference for the hardware | D1 |
+| D4 | Lookup-table decoder in VHDL, distance 3 | C2 |
+| D5 | Union-Find decoder in VHDL, distance-5 repetition code. A design note comes first | D3, D4 |
+| D6 | Report: accuracy of every decoder and VHDL latency in clock cycles, plus an app page to inject errors and watch them being corrected | D5 |
+
+Two rules for reading the results:
+
+- Two decoders can give different corrections that are equally right. So
+  decoders are compared by how often the logical qubit ends up wrong, with
+  confidence intervals. Only the VHDL must match its own Python model exactly.
+- Simulation gives latency in clock cycles. Nanoseconds need a clock speed from
+  a real synthesis run, naming the tool and the FPGA.
+
+**Size of D5.** With 3 rounds of checks, the distance-5 code has 16 detectors
+(a **detector** is a check whose result changed since the last round). That
+makes 65,536 possible inputs, few enough to test every one. With 5 rounds it is
+24 detectors and 16.8 million inputs, so those are tested with a random sample.
+
+**Later:** the surface code in VHDL, decoding a continuous stream, and repeating
+D2 in Riverlane's [Deltakit](https://github.com/Deltakit/deltakit), a toolkit
+for error-correction experiments.
 
 ## Phase 4: Calibration and operations
 
@@ -175,19 +202,68 @@ regularly. That is **calibration**.
 - A monitoring dashboard for a virtual "fleet" of qubits, in the style of
   [Grafana](https://grafana.com/)
 
+### Hardware scout: predict, run, compare
+
+**Status: planned.** It comes last in this phase. Only H1 can be done sooner: the
+runner from phase 1 is ready for it.
+
+The aim is to predict what a real IBM device will return, run the circuit, and
+explain the difference. Each result is compared with three things:
+
+| Compared with | Where it comes from | What a gap means |
+|---|---|---|
+| The ideal answer | Exact math | Errors happened. This is expected. |
+| The prediction | A noise model built from the device's own calibration data | The model is missing something. **This is the interesting one.** |
+| Shot noise | The scatter expected from a limited number of shots | A gap smaller than this means nothing. |
+
+**Is this just checking a calculator?** For the ideal answer, nearly: that math
+is already checked three ways. The prediction is different, because it can be
+wrong. Qiskit Aer's
+[device noise model](https://qiskit.github.io/qiskit-aer/stubs/qiskit_aer.noise.NoiseModel.html)
+treats each gate's error as separate from its neighbours'. Real chips also have
+crosstalk (qubits disturbing each other) and settings that drift. So there are
+real questions to answer:
+
+- Does today's calibration data predict better than last week's?
+- How does the gap grow as the circuit gets longer?
+- Which circuits fool the model, and why?
+
+| Step | Contents |
+|---|---|
+| H1 | One real run of a Bell state, started by hand, saved in `results/` |
+| H2 | Predict first: save the calibration data, the prediction and its expected scatter **before** the job is sent, so it cannot be adjusted afterwards |
+| H3 | A comparison report: ideal, predicted and measured, with the gap set against shot noise |
+| H4 | A nightly scout that does H2 and H3 on a small fixed set of circuits and opens a pull request with the report |
+
+**Budget.** IBM's free plan allows
+[up to 10 minutes per 28 days](https://quantum.cloud.ibm.com/docs/en/guides/plans-overview),
+about 21 seconds a day. The scout would need its own daily and monthly limits,
+a [time limit on every job](https://quantum.cloud.ibm.com/docs/en/guides/max-execution-time),
+and a stop once either limit is reached.
+
+**To decide before H4.** Today a person must approve every real run, and CI
+never touches hardware. A nightly scout needs the owner's standing approval
+with a fixed budget, and a safe place for the IBM token outside CI. Until then
+it can run nightly against a local noise model, which costs nothing.
+
 ## Phase 5: Chip design
 
 **Status: planned.** A side quest, to see where a qubit's frequency comes from.
 
-- Lay out a 2-qubit chip in
-  [Quantum Metal](https://github.com/qiskit-community/qiskit-metal), export it as
-  GDS (the standard file format for chip layouts) and open it in
-  [KLayout](https://www.klayout.de/).
-- Calculate the frequency of a **transmon**, a common kind of superconducting
-  qubit, with [scqubits](https://scqubits.readthedocs.io/en/latest/guide/qubits/transmon.html).
-- Optional: simulate the layout's electromagnetic fields with
-  [Palace](https://awslabs.github.io/palace/stable/), an open-source solver from
-  AWS.
+One **transmon**, a common kind of superconducting qubit, from target frequency
+to layout to simulated behaviour, with free tools only. It is close to an LC
+resonator whose inductor is nonlinear. The chip is simulated and **will not be
+fabricated**, and its layout is not checked against a real foundry's rules.
+
+| Step | Contents | Needs |
+|---|---|---|
+| Q1 | Pick the circuit values and check the textbook formula against [scqubits](https://scqubits.readthedocs.io/en/latest/guide/qubits/transmon.html) | nothing |
+| Q2 | Draw the qubit, a readout resonator and a launch pad from a script in [Quantum Metal](https://github.com/qiskit-community/qiskit-metal). Export GDS (the standard file format for chip layouts) and open it in [KLayout](https://www.klayout.de/) | Q1 |
+| Q3 | Simulate the layout's capacitance with an open-source solver, [Palace](https://awslabs.github.io/palace/stable/) or [Elmer](https://github.com/ElmerCSC/elmerfem). First check the setup on a shape with a known answer | Q2 |
+| Q4 | Predict the frequency from the simulated capacitance, adjust the layout until it meets the target, and load the result into the virtual qubit | Q3, C1 |
+
+**Later:** the readout resonator's own frequency, a second coupled qubit, and
+how random fabrication errors spread the frequency.
 
 > **Name change.** Quantum Metal used to be called Qiskit Metal. It started at
 > IBM and is now [a community project](https://github.com/qiskit-community/qiskit-metal#readme),
