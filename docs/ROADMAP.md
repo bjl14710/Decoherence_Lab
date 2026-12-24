@@ -49,6 +49,9 @@ Readout sends a second tone and turns what comes back into a 0 or a 1. The
 decoder looks at many of those bits, from many qubits, and works out which
 errors happened. It cannot fix a single bit on its own.
 
+For what companies use at each layer, see
+[the industry toolchain](industry-toolchain.md).
+
 Phase 1 is not in the picture. It works one level up, where a program is a
 list of ideal operations and the pulses are hidden.
 
