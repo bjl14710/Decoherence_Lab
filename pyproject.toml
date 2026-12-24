@@ -34,6 +34,7 @@ gui = [
 
 [dependency-groups]
 dev = [
+    "cocotb>=2.1,<3",
     "mypy>=2.5,<3",
     "pytest>=9.2,<10",
     "ruff>=0.17,<0.18",
@@ -53,7 +54,7 @@ xfail_strict = true
 
 [tool.ruff]
 line-length = 100
-src = ["src", "tests", "app", "tools"]
+src = ["src", "tests", "app", "tools", "hdl"]
 # .claude/ holds Claude Code configuration copied from another repository, including a
 # stdlib-only helper script and Markdown with code samples. It keeps its own style.
 extend-exclude = [".claude"]
