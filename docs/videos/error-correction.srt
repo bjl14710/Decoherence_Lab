@@ -1,0 +1,376 @@
+1
+00:00:00,350 --> 00:00:01,666
+Qubits make mistakes.
+
+2
+00:00:01,946 --> 00:00:03,912
+To fix a mistake, you have to find it.
+
+3
+00:00:04,192 --> 00:00:05,657
+To find it, you have to look.
+
+4
+00:00:05,937 --> 00:00:08,373
+But looking at a qubit destroys what it holds.
+
+5
+00:00:08,653 --> 00:00:11,726
+So how can anyone correct an error in a quantum computer?
+
+6
+00:00:12,006 --> 00:00:14,160
+The trick is to ask the right question.
+
+7
+00:00:15,283 --> 00:00:17,314
+An ordinary computer makes copies.
+
+8
+00:00:17,594 --> 00:00:18,925
+Store a bit three times.
+
+9
+00:00:19,205 --> 00:00:21,669
+If one of them flips, the other two outvote it.
+
+10
+00:00:21,949 --> 00:00:23,683
+A qubit will not let you do that.
+
+11
+00:00:23,963 --> 00:00:25,952
+You cannot copy an unknown qubit.
+
+12
+00:00:26,232 --> 00:00:27,107
+That is a theorem.
+
+13
+00:00:27,387 --> 00:00:31,045
+And you cannot read all three and vote, because reading destroys them.
+
+14
+00:00:32,150 --> 00:00:34,429
+But you can spread one qubit over three.
+
+15
+00:00:34,709 --> 00:00:38,678
+Here is our qubit: zero point six for zero, and zero point eight for one.
+
+16
+00:00:38,958 --> 00:00:42,907
+Two controlled not gates, and it becomes zero point six for three zeros,
+
+17
+00:00:42,907 --> 00:00:44,881
+and zero point eight for three ones.
+
+18
+00:00:45,161 --> 00:00:46,622
+These are not three copies.
+
+19
+00:00:46,902 --> 00:00:49,810
+It is one entangled state, shared by all three.
+
+20
+00:00:50,917 --> 00:00:52,171
+Now the right question.
+
+21
+00:00:52,451 --> 00:00:54,353
+Do not ask: are you zero or one?
+
+22
+00:00:54,633 --> 00:00:56,576
+Ask two neighbours: are you the same?
+
+23
+00:00:56,856 --> 00:00:58,650
+In three zeros, they are the same.
+
+24
+00:00:58,930 --> 00:01:00,957
+In three ones, they are also the same.
+
+25
+00:01:01,237 --> 00:01:03,056
+The answer is the same either way.
+
+26
+00:01:03,336 --> 00:01:06,866
+So it tells you nothing about zero point six and zero point eight.
+
+27
+00:01:07,146 --> 00:01:09,690
+And because you learn nothing about them, they survive.
+
+28
+00:01:10,817 --> 00:01:14,175
+The question needs one extra qubit, which starts at zero.
+
+29
+00:01:14,455 --> 00:01:16,940
+Each neighbour flips it, if that neighbour is one.
+
+30
+00:01:17,220 --> 00:01:19,414
+Two ones flip it twice, back to zero.
+
+31
+00:01:19,694 --> 00:01:23,080
+So at the end, zero means the same, and one means different.
+
+32
+00:01:23,360 --> 00:01:25,425
+Then you measure only the extra qubit.
+
+33
+00:01:25,705 --> 00:01:27,098
+We use two of these checks.
+
+34
+00:01:27,378 --> 00:01:29,890
+Left against middle, and middle against right.
+
+35
+00:01:31,017 --> 00:01:32,429
+Now let an error happen.
+
+36
+00:01:32,709 --> 00:01:33,997
+The middle qubit flips.
+
+37
+00:01:34,277 --> 00:01:36,666
+Check A, left against middle, says different.
+
+38
+00:01:36,946 --> 00:01:39,792
+Check B, middle against right, also says different.
+
+39
+00:01:40,072 --> 00:01:42,159
+Only the middle qubit is in both checks.
+
+40
+00:01:42,439 --> 00:01:43,806
+So it must be the middle one.
+
+41
+00:01:44,086 --> 00:01:47,388
+And look at the numbers: still zero point six and zero point eight.
+
+42
+00:01:47,668 --> 00:01:49,583
+We found the error without touching them.
+
+43
+00:01:50,684 --> 00:01:53,307
+With two checks, there are four possible answers.
+
+44
+00:01:53,586 --> 00:01:55,518
+Both say same: nothing happened.
+
+45
+00:01:55,798 --> 00:01:58,103
+Only A says different: the left one flipped.
+
+46
+00:01:58,383 --> 00:01:59,824
+Only B: the right one.
+
+47
+00:02:00,104 --> 00:02:01,370
+Both: the middle one.
+
+48
+00:02:01,650 --> 00:02:04,586
+Flip that qubit back, and the original state returns.
+
+49
+00:02:04,866 --> 00:02:08,873
+In the simulator, zero point six and zero point eight come back exactly.
+
+50
+00:02:09,984 --> 00:02:12,339
+But real errors are rarely a full flip.
+
+51
+00:02:12,619 --> 00:02:14,510
+What if a qubit is only turned a little?
+
+52
+00:02:14,790 --> 00:02:18,125
+Then the state is mostly fine, with a small part that is flipped.
+
+53
+00:02:18,405 --> 00:02:19,634
+Here is what saves us.
+
+54
+00:02:19,914 --> 00:02:21,530
+Reading the checks forces a choice.
+
+55
+00:02:21,810 --> 00:02:24,538
+Nine times in ten, they say: all the same.
+
+56
+00:02:24,818 --> 00:02:27,390
+And then the small error is gone, completely.
+
+57
+00:02:27,670 --> 00:02:29,795
+One time in ten, they say: flipped.
+
+58
+00:02:30,075 --> 00:02:32,522
+Then it is a full flip, and we know how to fix that.
+
+59
+00:02:32,802 --> 00:02:36,904
+The measurement has turned a small, messy error into a clean yes or no.
+
+60
+00:02:38,018 --> 00:02:40,640
+Here is that check, run in the project's simulator.
+
+61
+00:02:40,920 --> 00:02:43,214
+We spread the qubit, and flip the middle one.
+
+62
+00:02:43,494 --> 00:02:44,741
+Then we read the two checks.
+
+63
+00:02:45,021 --> 00:02:46,450
+Both say one: different.
+
+64
+00:02:46,730 --> 00:02:49,139
+The table says: flip qubit one, the middle.
+
+65
+00:02:49,419 --> 00:02:52,860
+And in the state, zero point six and zero point eight are still there.
+
+66
+00:02:53,985 --> 00:02:55,236
+In code, this is short.
+
+67
+00:02:55,516 --> 00:02:57,802
+One line spreads the qubit over three.
+
+68
+00:02:58,082 --> 00:03:00,225
+One line asks the two questions.
+
+69
+00:03:00,505 --> 00:03:02,940
+And a small table says which qubit to flip.
+
+70
+00:03:03,220 --> 00:03:06,062
+That table is a decoder, the simplest one there is.
+
+71
+00:03:07,185 --> 00:03:08,016
+Does it pay off?
+
+72
+00:03:08,296 --> 00:03:10,840
+The code fails only if two or more qubits flip.
+
+73
+00:03:11,120 --> 00:03:13,096
+If each one flips one time in ten,
+
+74
+00:03:13,096 --> 00:03:16,989
+the code fails in two point eight percent of cases, instead of ten.
+
+75
+00:03:17,269 --> 00:03:20,588
+At one in a hundred, it fails three times in ten thousand.
+
+76
+00:03:20,868 --> 00:03:22,873
+But at one half, it does not help at all.
+
+77
+00:03:23,153 --> 00:03:24,591
+Good qubits get much better.
+
+78
+00:03:24,871 --> 00:03:26,139
+Bad qubits do not.
+
+79
+00:03:27,252 --> 00:03:28,621
+There are two honest limits.
+
+80
+00:03:28,901 --> 00:03:30,792
+This code does not see a sign flip.
+
+81
+00:03:31,072 --> 00:03:35,463
+Both checks say same, while plus zero point eight has become minus zero point eight.
+
+82
+00:03:35,743 --> 00:03:37,792
+Catching that needs a second kind of check.
+
+83
+00:03:38,072 --> 00:03:41,309
+Larger codes, such as the surface code, have both kinds.
+
+84
+00:03:41,589 --> 00:03:43,811
+And we assumed that the checks never lie.
+
+85
+00:03:44,091 --> 00:03:45,039
+Real ones do.
+
+86
+00:03:45,319 --> 00:03:47,266
+So they are repeated, over and over,
+
+87
+00:03:47,266 --> 00:03:50,025
+and a decoder has to work out what really happened.
+
+88
+00:03:50,305 --> 00:03:53,118
+That is the decoder from the FPGA video.
+
+89
+00:03:54,219 --> 00:03:56,253
+So, spread one qubit over three.
+
+90
+00:03:56,533 --> 00:03:57,863
+Do not ask what it is.
+
+91
+00:03:58,143 --> 00:03:59,894
+Ask only whether neighbours agree.
+
+92
+00:04:00,174 --> 00:04:03,203
+The answers point to the error, and say nothing about the data.
+
+93
+00:04:03,483 --> 00:04:07,449
+Reading them also turns small errors into full flips, or into none.
+
+94
+00:04:07,729 --> 00:04:10,514
+And it helps only if the qubits are good enough to begin with.
+

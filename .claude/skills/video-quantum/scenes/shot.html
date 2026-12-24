@@ -1,0 +1,6 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body><script src="props.js"></script><script src="quantum.js"></script><script>
+const D=kit.D,I=[D.src,D.src2].filter(Boolean).map(s=>{const i=new Image();i.src='../data/'+s;return i}),SW=at('swap',1e9),W0=[0,0,D.size[0],D.size[1]],Z=D.zoom||W0,Z2=D.zoom2||W0,ZA=at('zoomat',1.6);
+draw(t=>{head(D.kicker,D.title);const k=I[1]&&t>=SW?1:0,p=ease(k?P(t,SW,SW+.6):P(t,ZA,ZA+1.1)),q=k?Z2:W0.map((v,i)=>v+(Z[i]-v)*p),s=Math.min(1200/q[2],640/q[3]),w=q[2]*s,h=q[3]*s,x=100+(1200-w)/2,y=226+(640-h)/2;
+ rr(x-8,y-8,w+16,h+16,14,'#fff',C.line,4);A(k?p:1,()=>g.drawImage(I[k],q[0],q[1],q[2],q[3],x,y,w,h));
+ for(const b of D.boxes||[]){const a=kit.num(b.at,0),u=kit.num(b.until,1e9);if(t>=a&&t<u)A(P(t,a,a+.4),()=>{g.shadowColor='#0008';rr(x+(b.x-q[0])*s,y+(b.y-q[1])*s,b.w*s,b.h*s,10,null,C[b.c],6);g.shadowColor='transparent'})}notes(t,1360,330,96,34)});
+</script></body></html>

@@ -1,0 +1,9 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body><script src="props.js"></script><script src="quantum.js"></script><script>
+const Q=(x,y,v,c=C.acc,s=1)=>{g.beginPath();g.arc(x,y,62*s,0,7);g.fillStyle=hexa(c,.18);g.fill();g.strokeStyle=c;g.lineWidth=5;g.stroke();txt(v,x,y+3,{a:'center',b:'middle',s:56*s,w:800,c})};
+const ST=(z,o,x,y,s=52)=>{g.font=F(800,s,1);const p=[[z[0],C.acc],[z[1],C.muted],['  +  ',C.muted],[o[0],C.vio],[o[1],C.muted]];let w=0;for(const[k]of p)w+=g.measureText(k).width;let X=x-w/2;for(const[k,c]of p){txt(k,X,y,{s,w:800,m:1,c});X+=g.measureText(k).width}};
+
+const n=at('n',4),l=at('l',7),r=at('r',10),m=at('m',12),f=at('fix',15),s=at('sim',18);
+draw(t=>{head('Four answers','The answers point to the qubit');['check A','check B','what happened','fix'].forEach((h,i)=>txt(h,[330,620,960,1450][i],290,{a:i<2?'center':'left',s:34,w:600,c:C.muted}));
+ [[n,'same','same','nothing','do nothing'],[l,'different','same','left qubit flipped','flip left'],[r,'same','different','right qubit flipped','flip right'],[m,'different','different','middle qubit flipped','flip middle']].forEach(([w,a,b,c,x],i)=>A(P(t,w,w+.5),()=>{const y=325+i*98;rr(180,y,1560,84,14,C.panel,C.line,3);[a,b].forEach((q,j)=>txt(q,[330,620][j],y+55,{a:'center',s:40,w:800,c:q=='same'?C.ok:C.bad}));txt(c,960,y+55,{s:40,w:600});A(P(t,f,f+.5),()=>txt(x,1450,y+55,{s:40,w:800,c:C.warn}))}));
+ A(P(t,s,s+.5),()=>ST(['0.6','|000⟩'],['0.8','|111⟩'],960,805,56))});
+</script></body></html>

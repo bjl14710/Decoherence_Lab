@@ -1,0 +1,10 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body><script src="props.js"></script><script src="quantum.js"></script><script>
+const Q=(x,y,v,c=C.acc,s=1)=>{g.beginPath();g.arc(x,y,62*s,0,7);g.fillStyle=hexa(c,.18);g.fill();g.strokeStyle=c;g.lineWidth=5;g.stroke();txt(v,x,y+3,{a:'center',b:'middle',s:56*s,w:800,c})};
+const ST=(z,o,x,y,s=52)=>{g.font=F(800,s,1);const p=[[z[0],C.acc],[z[1],C.muted],['  +  ',C.muted],[o[0],C.vio],[o[1],C.muted]];let w=0;for(const[k]of p)w+=g.measureText(k).width;let X=x-w/2;for(const[k,c]of p){txt(k,X,y,{s,w:800,m:1,c});X+=g.measureText(k).width}};
+
+const x=at('mix',6),f=at('force',12),n=at('nine',15),G=at('gone',18),T=at('ten',21),y=at('yes',28);
+draw(t=>{head('A small error','Reading the checks forces a choice');A(P(t,x,x+.5),()=>{txt('after a small turn',380,320,{a:'center',s:36,w:600,c:C.muted});rr(150,360,460,70,10,C.ok);rr(150,360,460*.1,70,10,C.bad);txt('flipped: 10%',150,475,{s:34,w:700,c:C.bad});txt('fine: 90%',610,475,{a:'right',s:34,w:700,c:C.ok});qubit(380,610,1.1,.55,C.warn)});
+ A(P(t,f,f+.5),()=>{rr(720,440,210,160,18,C.panel2,C.warn,6);txt('read the',825,510,{a:'center',s:36,w:700,c:C.warn});txt('checks',825,555,{a:'center',s:36,w:700,c:C.warn})});
+ [[n,320,C.ok,'9 in 10:  all the same',G,'the error is gone'],[T,590,C.bad,'1 in 10:  flipped',T+2,'a full flip: we can fix it']].forEach(([w,Y,c,a,w2,b])=>A(P(t,w,w+.5),()=>{arrow(945,520,1070,Y+80,1,c,'',8);card(1090,Y-30,700,200,c);txt(a,1130,Y+46,{s:46,w:800,c});A(P(t,w2,w2+.5),()=>txt(b,1130,Y+116,{s:40,w:600}))}));
+ A(P(t,y,y+.5),()=>txt('a messy error becomes a clean yes or no',960,840,{a:'center',s:46,w:800,c:C.ok}))});
+</script></body></html>

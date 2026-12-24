@@ -1,0 +1,336 @@
+1
+00:00:00,350 --> 00:00:03,451
+This is Grover's search on a perfect simulated computer.
+
+2
+00:00:03,731 --> 00:00:06,506
+It finds the answer ninety five times in a hundred.
+
+3
+00:00:06,786 --> 00:00:11,340
+Now the same search, with the recorded errors of a real IBM chip built in.
+
+4
+00:00:11,620 --> 00:00:12,654
+Eighty two times.
+
+5
+00:00:12,934 --> 00:00:14,163
+Something ate the rest.
+
+6
+00:00:14,443 --> 00:00:16,664
+To see what it was, we need a new kind of table.
+
+7
+00:00:17,783 --> 00:00:18,795
+Take two qubits.
+
+8
+00:00:19,075 --> 00:00:21,538
+The first is in an equal superposition.
+
+9
+00:00:21,818 --> 00:00:25,656
+The second is a plain random coin: somebody set it to zero or one,
+
+10
+00:00:25,656 --> 00:00:26,994
+and will not say which.
+
+11
+00:00:27,274 --> 00:00:29,488
+Measure them, and both give fifty fifty.
+
+12
+00:00:29,768 --> 00:00:31,932
+Now apply a Hadamard before you measure.
+
+13
+00:00:32,212 --> 00:00:34,438
+The superposition always gives zero.
+
+14
+00:00:34,718 --> 00:00:36,598
+The coin still gives fifty fifty.
+
+15
+00:00:36,878 --> 00:00:38,116
+So they are different things.
+
+16
+00:00:38,396 --> 00:00:41,354
+And our list of amplitudes can only describe the first.
+
+17
+00:00:42,483 --> 00:00:44,587
+The density matrix can describe both.
+
+18
+00:00:44,867 --> 00:00:46,479
+It is a table of two by two.
+
+19
+00:00:46,759 --> 00:00:49,525
+On the diagonal are the chances of zero and one.
+
+20
+00:00:49,805 --> 00:00:51,415
+In the corners is something new.
+
+21
+00:00:51,695 --> 00:00:55,693
+They say how firmly the two amplitudes keep a fixed phase between them.
+
+22
+00:00:55,973 --> 00:00:59,944
+For the superposition, the corners are one half, as large as they can be here.
+
+23
+00:01:00,224 --> 00:01:02,135
+For the coin, the corners are zero.
+
+24
+00:01:02,415 --> 00:01:04,127
+Nothing connects zero and one.
+
+25
+00:01:05,250 --> 00:01:06,420
+Where do the corners go?
+
+26
+00:01:06,700 --> 00:01:07,623
+Take many runs.
+
+27
+00:01:07,903 --> 00:01:09,884
+In half of them, the phase is plus.
+
+28
+00:01:10,164 --> 00:01:12,757
+In the other half, something has flipped it to minus.
+
+29
+00:01:13,038 --> 00:01:14,990
+Each table is perfect on its own.
+
+30
+00:01:15,270 --> 00:01:18,329
+But you do not know which one you have, so you take the average.
+
+31
+00:01:18,610 --> 00:01:20,453
+The diagonal stays at one half.
+
+32
+00:01:20,733 --> 00:01:21,818
+The corners cancel.
+
+33
+00:01:22,098 --> 00:01:23,314
+That is decoherence.
+
+34
+00:01:23,594 --> 00:01:26,611
+Not a crash, but a phase that nobody can keep track of.
+
+35
+00:01:27,717 --> 00:01:29,958
+There are two ways for a qubit to forget.
+
+36
+00:01:30,238 --> 00:01:31,501
+The first is T one.
+
+37
+00:01:31,781 --> 00:01:36,081
+A one holds energy, and the energy leaks away, like charge from a capacitor.
+
+38
+00:01:36,361 --> 00:01:39,412
+In our virtual qubit, T one is twenty microseconds.
+
+39
+00:01:39,692 --> 00:01:42,607
+After that time, thirty seven percent of the ones are left.
+
+40
+00:01:42,887 --> 00:01:46,095
+In this model, the leak only goes one way, toward zero.
+
+41
+00:01:47,217 --> 00:01:48,535
+The second is T two.
+
+42
+00:01:48,815 --> 00:01:51,568
+Here, the energy may stay, but the phase drifts.
+
+43
+00:01:51,848 --> 00:01:53,882
+These are forty runs that start together.
+
+44
+00:01:54,162 --> 00:01:56,173
+Each one wanders a little, at random.
+
+45
+00:01:56,453 --> 00:01:57,780
+Soon they point everywhere.
+
+46
+00:01:58,060 --> 00:02:00,253
+And the average of all the arrows gets shorter.
+
+47
+00:02:00,533 --> 00:02:02,572
+That average is the corner of our table.
+
+48
+00:02:02,852 --> 00:02:07,154
+After T two, here fifteen microseconds, thirty seven percent of it is left.
+
+49
+00:02:08,284 --> 00:02:11,366
+On the Bloch sphere, a perfect qubit lives on the surface.
+
+50
+00:02:11,646 --> 00:02:12,936
+Noise pulls it inside.
+
+51
+00:02:13,216 --> 00:02:15,602
+T two pulls it toward the vertical axis.
+
+52
+00:02:15,882 --> 00:02:17,770
+T one pulls it up, toward zero.
+
+53
+00:02:18,050 --> 00:02:20,886
+And the middle of the globe is the plain random coin.
+
+54
+00:02:22,018 --> 00:02:25,149
+In the project's virtual qubit, both fit in a few lines.
+
+55
+00:02:25,429 --> 00:02:28,778
+Each one is an exponential, like a discharging capacitor.
+
+56
+00:02:29,058 --> 00:02:31,885
+Then x and y, the phase, shrink with T two.
+
+57
+00:02:32,165 --> 00:02:35,574
+And z goes back to plus one, which is zero, with T one.
+
+58
+00:02:35,854 --> 00:02:39,382
+The two are related: when the energy goes, the phase goes with it.
+
+59
+00:02:39,662 --> 00:02:42,517
+So T two can never be longer than twice T one.
+
+60
+00:02:43,618 --> 00:02:45,342
+So every program is a race.
+
+61
+00:02:45,622 --> 00:02:48,535
+Take a saved snapshot of IBM's Torino chip.
+
+62
+00:02:48,815 --> 00:02:52,151
+T two is typically about one hundred and forty microseconds.
+
+63
+00:02:52,431 --> 00:02:55,500
+A gate on two qubits takes sixty eight nanoseconds.
+
+64
+00:02:55,780 --> 00:02:58,070
+Our search is ten steps deep on paper.
+
+65
+00:02:58,350 --> 00:03:01,163
+But the chip only knows simple gates, between neighbours.
+
+66
+00:03:01,443 --> 00:03:04,952
+Rewritten for it, the search is one hundred and thirty four steps deep,
+
+67
+00:03:04,952 --> 00:03:06,831
+with thirty seven gates on two qubits.
+
+68
+00:03:07,111 --> 00:03:09,877
+Each of those fails about four times in a thousand.
+
+69
+00:03:10,157 --> 00:03:13,645
+That alone leaves about eighty six percent of the runs untouched.
+
+70
+00:03:14,751 --> 00:03:16,569
+In the app, you can try it yourself.
+
+71
+00:03:16,849 --> 00:03:18,746
+The blue bar is the perfect run.
+
+72
+00:03:19,026 --> 00:03:21,087
+The orange one has the chip's errors,
+
+73
+00:03:21,087 --> 00:03:24,319
+and green is a simple model that you control with sliders.
+
+74
+00:03:24,599 --> 00:03:28,072
+In the table: ninety five percent, eighty two, seventy five.
+
+75
+00:03:28,352 --> 00:03:30,206
+All of this is still a simulation.
+
+76
+00:03:30,486 --> 00:03:33,268
+It uses a snapshot of a chip, not the chip itself.
+
+77
+00:03:34,384 --> 00:03:39,508
+So, a density matrix keeps the chances on its diagonal, and the phase in its corners.
+
+78
+00:03:39,788 --> 00:03:42,922
+Averaging over things you do not know wipes out the corners.
+
+79
+00:03:43,202 --> 00:03:45,321
+T one is energy leaking away.
+
+80
+00:03:45,601 --> 00:03:47,369
+T two is the phase drifting.
+
+81
+00:03:47,649 --> 00:03:49,770
+Both pull the qubit inside the globe.
+
+82
+00:03:50,050 --> 00:03:52,387
+And a program has to finish before they win.
+
+83
+00:03:52,667 --> 00:03:54,482
+The way out is error correction.
+
+84
+00:03:54,762 --> 00:03:56,097
+That is the next video.
+

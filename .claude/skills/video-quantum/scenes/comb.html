@@ -1,0 +1,7 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body><script src="props.js"></script><script src="quantum.js"></script><script src="../data/shor.js"></script><script>
+const teeth=(off,x,y,w,h,c,hot=-1)=>{const s=w/16;g.strokeStyle='#4b5a74';g.lineWidth=3;g.beginPath();g.moveTo(x,y);g.lineTo(x+w,y);g.stroke();for(let i=0;i<16;i++){const on=i%4==off;rr(x+i*s+s*.2,y-(on?h:6),s*.6,on?h:6,on?8:2,on?(i==hot?C.warn:c):'#33425f')}};
+
+const e=at('teeth',2),m=at('meas',6),a=at('again',10),n=at('no',15);
+draw(t=>{head('What is left','A comb with teeth four apart');const off=t<a?2:[1,3,0][Math.min(2,Math.floor((t-a)/1.3))],hot=t<m?-1:t<a?10:[5,15,0][Math.min(2,Math.floor((t-a)/1.3))];teeth(off,210,620,1500,250,C.acc,hot);for(let i=0;i<16;i++)txt(String(i),210+(i+.5)*93.75,664,{a:'center',s:32,w:600,c:C.muted});
+ A(P(t,e,e+.5)*(t<a?1:0),()=>{for(let i=0;i<3;i++){const x=210+(2.5+i*4)*93.75;arrow(x+20,335,x+355,335,1,C.ok,'',5);txt('4',x+187,318,{a:'center',s:38,w:800,c:C.ok})}});A(P(t,m,m+.4),()=>txt('measured: '+hot,960,748,{a:'center',s:50,w:800,c:C.warn}));A(P(t,n,n+.5),()=>txt('one tooth says nothing about the spacing',960,825,{a:'center',s:42,w:700,c:C.bad}))});
+</script></body></html>

@@ -1,0 +1,6 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body><script src="props.js"></script><script src="quantum.js"></script><script>
+const T=at('t2',4),G=at('gate',9),te=at('ten',13),re=at('re',18),f=at('f',26),l=at('left',29);
+draw(t=>{head('A race against the noise','Short on paper, long on the chip');A(P(t,T,T+.5),()=>{card(130,240,500,120,C.vio);txt('T2 ≈ 140 µs',380,316,{a:'center',s:48,w:800,c:C.vio})});A(P(t,G,G+.5),()=>{card(670,240,660,120,C.acc);txt('two-qubit gate: 68 ns',1000,316,{a:'center',s:46,w:800,c:C.acc})});
+ const row=(y,n,l,w,c)=>A(P(t,w,w+.4),()=>{txt(l,130,y-22,{s:36,w:600});const k=Math.round(n*P(t,w,w+1.4));for(let i=0;i<k;i++)rr(130+i*12,y,9.5,64,2,c)});row(450,10,'on paper: 10 steps',te,C.ok);row(600,134,'on the chip: 134 steps, with 37 two-qubit gates',re,C.warn);
+ A(P(t,f,f+.5),()=>txt('each two-qubit gate fails about 0.4% of the time',130,752,{s:38,w:600,c:C.bad}));A(P(t,l,l+.5),()=>txt('0.9958 to the power 37  =  86% untouched',130,820,{s:44,w:800,c:C.bad}))});
+</script></body></html>

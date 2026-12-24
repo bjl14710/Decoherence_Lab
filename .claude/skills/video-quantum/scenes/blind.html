@@ -1,0 +1,10 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body><script src="props.js"></script><script src="quantum.js"></script><script>
+const Q=(x,y,v,c=C.acc,s=1)=>{g.beginPath();g.arc(x,y,62*s,0,7);g.fillStyle=hexa(c,.18);g.fill();g.strokeStyle=c;g.lineWidth=5;g.stroke();txt(v,x,y+3,{a:'center',b:'middle',s:56*s,w:800,c})};
+const ST=(z,o,x,y,s=52)=>{g.font=F(800,s,1);const p=[[z[0],C.acc],[z[1],C.muted],['  +  ',C.muted],[o[0],C.vio],[o[1],C.muted]];let w=0;for(const[k]of p)w+=g.measureText(k).width;let X=x-w/2;for(const[k,c]of p){txt(k,X,y,{s,w:800,m:1,c});X+=g.measureText(k).width}};
+
+const s=at('sign',2),a=at('same',4),m=at('minus',6),b=at('both',13),l=at('lie',17),r=at('rep',21),d=at('dec',23);
+draw(t=>{head('Two honest limits','What this code cannot do');ST(['0.6','|000⟩'],[t>m?'−0.8':'0.8','|111⟩'],520,330,46);A(P(t,m,m+.5),()=>txt('sign flip',780,400,{a:'center',s:36,w:700,c:C.bad}));A(P(t,a,a+.5),()=>{['A: same','B: same'].forEach((q,i)=>{rr(260+i*290,450,250,84,14,C.panel2,C.ok,4);txt(q,385+i*290,505,{a:'center',s:38,w:700,c:C.ok})});txt('the checks see nothing',520,600,{a:'center',s:36,w:700,c:C.warn})});
+ A(P(t,b,b+.5),()=>{card(180,660,680,150,C.vio);txt('surface code: checks for flips',520,722,{a:'center',s:36,w:700,c:C.vio});txt('and checks for signs',520,772,{a:'center',s:36,w:700,c:C.vio})});g.fillStyle=C.line;g.fillRect(958,250,4,570);
+ A(P(t,l,l+.5),()=>{txt('real checks can lie',1410,300,{a:'center',s:42,w:700,c:C.bad})});A(P(t,r,r+.5),()=>{for(let i=0;i<12;i++)for(let j=0;j<2;j++)A(P(t,r+i*.12,r+i*.12+.3),()=>{const bad=(i==4&&j==0);rr(1080+i*56,360+j*66,44,52,7,bad?C.bad:hexa(C.ok,.55))});['A','B'].forEach((q,j)=>txt(q,1050,398+j*66,{a:'right',s:34,w:700}));txt('the same checks, over and over',1410,550,{a:'center',s:34,w:600,c:C.muted})});
+ A(P(t,d,d+.5),()=>{arrow(1410,580,1410,650,1,C.muted,'',7);chip(1290,745,.6,C.warn,()=>gear(0,0,.8,C.warn,t));txt('decoder',1390,735,{s:42,w:800,c:C.warn});txt('what really happened?',1390,785,{s:34,w:600,c:C.muted})})});
+</script></body></html>

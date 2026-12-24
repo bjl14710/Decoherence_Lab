@@ -1,0 +1,7 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body><script src="props.js"></script><script src="quantum.js"></script><script src="../data/noise.js"></script><script>
+const l=at('leak',4),T=at('t',9),f=at('left',13),D=NOISE,pts=D.time_us.map((u,i)=>[u,(1-D.one[i][2])/2]);
+draw(t=>{head('T1','The energy leaks away');const n=Math.round(120*P(t,l,l+7)),v=pts[n][1];
+ rr(190,330,230,400,18,'#0f1726','#8a99b0',5);rr(200,340+380*(1-v),210,380*v,12,hexa(C.vio,.85));txt(pct(v),305,300,{a:'center',s:44,w:800,c:C.vio});txt('chance of still being 1',305,785,{a:'center',s:32,w:600,c:C.muted});if(n&&n<120)for(let i=0;i<3;i++){const p=((t+i/3)%1);A((1-p)*v,()=>{g.beginPath();g.arc(430+p*110,700+p*50,9,0,7);g.fillStyle=C.vio;g.fill()})}
+ const q=chart(760,310,980,430,[0,60],[0,1],{yt:[0,.25,.5,.75,1],xt:[0,20,40,60],xl:'time in microseconds',yl:'share of ones left'});if(n)line(q,pts,C.vio,8,n+1);
+ A(P(t,T,T+.5),()=>{const[x,y]=q(20,1);dash(x,y,x,q(0,0)[1],C.warn);txt('T1 = 20 µs',x+18,y+30,{s:38,w:700,c:C.warn})});A(P(t,f,f+.5),()=>{const[x,y]=q(20,pts[40][1]);dot(x,y,C.warn,15);txt('37% left',x+28,y-14,{s:42,w:800})})});
+</script></body></html>

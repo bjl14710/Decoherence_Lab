@@ -1,0 +1,12 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body><script src="props.js"></script><script src="quantum.js"></script><script>
+const Q=(x,y,v,c=C.acc,s=1)=>{g.beginPath();g.arc(x,y,62*s,0,7);g.fillStyle=hexa(c,.18);g.fill();g.strokeStyle=c;g.lineWidth=5;g.stroke();txt(v,x,y+3,{a:'center',b:'middle',s:56*s,w:800,c})};
+const ST=(z,o,x,y,s=52)=>{g.font=F(800,s,1);const p=[[z[0],C.acc],[z[1],C.muted],['  +  ',C.muted],[o[0],C.vio],[o[1],C.muted]];let w=0;for(const[k]of p)w+=g.measureText(k).width;let X=x-w/2;for(const[k,c]of p){txt(k,X,y,{s,w:800,m:1,c});X+=g.measureText(k).width}};
+
+const q=at('q',2),c=at('cx',8),s=at('six',11),e=at('eight',14),n=at('not_',17),o=at('one',19);
+draw(t=>{head('Spread, do not copy','One qubit over three');A(P(t,q,q+.5),()=>ST(['0.6','|0⟩'],['0.8','|1⟩'],500,300,46));
+ [0,1,2].forEach(i=>{const y=430+i*120;g.strokeStyle='#8a99b0';g.lineWidth=5;g.beginPath();g.moveTo(230,y);g.lineTo(850,y);g.stroke();txt(i?'0':'qubit',200,y+12,{a:'right',s:36,w:700,c:i?C.muted:C.acc})});
+ [0,1].forEach(i=>A(P(t,c+i*.8,c+i*.8+.4),()=>{const x=450+i*200,y=550+i*120;g.strokeStyle=C.warn;g.lineWidth=6;g.beginPath();g.moveTo(x,430);g.lineTo(x,y+30);g.stroke();g.beginPath();g.arc(x,430,14,0,7);g.fillStyle=C.warn;g.fill();g.beginPath();g.arc(x,y,30,0,7);g.stroke();g.beginPath();g.moveTo(x-30,y);g.lineTo(x+30,y);g.stroke()}));
+ A(P(t,s,s+.5),()=>{rr(1050,300,560,150,18,C.panel,C.acc,4);ST0('0.6','|000⟩',C.acc,1330,395)});A(P(t,e,e+.5),()=>{txt('+',1330,508,{a:'center',s:54,w:800,c:C.muted});rr(1050,530,560,150,18,C.panel,C.vio,4);ST0('0.8','|111⟩',C.vio,1330,625)});
+ A(P(t,n,n+.5)*(1-P(t,o,o+.4)),()=>txt('not three copies',1330,770,{a:'center',s:44,w:700,c:C.bad}));A(P(t,o,o+.5),()=>txt('one entangled state, shared by three',1330,770,{a:'center',s:42,w:700,c:C.ok}))});
+function ST0(a,b,c,x,y){g.font=F(800,60,1);const w=g.measureText(a).width,v=g.measureText(b).width;txt(a,x-(w+v)/2,y,{s:60,w:800,m:1,c});txt(b,x-(w+v)/2+w,y,{s:60,w:800,m:1,c:C.muted})}
+</script></body></html>

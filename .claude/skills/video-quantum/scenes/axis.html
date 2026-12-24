@@ -1,0 +1,9 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body><script src="props.js"></script><script src="quantum.js"></script><script src="../data/phase.js"></script><script>
+const tw=at('two',6),la=at('later',12),a=at('a',16),b=at('b',19),ru=at('rule',22),vi=at('virt',27),H=PHASE.half_pulses;
+function pulse(x,y,w,off,c,p){g.beginPath();const n=Math.round(w*p);for(let i=0;i<=n;i+=2){const u=i/w,en=Math.pow(Math.sin(Math.PI*u),2),yy=y-Math.sin(u*2*Math.PI*6+off)*en*75;i?g.lineTo(x+i,yy):g.moveTo(x+i,yy)}g.strokeStyle=c;g.lineWidth=5;g.stroke()}
+draw(t=>{head('In our virtual qubit','The phase of the wave picks the axis');[0,1].forEach(i=>{const y=400+i*280,c=i?C.vio:C.acc,s=i?b:a,k=P(t,s,s+1.8),n=Math.round((H[i].length-1)*k);
+  A(P(t,tw+i*.6,tw+i*.6+.4),()=>{pulse(110,y,620,i*Math.PI/2,c,P(t,tw+i*.6,tw+i*.6+1.4));txt(i?'starts at 90°':'starts at 0°',420,y+118,{a:'center',s:32,w:600,c:i&&t<la?C.muted:c})});
+  const p=globe(1000,y,100,{s:26});if(n)path(p,H[i].slice(0,n+1),C.warn,5);ball(p,H[i][n],C.ok,10);A(P(t,s+1.6,s+2.1),()=>txt(i?'turned about the y axis':'turned about the x axis',1160,y+118,{a:'left',s:30,w:600,c}))});
+ A(P(t,ru,ru+.5),()=>{card(1330,300,500,170,C.ok);wrap('Wave phase = direction of the turn',1360,365,450,50,{s:38,w:700,c:C.ok})});
+ A(P(t,vi,vi+.5),()=>{card(1330,540,500,190,C.warn);wrap('Turn about the vertical axis: no pulse, just shift the phase of the next ones',1360,596,450,46,{s:34,w:600,c:C.warn})})});
+</script></body></html>

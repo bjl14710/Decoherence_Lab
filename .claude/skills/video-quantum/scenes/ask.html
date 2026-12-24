@@ -1,0 +1,9 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body><script src="props.js"></script><script src="quantum.js"></script><script>
+const Q=(x,y,v,c=C.acc,s=1)=>{g.beginPath();g.arc(x,y,62*s,0,7);g.fillStyle=hexa(c,.18);g.fill();g.strokeStyle=c;g.lineWidth=5;g.stroke();txt(v,x,y+3,{a:'center',b:'middle',s:56*s,w:800,c})};
+const ST=(z,o,x,y,s=52)=>{g.font=F(800,s,1);const p=[[z[0],C.acc],[z[1],C.muted],['  +  ',C.muted],[o[0],C.vio],[o[1],C.muted]];let w=0;for(const[k]of p)w+=g.measureText(k).width;let X=x-w/2;for(const[k,c]of p){txt(k,X,y,{s,w:800,m:1,c});X+=g.measureText(k).width}};
+
+const b=at('bad',2),G=at('good',5),z=at('z',8),o=at('o',11),n=at('no',18),l=at('live',22);
+draw(t=>{head('The right question','Ask about the pair, not the qubit');A(P(t,b,b+.5),()=>{txt('Are you 0 or 1?',480,300,{a:'center',s:48,w:700,c:C.bad});cross(730,284,26)});A(P(t,G,G+.5),()=>txt('Are you two the same?   ✓',1380,300,{a:'center',s:48,w:700,c:C.ok}));
+ [[z,'0',C.acc,'0.6'],[o,'1',C.vio,'0.8']].forEach(([w,v,c,a],i)=>{const y=450+i*190;txt(a,190,y+18,{a:'center',s:54,w:800,m:1,c});[0,1,2].forEach(k=>Q(400+k*180,y,v,c));A(P(t,w,w+.5),()=>{g.strokeStyle=C.ok;g.lineWidth=6;rr(325,y-78,330,156,78,null,C.ok,6);arrow(850,y,1010,y,1,C.muted,'',7);txt('the same',1050,y+16,{s:52,w:800,c:C.ok})})});
+ A(P(t,n,n+.5),()=>{card(1390,400,420,290,C.warn);wrap('Same answer both times, so it says nothing about 0.6 and 0.8',1425,462,360,50,{s:36,w:600,c:C.warn})});A(P(t,l,l+.5),()=>txt('nothing learned, so nothing destroyed',960,815,{a:'center',s:46,w:800,c:C.ok}))});
+</script></body></html>

@@ -1,0 +1,9 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body><script src="props.js"></script><script src="quantum.js"></script><script>
+const Q=(x,y,v,c=C.acc,s=1)=>{g.beginPath();g.arc(x,y,62*s,0,7);g.fillStyle=hexa(c,.18);g.fill();g.strokeStyle=c;g.lineWidth=5;g.stroke();txt(v,x,y+3,{a:'center',b:'middle',s:56*s,w:800,c})};
+const ST=(z,o,x,y,s=52)=>{g.font=F(800,s,1);const p=[[z[0],C.acc],[z[1],C.muted],['  +  ',C.muted],[o[0],C.vio],[o[1],C.muted]];let w=0;for(const[k]of p)w+=g.measureText(k).width;let X=x-w/2;for(const[k,c]of p){txt(k,X,y,{s,w:800,m:1,c});X+=g.measureText(k).width}};
+
+const h=at('three',3),f=at('flip',5),v=at('vote',7),n=at('nocopy',12),r=at('noread',16);
+draw(t=>{head('The ordinary way','Keep three copies, and vote');txt('ordinary bit',450,275,{a:'center',s:40,w:700,c:C.acc});txt('qubit',1410,275,{a:'center',s:40,w:700,c:C.vio});g.fillStyle=C.line;g.fillRect(930,250,4,570);
+ [0,1,2].forEach(i=>A(P(t,h+i*.3,h+i*.3+.4),()=>{const b=i==1&&t>f;Q(250+i*200,410,b?'0':'1',b?C.bad:C.acc)}));A(P(t,v,v+.5),()=>{arrow(450,500,450,590,1,C.ok,'',8);txt('two against one',490,560,{s:32,w:600,c:C.ok});Q(450,680,'1',C.ok)});
+ qubit(1410,410,.95,.9,C.vio);A(P(t,n,n+.5),()=>{for(const d of[-1,1]){A(.45,()=>qubit(1410+d*230,410,.95,.9,C.muted));cross(1410+d*230,410,58)}txt('copying is impossible',1410,565,{a:'center',s:40,w:700,c:C.bad})});A(P(t,r,r+.5),()=>{txt('reading destroys it',1410,650,{a:'center',s:40,w:700,c:C.bad});txt('so: no copies, and no vote',1410,735,{a:'center',s:36,w:600,c:C.muted})})});
+</script></body></html>

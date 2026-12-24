@@ -1,0 +1,7 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body><script src="props.js"></script><script src="quantum.js"></script><script>
+const b=at('both',4),ig=at('ign',8),o=at('one',12),re=at('real',17);
+draw(t=>{head('Two arrows','Which angle matters?');const G=t<o?50*ease(P(t,b,b+2)):50,L=90*ease(P(t,o,o+2)),d=[G,G+L];
+ [0,1].forEach(i=>{const x=370+i*480;dial(x,470,185,.71,d[i],i?C.vio:C.acc,{lw:11});txt(`amplitude of ${i}`,x,712,{a:'center',s:34,w:600,c:i?C.vio:C.acc});txt(`${Math.round(d[i])}°`,x,756,{a:'center',s:34,w:700})});
+ dial(1330,470,185,.71,d[0],C.acc,{lw:11});dial(1330,470,185,.71,d[1],C.vio,{bare:1,lw:11});if(L>1)arc(1330,470,75,d[0],d[1],C.warn);txt('the angle between them',1330,712,{a:'center',s:34,w:600,c:C.warn});txt(`${Math.round(L)}°`,1330,762,{a:'center',s:46,w:800,c:C.warn});
+ A(P(t,ig,ig+.5)*(1-P(t,o,o+.4)),()=>txt('Global phase: no measurement can see it',960,840,{a:'center',s:42,w:700,c:C.muted}));A(P(t,re,re+.5),()=>txt('Relative phase: this one is real',960,840,{a:'center',s:42,w:700,c:C.ok}))});
+</script></body></html>

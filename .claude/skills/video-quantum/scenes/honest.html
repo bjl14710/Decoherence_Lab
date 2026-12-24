@@ -1,0 +1,7 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body><script src="props.js"></script><script src="quantum.js"></script><script>
+const o=at('ours',2),tb=at('tab',5),a=at('y25',12),b=at('y26',18),n=at('now',23),q=at('pqc',30),X=690,W=1000,L=v=>X+W*(Math.log10(v)-1)/5;
+draw(t=>{head('Honestly','How far away is this?');A(P(t,o,o+.5),()=>txt('Our run: simulated, 4 qubits for the steps',130,275,{s:38,w:700,c:C.acc}));A(P(t,tb,tb+.5),()=>txt('The multiplication is a table, not gates',130,330,{s:38,w:600,c:C.muted}));
+ A(P(t,a,a+.5),()=>{for(let k=1;k<=6;k++){const x=X+W*(k-1)/5;g.fillStyle='#22304a';g.fillRect(x,400,3,310);txt(['10','100','1,000','10,000','100,000','1 million'][k-1],x,748,{a:'center',s:28,c:C.muted})}txt('physical qubits; each step is ten times more',X+W/2,792,{a:'center',s:28,w:600,c:C.muted})});
+ [[a,1e6,'to break RSA-2048, 2025 estimate','under 1,000,000',C.bad],[b,1e5,'to break RSA-2048, 2026 estimate','under 100,000',C.warn],[n,1e4,'largest arrays today','about 10,000',C.ok]].forEach(([w,v,l,s,c],i)=>A(P(t,w,w+.5),()=>{const y=410+i*104;wrap(l,130,y+28,520,38,{s:32,w:600});rr(X,y,(L(v)-X)*ease(P(t,w,w+1)),70,8,hexa(c,.85));txt(s,X+24,y+47,{s:36,w:800,c:'#0b0f17'})}));
+ A(P(t,q,q+.5),()=>txt('New keys that resist this: a standard since 2024',960,850,{a:'center',s:38,w:700,c:C.ok}))});
+</script></body></html>

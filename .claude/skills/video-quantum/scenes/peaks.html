@@ -1,0 +1,8 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body><script src="props.js"></script><script src="quantum.js"></script><script src="../data/shor.js"></script><script>
+const teeth=(off,x,y,w,h,c,hot=-1)=>{const s=w/16;g.strokeStyle='#4b5a74';g.lineWidth=3;g.beginPath();g.moveTo(x,y);g.lineTo(x+w,y);g.stroke();for(let i=0;i<16;i++){const on=i%4==off;rr(x+i*s+s*.2,y-(on?h:6),s*.6,on?h:6,on?8:2,on?(i==hot?C.warn:c):'#33425f')}};
+
+const a=at('all',.5),z=at('zero',3),f=at('left',6),s=at('shift',10),p=at('phase',16),V=SHOR.after['4'];
+draw(t=>{head('All sixteen rhythms','Four peaks');const off=t<s+.8?2:[3,0,1,2][Math.min(3,Math.floor((t-s-.8)/1.1))];txt('comb',150,340,{s:36,w:600,c:C.acc});teeth(off,330,360,1380,90,C.acc);
+ const s1=1380/16;g.strokeStyle='#4b5a74';g.lineWidth=3;g.beginPath();g.moveTo(330,720);g.lineTo(1710,720);g.stroke();txt('chance',150,600,{s:36,w:600,c:C.ok});V.forEach((v,i)=>{const x=330+i*s1,q=ease(P(t,a+i*.12,a+i*.12+.6)),h=v*1000*q;rr(x+s1*.2,720-Math.max(5,h),s1*.6,Math.max(5,h),v?8:2,v?(t>f?C.ok:C.acc):'#33425f');txt(String(i),x+s1/2,764,{a:'center',s:34,w:v&&t>f?800:500,c:v&&t>f?C.ok:C.muted});if(v)A(P(t,f,f+.5),()=>txt('25%',x+s1/2,720-h-16,{a:'center',s:34,w:800,c:C.ok}))});
+ A(P(t,s,s+.5),()=>txt(t>p?'the start only changes the phase, which we do not see':'another start, the same peaks',1020,838,{a:'center',s:42,w:700,c:C.warn}))});
+</script></body></html>

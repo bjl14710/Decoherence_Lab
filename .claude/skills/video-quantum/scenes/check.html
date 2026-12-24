@@ -1,0 +1,13 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body><script src="props.js"></script><script src="quantum.js"></script><script>
+const Q=(x,y,v,c=C.acc,s=1)=>{g.beginPath();g.arc(x,y,62*s,0,7);g.fillStyle=hexa(c,.18);g.fill();g.strokeStyle=c;g.lineWidth=5;g.stroke();txt(v,x,y+3,{a:'center',b:'middle',s:56*s,w:800,c})};
+const ST=(z,o,x,y,s=52)=>{g.font=F(800,s,1);const p=[[z[0],C.acc],[z[1],C.muted],['  +  ',C.muted],[o[0],C.vio],[o[1],C.muted]];let w=0;for(const[k]of p)w+=g.measureText(k).width;let X=x-w/2;for(const[k,c]of p){txt(k,X,y,{s,w:800,m:1,c});X+=g.measureText(k).width}};
+
+const x=at('extra',1),ea=at('each',4),tw=at('twice',8),en=at('end',12),m=at('meas',17),o=at('two',20),a=at('a',23),b=at('b',25);
+draw(t=>{head('One check','An extra qubit carries the answer');
+ if(t<o)A(1-P(t,o-.4,o),()=>{['left','middle','extra'].forEach((s,i)=>{const y=350+i*150;g.strokeStyle='#8a99b0';g.lineWidth=5;g.beginPath();g.moveTo(300,y);g.lineTo(960,y);g.stroke();txt(s,270,y+12,{a:'right',s:36,w:700,c:i==2?C.warn:C.acc})});txt('starts at 0',310,690,{s:28,c:C.muted});
+  [0,1].forEach(i=>A(P(t,ea+i*.7,ea+i*.7+.4),()=>{const X=480+i*180,y=350+i*150;g.strokeStyle=C.warn;g.lineWidth=6;g.beginPath();g.moveTo(X,y);g.lineTo(X,680);g.stroke();dot(X,y,C.warn,14);g.strokeStyle=C.warn;g.lineWidth=6;g.beginPath();g.arc(X,650,30,0,7);g.stroke();g.beginPath();g.moveTo(X-30,650);g.lineTo(X+30,650);g.stroke()}));
+  A(P(t,m,m+.5),()=>{rr(850,605,150,90,14,C.panel2,C.ok,5);txt('measure',925,661,{a:'center',s:30,w:700,c:C.ok});txt('only this one',925,740,{a:'center',s:32,w:600,c:C.ok})});
+  A(P(t,ea,ea+.5),()=>{txt('left, middle',1180,310,{s:32,w:600,c:C.muted});txt('extra',1560,310,{s:32,w:600,c:C.muted});[['0  0','0',0],['1  1','1, then back to 0',1],['0  1','1',0],['1  0','1',0]].forEach(([p,r,k],i)=>{const y=385+i*82;txt(p,1230,y,{s:46,w:800,m:1});A(k?P(t,tw,tw+.5):P(t,ea+1,ea+1.5),()=>{txt('→',1420,y,{s:40,c:C.muted});txt(r,1560,y,{s:k?32:46,w:800,c:i<2?C.ok:C.bad})})})});
+  A(P(t,en,en+.5),()=>{txt('0 = the same',1180,752,{s:44,w:800,c:C.ok});txt('1 = different',1530,752,{s:44,w:800,c:C.bad})})});
+ else A(P(t,o,o+.5),()=>{['left','middle','right'].forEach((s,i)=>{const X=480+i*480;Q(X,450,'?',C.acc,1.3);txt(s,X,590,{a:'center',s:40,w:700})});[[a,'A',720],[b,'B',1200]].forEach(([w,s,X])=>A(P(t,w,w+.5),()=>{g.strokeStyle=C.warn;g.lineWidth=7;g.beginPath();g.moveTo(X-150,450);g.lineTo(X+150,450);g.stroke();rr(X-55,395,110,110,18,C.panel2,C.warn,6);txt(s,X,453,{a:'center',b:'middle',s:60,w:800,c:C.warn});txt('same?',X,560,{a:'center',s:34,w:600,c:C.warn})}));txt('two checks for three qubits',960,730,{a:'center',s:42,w:600,c:C.muted})})});
+</script></body></html>

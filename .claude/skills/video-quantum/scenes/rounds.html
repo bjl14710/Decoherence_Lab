@@ -1,0 +1,6 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body><script src="props.js"></script><script src="quantum.js"></script><script src="../data/angle.js"></script><script>
+const T=[.3,at('r1',5),at('r2',8),at('r3',12)],w=at('why',15),V=ANGLE.by_rounds;
+draw(t=>{head("Grover's search, eight answers",'Three rounds are worse than two');const q=chart(330,290,1260,470,[-.5,3.5],[0,1],{yt:[0,.25,.5,.75,1],yl:'chance of finding the marked answer'});
+ for(let i=0;i<4;i++){const p=ease(P(t,T[i],T[i]+.8)),[x,y0]=q(i,0),[,y]=q(i,V[i]*p),c=i==2?C.ok:i==3?C.bad:C.acc;if(p>0)rr(x-85,y,170,y0-y,8,c);A(p,()=>txt(pct(V[i]),x,y-20,{a:'center',s:44,w:800,c}));txt(i==1?'1 round':i+' rounds',x,y0+48,{a:'center',s:36,w:600,c:C.muted})}
+ A(P(t,w,w+.5),()=>txt('More work, worse answer. Why?',960,858,{a:'center',s:40,w:700,c:C.warn}))});
+</script></body></html>

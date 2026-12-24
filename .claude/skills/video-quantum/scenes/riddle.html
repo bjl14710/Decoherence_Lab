@@ -1,0 +1,8 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body><script src="props.js"></script><script src="quantum.js"></script><script>
+const Q=(x,y,v,c=C.acc,s=1)=>{g.beginPath();g.arc(x,y,62*s,0,7);g.fillStyle=hexa(c,.18);g.fill();g.strokeStyle=c;g.lineWidth=5;g.stroke();txt(v,x,y+3,{a:'center',b:'middle',s:56*s,w:800,c})};
+const ST=(z,o,x,y,s=52)=>{g.font=F(800,s,1);const p=[[z[0],C.acc],[z[1],C.muted],['  +  ',C.muted],[o[0],C.vio],[o[1],C.muted]];let w=0;for(const[k]of p)w+=g.measureText(k).width;let X=x-w/2;for(const[k,c]of p){txt(k,X,y,{s,w:800,m:1,c});X+=g.measureText(k).width}};
+
+const a=at('fix',3),b=at('look',5),c=at('no',8),q=at('q',12),r=at('right',17);
+draw(t=>{head('The riddle','How do you fix what you may not look at?');const B=[['a mistake',.3,C.bad],['find it',a,C.warn],['look at it',b,C.acc],['destroyed',c,C.bad]];B.forEach(([s,w,k],i)=>A(P(t,w,w+.5),()=>{const x=130+i*430;card(x,320,350,270,k);if(i==0)qubit(x+175,430,1,Math.PI*.72,C.bad);if(i==1){g.beginPath();g.arc(x+165,420,48,0,7);g.strokeStyle=k;g.lineWidth=11;g.stroke();g.beginPath();g.moveTo(x+200,455);g.lineTo(x+240,495);g.stroke()}if(i==2){g.beginPath();g.ellipse(x+175,430,85,46,0,0,7);g.fillStyle='#f4f8ff';g.fill();g.beginPath();g.arc(x+175,430,30,0,7);g.fillStyle=k;g.fill()}if(i==3){A(.4,()=>qubit(x+175,430,1,0,C.muted));cross(x+175,430,62)}txt(s,x+175,560,{a:'center',s:40,w:700,c:k});if(i<3&&t>B[i+1][1])arrow(x+362,455,x+418,455,1,C.muted,'',7)}));
+ A(P(t,q,q+.5)*(1-P(t,r,r+.4)),()=>txt('So how can anyone correct an error?',960,745,{a:'center',s:50,w:700,c:C.warn}));A(P(t,r,r+.5),()=>txt('Ask the right question',960,745,{a:'center',s:60,w:800,c:C.ok}))});
+</script></body></html>
