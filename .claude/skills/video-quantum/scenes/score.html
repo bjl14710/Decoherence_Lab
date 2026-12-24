@@ -1,0 +1,6 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body><script src="props.js"></script><script src="quantum.js"></script><script>
+const R=kit.D.real,A1=at('a',1),A2=at('b',4),A3=at('c',7),N=at('no',10),V=[['calculated',.9453,C.acc,A1,'94.5%'],['noise model',.817,C.warn,A2,'81.7%'],[R?R.backend:'real chip',R?R.p:0,C.ok,A3,R?(R.p*100).toFixed(1)+'%':'']];
+draw(t=>{head('The scoreboard',R?'Three answers to one question':'One bar is still empty');const X=430,W=1150;V.forEach(([l,v,c,w,s],i)=>{const y=270+i*170,p=ease(P(t,w,w+1));A(P(t,.1+i*.15,.6+i*.15),()=>{txt(l,X-40,y+68,{a:'right',s:38,w:700,c:t>=w?c:C.muted});rr(X,y,W,104,12,'#0f1726',C.line,3)});
+  if(v){rr(X,y,W*v*p,104,12,c);A(P(t,w+.6,w+1.1),()=>txt(s,X+W+30,y+70,{s:50,w:800,c}))}else A(P(t,w,w+.4),()=>{g.save();g.setLineDash([16,12]);rr(X,y,W,104,12,hexa(c,.07),c,5);g.restore();txt('?',X+W/2,y+76,{a:'center',s:66,w:800,c})})});
+ A(P(t,N,N+.5),()=>txt(kit.D.note,X,840,{s:36,w:600,c:R?C.ok:C.warn}))});
+</script></body></html>

@@ -43,15 +43,23 @@ These draw one topic each, in the order its storyboard uses them:
 | `noise-t1-t2` | `eaten` ideal and noisy bars · `rho` density matrices · `average` corners cancel · `decay` T1 · `fan` T2 · `inside` into the Bloch sphere · `race` steps on paper and on the chip |
 | `error-correction` | `riddle` · `copies` voting · `encode` · `ask` the right question · `check` one check, then two · `error` · `table` the four answers · `small` a small turn · `rate` when it pays off · `blind` its limits |
 | `shor-fourier` | `lock` · `powers` the loop of remainders · `factors` · `steps16` · `comb` · `winding` arrows cancel or add · `peaks` · `fraction` · `circuit` · `honest` real key sizes |
+| `what-is-decoherence-lab` | `ladder` calculate, predict, run · `name` decoherence · `journey` a job on real hardware · `score` calculated, predicted and real side by side |
 
-Five scenes take everything from the storyboard, so use them for new topics:
+Six scenes take everything from the storyboard, so use them for new topics:
 `sphere` (a state turning on the Bloch sphere), `turn2d` (arrows, mirrors and angles
 on a plane), `pair` (two qubits, measured before and after a gate), `term` (lines of
-Python with their recorded output) and `shot` (a screenshot, zoom and frames).
+Python with their recorded output), `shot` (a screenshot, zoom and frames) and `tour` (several screenshots in turn).
 
 `quantum.js` has the props: `bars` (signed), `card`, `cross`, `chip`, `qubit`,
 `fridge`, `dial`, `globe` with `turn`, `path` and `ball`, `chart` with `line` and
 `dot`, `mat` (2×2 table), `notes`. Load it after `props.js`.
+
+## The tour video and the real run
+
+`examples/what-is-decoherence-lab.py` looks in `results/` for a finished real-hardware
+run of Grover's search (3 qubits, marked 101). With one, it tells what that chip
+measured. Without one, it says that the run has not happened. After a new run: retake the
+screenshots with `examples/app_shots_tour.js`, then `voice`, `render`, `check`, `join`.
 
 ## What to get right
 

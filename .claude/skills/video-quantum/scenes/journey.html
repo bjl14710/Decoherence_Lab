@@ -1,0 +1,7 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body><script src="props.js"></script><script src="quantum.js"></script><script>
+const S=at('send',1),Q=at('queue',4),R=at('run',7),B=at('back',10);
+draw(t=>{head('The journey','What happens to a job');laptop(270,430,1.25,C.acc,'');txt('your computer',270,610,{a:'center',s:34,w:600});
+ A(P(t,S,S+.4),()=>{arrow(450,430,640,430,P(t,S,S+1),C.acc)});A(P(t,Q,Q+.5),()=>{for(let i=0;i<5;i++){const me=i==3,x=700+i*86;rr(x,385,70,90,10,me?hexa(C.acc,.25):C.panel2,me?C.acc:'#4b5a74',me?6:3)}txt('the queue',915,560,{a:'center',s:34,w:600});txt('other people\'s jobs first',915,604,{a:'center',s:28,c:C.muted});arrow(1160,430,1290,430,P(t,Q+.5,Q+1.2),C.acc)});
+ A(P(t,R,R+.5),()=>{fridge(1520,500,1,t,1);txt('the chip',1520,812,{a:'center',s:36,w:700,c:C.vio});const n=Math.floor(ease(P(t,R+.4,R+3))*1000);txt(n+' runs',1520,858,{a:'center',s:38,w:800,c:C.vio})});
+ A(P(t,B,B+.5),()=>{arrow(1340,720,760,720,P(t,B,B+1.1),C.ok);card(150,670,590,180,C.ok);doc(230,760,.7,C.ok);['chip, date, job number','counts for every answer'].forEach((s,i)=>txt(s,310,745+i*50,{s:32,w:600}))})});
+</script></body></html>

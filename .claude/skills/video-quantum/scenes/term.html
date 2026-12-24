@@ -2,6 +2,6 @@
 const LS=kit.D.lines,X=120,Y=250;
 draw(t=>{head(kit.D.kicker||'Run it',kit.D.title);rr(X-20,Y-22,1720,620,18,'#0a101c','#33425f',3);for(let i=0;i<3;i++){g.beginPath();g.arc(X+14+i*30,Y+10,9,0,7);g.fillStyle=[C.bad,C.warn,C.ok][i];g.fill()}
  txt(kit.D.where||'Python, with this project\'s simulator',X+130,Y+19,{s:26,c:C.muted});let y=Y+86;
- for(const l of LS){const a=kit.num(l.at,0);if(t<a)break;const n=Math.floor((t-a)*70),s=l.in.slice(0,n);txt('›',X+14,y,{s:32,w:700,m:1,c:C.acc});txt(s,X+48,y,{s:kit.D.s||31,m:1});y+=48;
+ for(const l of LS){const a=kit.num(l.at,0);if(t<a)break;const n=Math.floor((t-a)*70),s=l.in.slice(0,n);if(l.in){txt('›',X+14,y,{s:32,w:700,m:1,c:C.acc});txt(s,X+48,y,{s:kit.D.s||31,m:1});y+=48}
   if(l.out)A(P(t,a+l.in.length/70+.2,a+l.in.length/70+.5),()=>{txt(l.out,X+48,y,{s:kit.D.s||31,m:1,w:700,c:C[l.c]||C.ok});if(l.note)txt(l.note,X+48+g.measureText(l.out).width+60,y,{s:32,w:600,c:C.muted})});y+=l.out?56:4}});
 </script></body></html>

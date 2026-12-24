@@ -1,0 +1,5 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body><script src="props.js"></script><script src="quantum.js"></script><script>
+const Q=[['1','Calculate','the perfect answer',C.acc,at('a',4)],['2','Predict','what noise will do',C.warn,at('b',7)],['3','Run','on a real chip',C.ok,at('c',10)]],K=at('ask',1);
+draw(t=>{head(kit.D.kicker,kit.D.title);A(P(t,.1,.6),()=>{chip(300,390,1.05,C.vio,()=>{});txt('101',300,630,{a:'center',s:64,w:800,m:1});txt('the answer',300,680,{a:'center',s:32,c:C.muted})});A(P(t,K,K+.5),()=>txt('right?',300,755,{a:'center',s:46,w:800,c:C.warn}));
+ Q.forEach(([n,h,s,c,w],i)=>{const p=P(t,w,w+.5);A(p,()=>{const y=250+i*200;card(620+(1-p)*40,y,1100,170,c);g.beginPath();g.arc(715+(1-p)*40,y+85,44,0,7);g.fillStyle=hexa(c,.2);g.fill();txt(n,715+(1-p)*40,y+101,{a:'center',s:46,w:800,c});txt(h,800,y+78,{s:48,w:800,c});txt(s,800,y+126,{s:34,c:C.muted})})})});
+</script></body></html>

@@ -1,0 +1,7 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body><script src="props.js"></script><script src="quantum.js"></script><script>
+const L=at('leak',4),D=at('dec',7),B=at('both',11);
+draw(t=>{head('The name','What is decoherence?');const f=ease(P(t,L,L+5));for(let i=0;i<9;i++)A(P(t,L,L+1)*.8,()=>{const a=i*40*DEG+t*.12;wave(520+Math.cos(a)*330,500+Math.sin(a)*250,520+Math.cos(a)*205,500+Math.sin(a)*165,t,C.muted,7,34,.8,3)});
+ g.beginPath();g.arc(520,500,150,0,7);g.fillStyle='#0f1726';g.fill();g.strokeStyle=C.vio;g.lineWidth=5;g.stroke();for(let i=-3;i<=3;i++)A(i?f*.35:1-f*.6,()=>{const a=(50+i*26*f)*DEG;arrow(520,500,520+Math.cos(a)*120,500-Math.sin(a)*120,1,C.vio,'',9)});
+ txt('a qubit',520,800,{a:'center',s:36,w:700,c:C.vio});A(P(t,L,L+.6),()=>txt('heat, noise, stray fields',520,850,{a:'center',s:32,c:C.muted}));
+ A(P(t,D,D+.5),()=>{txt('Decoherence',1010,390,{s:66,w:800,c:C.warn});txt('a qubit loses its state to its surroundings',1010,445,{s:34,c:C.muted})});A(P(t,B,B+.5),()=>{card(1010,520,740,110,C.acc);txt('the perfect answer',1050,588,{s:40,w:700,c:C.acc});card(1010,655,740,110,C.warn);txt('what is left of it',1050,723,{s:40,w:700,c:C.warn})})});
+</script></body></html>

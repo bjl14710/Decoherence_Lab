@@ -1,0 +1,5 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body><script src="props.js"></script><script src="quantum.js"></script><script>
+const D=kit.D,I=D.shots.map(s=>{const i=new Image();i.src='../data/'+s.src;return {...s,img:i,t:kit.num(s.at,0)}});
+draw(t=>{head(D.kicker,D.title);let k=0;I.forEach((s,i)=>{if(t>=s.t)k=i});rr(92,218,1296,656,14,'#fff',C.line,4);const fit=s=>{const z=s.crop||[0,0,1920,960],w=1280,h=640,q=Math.min(w/z[2],h/z[3]);g.drawImage(s.img,...z,100+(w-z[2]*q)/2,226+(h-z[3]*q)/2,z[2]*q,z[3]*q)};
+ const p=k?P(t,I[k].t,I[k].t+.5):1;if(p<1)fit(I[k-1]);A(p,()=>{rr(96,222,1288,648,12,'#fff');fit(I[k])});A(p,()=>{txt(I[k].h,1440,330,{s:40,w:800,c:C[I[k].c]||C.acc});wrap(I[k].text,1440,390,390,46,{s:34,w:500})});if(!D.plain)A(P(t,.3,.8),()=>{card(1430,760,400,96,D.real?C.ok:C.warn);txt(D.real?'REAL HARDWARE':'SIMULATED',1630,824,{a:'center',s:38,w:800,c:D.real?C.ok:C.warn})})});
+</script></body></html>
